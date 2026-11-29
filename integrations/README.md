@@ -16,7 +16,7 @@ python -m unittest discover -s tests -p 'test_v21_agent_stack_probe.py' -v
 ## Smoke local opcional do navegador, apenas em ambiente isolado
 python -m venv .venv-agent-stack
 # Ativar o ambiente conforme seu sistema operacional.
-python -m pip install "playwright>=1.56,<2"
+python -m pip install "playwright==1.65.2"
 python -m playwright install chromium
 python integrations/agent_stack_probe.py --playwright-smoke
 
@@ -38,3 +38,6 @@ O plugin pode baixar código atualizado do marketplace no futuro; revisar confia
 Não copiar scripts externos de terceiros sem verificar sua licença individual.
 Para rollback, fechar o PR antes do merge ou reverter seu único commit após aprovação.
 Fontes: github.com/obra/superpowers, github.com/anthropics/skills, github.com/microsoft/playwright-python, github.com/browser-use/browser-use, github.com/n8n-io/n8n.
+
+## GitHub Actions: navegador comprovado
+A workflow `.github/workflows/agent-stack-smoke.yml` executa o smoke real de Chromium apenas em mudanças dessa integração, sem secrets ou dependências de produção. `PASS` indica exclusivamente testes locais de navegador, não ativa Browser Use/n8n nem comprova sessão Claude.
