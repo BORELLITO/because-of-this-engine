@@ -1,10 +1,18 @@
 # ESTADO_ATUAL.md — BECAUSE OF THIS
 
-**Data da verificação:** 2026-11-28  
+**Data da verificação:** 2026-11-29  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**Commit verificado:** `ecbe256bd3b71c5ec7d701b37f6d3ac794c232b3`  
+**Commit verificado:** `e02d4bc3869d2ff3b3adcb5d9f5780013d896ea5`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
+
+## Atualização de continuidade — 2026-11-29
+
+- O HEAD de `main` foi verificado como `e02d4bc3869d2ff3b3adcb5d9f5780013d896ea5`, commit assinado, posterior ao estado registrado anteriormente.
+- O commit adicionou o workflow `.github/workflows/agent-stack-smoke.yml` e reforçou o probe offline em `integrations/agent_stack_probe.py`.
+- A execução do workflow **Agent Stack — offline browser smoke** foi concluída com **success** no run `46308651118`; os workflows de active surface, immutable core e CI canônico também concluíram com **success** no mesmo commit.
+- O smoke prova apenas renderização offline isolada do Chromium e os testes do probe. Não prova Browser Use conectado, n8n ativo, sessão Claude, provedor externo, TTS, render de episódio, publicação ou autorização de produção.
+- Esta atualização é documental e de continuidade; não altera o motor V2.1, os gates, os recibos de mídia, a política de custo zero, a autorização de produção ou a publicação manual.
 
 ## Estado canônico
 
@@ -108,6 +116,9 @@ Qualquer divergência retorna `RUNFLOW_HANDOFF_BLOCKED`.
 - Immutable core: **PASS**.
 - Integração V2.1: **PASS**.
 - CI canônico pós-merge: **PASS**.
+- Commit `e02d4bc`: workflow Agent Stack — offline browser smoke: **PASS**.
+- Runs no commit `e02d4bc`: active surface lock, immutable core e CI canônico: **PASS**.
+- Evidência negativa preservada: nenhum TTS, render, Drive, publicação ou dispatch foi executado por esta atualização.
 
 ## Pendências reais
 
