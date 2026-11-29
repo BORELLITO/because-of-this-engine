@@ -13,6 +13,7 @@
 - A execução do workflow **Agent Stack — offline browser smoke** foi concluída com **success** no run `46308651118`; os workflows de active surface, immutable core e CI canônico também concluíram com **success** no mesmo commit.
 - O smoke prova apenas renderização offline isolada do Chromium e os testes do probe. Não prova Browser Use conectado, n8n ativo, sessão Claude, provedor externo, TTS, render de episódio, publicação ou autorização de produção.
 - Esta atualização é documental e de continuidade; não altera o motor V2.1, os gates, os recibos de mídia, a política de custo zero, a autorização de produção ou a publicação manual.
+- A reconciliação está sendo conduzida no PR rascunho #279; a aprovação/mesclagem permanece humana e separada da validação técnica.
 
 ## Estado canônico
 
