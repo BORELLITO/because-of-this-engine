@@ -30,7 +30,10 @@
     "representation_mode": "BRAZIL_FIRST_RESPECTFUL_DOCUMENTARY",
     "brazil_is_editorial_protagonist": true,
     "retention_contract": {
-      "hook_window_seconds": [0, 3],
+      "hook_window_seconds": [
+        0,
+        3
+      ],
       "required_beats": [
         "specific_hook",
         "brazilian_context",
@@ -306,5 +309,22 @@
   "master_prompt_path": "docs/PROMPT_MESTRE_BECAUSE_OF_THIS_V3.md",
   "visual_policy_gate": "production/v3_visual_policy.py",
   "prompt_authority_gate": "production/prompt_authority_v3.py",
-  "audit_status": "V3_AUTHORITY_REGISTERED_RENDER_REMAINS_BLOCKED"
+  "audit_status": "V3_AUTHORITY_REGISTERED_RENDER_REMAINS_BLOCKED",
+  "runflow_preparation_contract": {
+    "skills_registry": "production/skills_registry_v21.py",
+    "gate": "production/runflow_preparation_gate_v21.py",
+    "required_before_media": [
+      "skills_registry_pass",
+      "brazil_files_crosswalk_pass",
+      "all_brazil_files_review_receipts_pass",
+      "eight_canonical_agent_receipts_pass",
+      "queue_context_current"
+    ],
+    "historical_preview_compatibility": "non-Brazil packages may use the explicit compatibility lane",
+    "network_allowed": false,
+    "parallel": false,
+    "can_start_engine": false,
+    "estimated_cost_cents": 0,
+    "fail_closed": true
+  }
 }
