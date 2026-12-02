@@ -44,6 +44,21 @@ class RunflowPreparationGateTests(unittest.TestCase):
             self.assertTrue(report["runflow_eligible"])
             self.assertEqual(report["receipt_policy"], "historical_package_compatibility")
 
+    def test_unregistered_non_brazil_package_cannot_bypass_preparation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "because-of-this-engine"
+            episode = root / "episodes" / "episode-999"
+            episode.mkdir(parents=True)
+            report = build_preparation_report(
+                repo_root=root,
+                episode_root=episode,
+                record={"episode_id": "episode-999", "editorial_mode": "factual_documentary"},
+            )
+            self.assertEqual(report["status"], "RUNFLOW_PREPARATION_BLOCKED")
+            self.assertFalse(report["runflow_eligible"])
+            self.assertIn("unsupported_non_brazil_package", report["receipt_policy"])
+
+
     def test_brazil_files_blocks_without_real_preparation_receipts(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "because-of-this-engine"
