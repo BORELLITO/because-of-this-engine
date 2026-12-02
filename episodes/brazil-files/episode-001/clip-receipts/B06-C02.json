@@ -38,7 +38,8 @@
     "audio_channels": null,
     "integrity_check": "sha256_verified_against_downloaded_bytes",
     "download_method": "direct_http_get_from_official_pexels_cdn",
-    "downloaded_media_url": "https://videos.pexels.com/video-files/36675372/15547523_1440_2560_24fps.mp4"
+    "downloaded_media_url": "https://videos.pexels.com/video-files/36675372/15547523_1440_2560_24fps.mp4",
+    "file_size_bytes": 217226352
   },
   "reviewer_note": "B06-C02 matches the identification-mission visual anchor through a nighttime cockpit approach with illuminated panels and runway/city lights. Sampled frames show pilots' arms and torsos but no identifiable faces. It is modern contextual reenactment stock footage, not evidence of the Brazilian 1986 mission; preserve that distinction. Receipt is a verified queue candidate only and does not select the clip or unlock production.",
   "visual_fingerprint_evidence": {
