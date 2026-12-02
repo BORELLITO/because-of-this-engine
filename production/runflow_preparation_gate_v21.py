@@ -25,11 +25,13 @@ from production.skills_registry_v21 import validate_skill_registry
 
 HISTORICAL_COMPATIBILITY_EPISODES = frozenset({"episode-005"})
 
+# These paths intentionally match the existing Brazil Files staging contract
+# used by production/brazil_files_ep001_preflight_v1.py and the orchestrator.
 REQUIRED_BRAZIL_FILES = (
-    "editorial-preparation/flow-receipts.json",
-    "editorial-preparation/agent-receipts.json",
-    "editorial-preparation/queue-state.json",
-    "editorial-preparation/clip-selection-dossier.json",
+    "flow-receipts.json",
+    "agent-receipts.json",
+    "queue-state.json",
+    "clip-selection-dossier.json",
 )
 
 
@@ -160,7 +162,7 @@ def build_preparation_report(
 
     report.update({
         "status": "RUNFLOW_PREPARATION_PASS" if not errors else "RUNFLOW_PREPARATION_BLOCKED",
-        "receipt_policy": "Brazil Files 22 checkpoints plus eight canonical receipts",
+        "receipt_policy": "Brazil Files 22 checkpoints plus eight canonical receipts at the episode staging root",
         "runflow_eligible": not errors,
         "errors": errors,
     })
