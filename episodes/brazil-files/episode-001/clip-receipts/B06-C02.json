@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "case_id": "official-ufo-night-1986",
+  "rights_status": "VERIFIED",
+  "fingerprint_status": "VERIFIED",
+  "semantic_review": "PROVISIONAL_PASS",
+  "selected_for_production": false,
+  "production_started": false,
+  "runflow_handoff": "BLOCKED_UNTIL_FULL_DOSSIER_AND_ALL_RECEIPTS",
+  "receipt_id": "brazil-files-ep001-clip-receipt-b06-c02-v1",
+  "beat_id": "B06",
+  "candidate_id": "B06-C02",
+  "source_id": "PEXELS",
+  "source_url": "https://www.pexels.com/video/nighttime-approach-from-airplane-cockpit-36675372/",
+  "media_url": "https://videos.pexels.com/video-files/36675372/15547523_1440_2560_24fps.mp4",
+  "license_url": "https://www.pexels.com/license/",
+  "source_page_evidence": {
+    "title": "Experience a nighttime landing view from inside an airplane cockpit, featuring illuminated control panels.",
+    "license_claim": "Free to use under the Pexels License",
+    "creator": "Christiana Dj",
+    "asset_id": "36675372",
+    "description": "Nighttime landing/approach view from inside an airplane cockpit with illuminated control panels.",
+    "dimensions": "2160 x 3840",
+    "fps_displayed": 24,
+    "observed_on": "2026-12-02",
+    "ai_generation_label_observed": false
+  },
+  "download_evidence": {
+    "file_name": "15547523_1440_2560_24fps.mp4",
+    "sha256": "8b391773e7e99c4055955c8e55a072b99b50a55b7e775317f01c51bd0b12c78b",
+    "container": "MP4",
+    "video_codec": "h264",
+    "audio_codec": null,
+    "width": 1440,
+    "height": 2560,
+    "duration_seconds": 104.104,
+    "frame_rate": "24000/1001",
+    "audio_channels": null,
+    "integrity_check": "sha256_verified_against_downloaded_bytes",
+    "download_method": "direct_http_get_from_official_pexels_cdn",
+    "downloaded_media_url": "https://videos.pexels.com/video-files/36675372/15547523_1440_2560_24fps.mp4"
+  },
+  "reviewer_note": "B06-C02 matches the identification-mission visual anchor through a nighttime cockpit approach with illuminated panels and runway/city lights. Sampled frames show pilots' arms and torsos but no identifiable faces. It is modern contextual reenactment stock footage, not evidence of the Brazilian 1986 mission; preserve that distinction. Receipt is a verified queue candidate only and does not select the clip or unlock production.",
+  "visual_fingerprint_evidence": {
+    "algorithm": "frame-sample-review-v1",
+    "sample_positions": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "source_bytes": "downloaded_media_url",
+    "exact_asset_non_reuse_check": "source_page_url, asset_id and SHA-256 compared against current 18-receipt inventory and episodes/asset-memory-registry.json",
+    "sampled_frame_result": "consistent vertical nighttime cockpit-approach sequence with illuminated panels and exterior lights; no identifiable face, channel branding or trademark observed"
+  }
+}
