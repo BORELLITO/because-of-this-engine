@@ -3,7 +3,7 @@
 **Data da verificação:** 2026-12-02  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**Commit verificado:** `938f0ff3ec5e2301d9a69b9b7ccac9f10e2668dd`  
+**Commit verificado:** `125cf67c6c09879290492d96de3a282952c2657d`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Estado canônico
@@ -120,6 +120,8 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 - PR #272 — B03-C01 mesclado após CI, gate técnico, integração canônica, superfície ativa e núcleo imutável aprovados; receipt permanece em HOLD.
 - PR #274 — B15-C02 mesclado após CI, gate técnico, integração canônica, superfície ativa e núcleo imutável aprovados; receipt permanece em HOLD.
 - PR #280 — integração das skills canônicas, gate de preparação, resolução de namespace e proteção contra bypass; mesclado no commit `938f0ff3ec5e2301d9a69b9b7ccac9f10e2668dd`; checks pré-merge e pós-merge aprovados.
+- PR #282 — correção dos paths do gate Brazil Files para a raiz oficial do pacote; mesclada no commit `125cf67c6c09879290492d96de3a282952c2657d`; checks pré-merge e pós-merge aprovados.
+- PR #283 — reconciliação documental do ponteiro de estado com o commit vigente da PR #282; em validação neste PR.
 - Gate técnico do Copiloto: **PASS**.
 - Active surface: **PASS**.
 - Immutable core: **PASS**.
