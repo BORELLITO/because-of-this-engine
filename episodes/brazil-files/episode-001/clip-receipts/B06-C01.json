@@ -38,7 +38,8 @@
     "audio_channels": 2,
     "integrity_check": "sha256_verified_against_downloaded_bytes",
     "download_method": "direct_http_get_from_official_pexels_cdn",
-    "downloaded_media_url": "https://videos.pexels.com/video-files/10419525/10419525-hd_1080_1920_30fps.mp4"
+    "downloaded_media_url": "https://videos.pexels.com/video-files/10419525/10419525-hd_1080_1920_30fps.mp4",
+    "file_size_bytes": 4544516
   },
   "reviewer_note": "B06-C01 matches the cockpit/checklist visual anchor through a real nighttime cockpit with illuminated avionics and a visible hand/forearm, without an identifiable face in the sampled frames. It is modern contextual reenactment stock footage, not evidence of a Brazilian 1986 aircraft or equipment; that limitation must remain explicit. Receipt is a verified queue candidate only and does not select the clip or unlock production.",
   "visual_fingerprint_evidence": {
