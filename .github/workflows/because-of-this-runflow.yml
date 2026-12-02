@@ -71,7 +71,9 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          record = json.loads(Path(f"episodes/{os.environ['EPISODE_ID']}/production-record.json").read_text())
+          from production.runflow import resolve_episode_root
+          episode_root = resolve_episode_root(Path("."), os.environ["EPISODE_ID"])
+          record = json.loads((episode_root / "production-record.json").read_text())
           evidence = record.get("caption_artifact_evidence") or {}
           source_run_id = os.environ.get("SOURCE_RUN_ID", "").strip() or str(evidence.get("workflow_run_id", "")).strip()
           source_artifact_name = os.environ.get("SOURCE_ARTIFACT_NAME", "").strip() or str(evidence.get("artifact_name", "")).strip()
@@ -89,18 +91,30 @@ jobs:
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
               output.write(f"source_run_id={source_run_id}\n")
               output.write(f"source_artifact_name={source_artifact_name}\n")
+              output.write(f"episode_root={episode_root.as_posix()}\n")
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as env:
+              env.write(f"EPISODE_ROOT={episode_root.as_posix()}\n")
           PY
           PYTHONPATH=. python production/runflow.py \
             --request artifacts/runflow/request.json \
             --repo-root . \
             --report artifacts/runflow/runflow-plan.json
 
+      - name: Run canonical editorial preparation gate
+        id: preparation_gate
+        run: |
+          PYTHONPATH=. python production/runflow_preparation_gate_v21.py \
+            --repo-root . \
+            --episode-root "$EPISODE_ROOT" \
+            --report artifacts/runflow/editorial-preparation-report.json
+          cat artifacts/runflow/editorial-preparation-report.json
+
       - name: Run canonical package audit
         id: canonical_audit
         run: |
           set +e
           PYTHONPATH=. python production/canonical_entrypoint.py \
-            --manifest "episodes/${EPISODE_ID}/production-record.json" \
+            --manifest "${EPISODE_ROOT}/production-record.json" \
             --repo-root . \
             --report "artifacts/runflow/canonical-entrypoint-report.json"
           status=$?
@@ -166,12 +180,13 @@ jobs:
         run: |
           docker exec \
             --env EPISODE_ID="$EPISODE_ID" \
+            --env EPISODE_ROOT="$EPISODE_ROOT" \
             because-of-this-v21-media-runtime \
             bash -euc '
               cd /workspace
               mkdir -p artifacts/visuals
               PYTHONPATH=. /opt/v21-venv/bin/python production/fetch_v21_visuals.py \
-                --manifest "episodes/${EPISODE_ID}/visual/scene-asset-manifest.json" \
+                --manifest "${EPISODE_ROOT}/visual/scene-asset-manifest.json" \
                 --output-root artifacts/visuals
             '
 
@@ -185,7 +200,7 @@ jobs:
         run: |
           mkdir -p artifacts/video
           python production/generate_outro_card.py \
-            --background "episodes/${EPISODE_ID}/delivery/thumbnail/thumbnail_master_9x16.jpg" \
+            --background "${EPISODE_ROOT}/delivery/thumbnail/thumbnail_master_9x16.jpg" \
             --logo brand/because-of-this-wordmark-transparent.png \
             --output artifacts/video/outro-card.png
 
@@ -194,12 +209,13 @@ jobs:
         run: |
           docker exec \
             --env EPISODE_ID="$EPISODE_ID" \
+            --env EPISODE_ROOT="$EPISODE_ROOT" \
             because-of-this-v21-media-runtime \
             bash -euc '
               cd /workspace
               PYTHONPATH=. /opt/v21-venv/bin/python production/render_v21_preview.py \
-                --scene-manifest "episodes/${EPISODE_ID}/visual/scene-asset-manifest.json" \
-                --story-architecture "episodes/${EPISODE_ID}/story-architecture.json" \
+                --scene-manifest "${EPISODE_ROOT}/visual/scene-asset-manifest.json" \
+                --story-architecture "${EPISODE_ROOT}/story-architecture.json" \
                 --asset-root artifacts/visuals \
                 --audio artifacts/charon/narration.wav \
                 --captions artifacts/charon/narration-preview.ass \
@@ -258,6 +274,7 @@ jobs:
             artifacts/video/${{ inputs.episode_id }}-runflow-report.json
             artifacts/video/RUNFLOW_DELIVERY_STATUS.json
             artifacts/runflow/runflow-plan.json
+            artifacts/runflow/editorial-preparation-report.json
             artifacts/runflow/canonical-entrypoint-report.json
             artifacts/runflow/singleton-guard-report.json
           if-no-files-found: error

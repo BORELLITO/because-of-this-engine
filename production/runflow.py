@@ -36,6 +36,18 @@ class RunflowError(ValueError):
     pass
 
 
+def resolve_episode_root(repo_root: Path, episode_id: str) -> Path:
+    """Resolve the canonical package namespace without mixing projects."""
+    candidates = (
+        repo_root / "episodes" / episode_id,
+        repo_root / "episodes" / "brazil-files" / episode_id,
+    )
+    for candidate in candidates:
+        if (candidate / "production-record.json").is_file():
+            return candidate
+    return candidates[0]
+
+
 def _read_json(path: Path) -> dict[str, Any]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -79,7 +91,7 @@ def load_request(path: Path, *, repo_root: Path) -> dict[str, Any]:
     if failures:
         raise RunflowError("; ".join(failures))
     if not source_run_id or not source_artifact_name:
-        evidence_path = repo_root / "episodes" / episode_id / "production-record.json"
+        evidence_path = resolve_episode_root(repo_root, episode_id) / "production-record.json"
         evidence = _read_json(evidence_path).get("caption_artifact_evidence") or {}
         source_run_id = source_run_id or str(evidence.get("workflow_run_id") or "").strip()
         source_artifact_name = source_artifact_name or str(evidence.get("artifact_name") or "").strip()
@@ -96,7 +108,7 @@ def load_request(path: Path, *, repo_root: Path) -> dict[str, Any]:
 
 def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
     episode_id = request["episode_id"]
-    episode_root = repo_root / "episodes" / episode_id
+    episode_root = resolve_episode_root(repo_root, episode_id)
     failures: list[str] = []
     files: dict[str, str] = {}
     for relative in REQUIRED_EPISODE_FILES:
@@ -123,6 +135,7 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
         "required_files": ["narration.wav", "narration.ass", "voice-profile.json"],
     }
     stages = [
+        {"id": "editorial_preparation", "agent": "skills_and_canonical_agent_preparation_gate", "command": "production/runflow_preparation_gate_v21.py"},
         {"id": "package", "agent": "canonical_package_gate", "command": "production/canonical_entrypoint.py"},
         {"id": "visual_intake", "agent": "visual_asset_intake_and_rights", "command": "production/fetch_v21_visuals.py"},
         {"id": "caption_lock", "agent": "audio_caption_evidence", "command": "production/recolor_karaoke_ass.py"},
@@ -139,6 +152,7 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
         "project": "BECAUSE OF THIS",
         "repository": "BORELLITO/because-of-this-engine",
         "episode_id": episode_id,
+        "episode_root": episode_root.relative_to(repo_root).as_posix(),
         "mode": request["mode"],
         "source_checkpoint": captioned_artifact,
         "episode_files": files,

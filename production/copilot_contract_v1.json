@@ -206,5 +206,21 @@
     "parallel": false,
     "can_start_engine": false,
     "production_enabled": false
+  },
+  "skills_registry": {
+    "module": "production/skills_registry_v21.py",
+    "canonical_skill_count": 8,
+    "execution": "SEQUENTIAL_ISOLATED_ARTIFACT",
+    "network_allowed": false,
+    "parallel": false,
+    "can_start_engine": false,
+    "estimated_cost_cents": 0
+  },
+  "runflow_preparation_gate": {
+    "module": "production/runflow_preparation_gate_v21.py",
+    "before": "production/canonical_entrypoint.py",
+    "requires": "Brazil Files receipts and canonical handoff for new packages",
+    "historical_compatibility": "explicit_non_brazil_preview_lane",
+    "fail_closed": true
   }
 }
