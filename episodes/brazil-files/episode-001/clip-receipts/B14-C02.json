@@ -38,7 +38,8 @@
     "audio_channels": null,
     "integrity_check": "sha256_verified_against_downloaded_bytes",
     "download_method": "direct_http_get_from_official_pexels_cdn",
-    "downloaded_media_url": "https://videos.pexels.com/video-files/8061380/8061380-hd_1920_1080_25fps.mp4"
+    "downloaded_media_url": "https://videos.pexels.com/video-files/8061380/8061380-hd_1920_1080_25fps.mp4",
+    "file_size_bytes": 8811236
   },
   "reviewer_note": "B14-C02 matches the durable-archive-object anchor through folders and a subject consulting a shelf in a landscape frame. It has no Brazilian cue or visible SIAN identifier, so it is generic contextual reenactment and cannot represent the primary report. Sampled frames do not show an identifiable face. Receipt is a verified queue candidate only and does not select the clip or unlock production.",
   "visual_fingerprint_evidence": {
