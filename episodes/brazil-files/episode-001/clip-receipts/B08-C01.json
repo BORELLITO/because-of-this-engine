@@ -38,7 +38,8 @@
     "audio_channels": null,
     "integrity_check": "sha256_verified_against_downloaded_bytes",
     "download_method": "direct_http_get_from_official_pexels_cdn",
-    "downloaded_media_url": "https://videos.pexels.com/video-files/8869995/8869995-hd_1080_2048_25fps.mp4"
+    "downloaded_media_url": "https://videos.pexels.com/video-files/8869995/8869995-hd_1080_2048_25fps.mp4",
+    "file_size_bytes": 4465908
   },
   "reviewer_note": "B08-C01 matches the archive-collection visual anchor through narrow shelves and stacked records. The subject's face becomes visible in later sampled frames, so the asset is contextual reenactment only and must not imply a historical archivist or Brazilian institution. Receipt is a verified queue candidate only; final selection still depends on continuity, non-generic treatment and the complete dossier.",
   "visual_fingerprint_evidence": {
