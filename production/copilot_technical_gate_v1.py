@@ -67,6 +67,12 @@ COPILOT_SCOPE_ALLOWLIST = frozenset(
         "tests/test_copilot_clip_source_registry.py",
         "tests/test_copilot_clip_research_seed.py",
         "tests/test_copilot_runflow_handoff.py",
+        ".github/workflows/because-of-this-runflow.yml",
+        "production/active_engine_policy.json",
+        "production/runflow.py",
+        "production/runflow_preparation_gate_v21.py",
+        "production/skills_registry_v21.py",
+        "tests/test_runflow_preparation_gate_v21.py",
         "tests/test_copilot_state_memory.py",
     }
 )
