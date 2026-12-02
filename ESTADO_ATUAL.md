@@ -1,9 +1,9 @@
 # ESTADO_ATUAL.md — BECAUSE OF THIS
 
-**Data da verificação:** 2026-11-28  
+**Data da verificação:** 2026-12-02  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**Commit verificado:** `ecbe256bd3b71c5ec7d701b37f6d3ac794c232b3`  
+**Commit verificado:** `938f0ff3ec5e2301d9a69b9b7ccac9f10e2668dd`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Estado canônico
@@ -60,6 +60,22 @@ retorna `READY_FOR_RUNFLOW_PREPARATION_GATE` apenas quando:
 
 Qualquer divergência retorna `RUNFLOW_HANDOFF_BLOCKED`.
 
+### Gate de preparação integrado ao Runflow
+
+O único workflow operacional, `.github/workflows/because-of-this-runflow.yml`, agora
+executa `production/runflow_preparation_gate_v21.py` antes da auditoria canônica,
+intake visual e render. O gate valida:
+
+- `production/skills_registry_v21.py`, com oito skills 1:1 aos agentes canônicos;
+- crosswalk Brazil Files 22→8 e receipts de analista/revisor;
+- oito receipts canônicos, fila e contexto de memória/política;
+- dossier visual, proveniência, direitos e não reutilização;
+- namespace `episodes/brazil-files/<episode-id>` sem misturar projetos.
+
+A compatibilidade histórica está limitada ao pacote registrado `episode-005`.
+Pacotes Brazil Files novos sem evidências reais permanecem bloqueados. O gate é
+read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
+
 ## Evidências verificadas
 
 - PR #211 — lane canônica de oito papéis integrada.
@@ -103,18 +119,21 @@ Qualquer divergência retorna `RUNFLOW_HANDOFF_BLOCKED`.
 - PR #270 — B01-C02 mesclado após CI, gate técnico, integração canônica, superfície ativa e núcleo imutável aprovados; receipt permanece em HOLD.
 - PR #272 — B03-C01 mesclado após CI, gate técnico, integração canônica, superfície ativa e núcleo imutável aprovados; receipt permanece em HOLD.
 - PR #274 — B15-C02 mesclado após CI, gate técnico, integração canônica, superfície ativa e núcleo imutável aprovados; receipt permanece em HOLD.
+- PR #280 — integração das skills canônicas, gate de preparação, resolução de namespace e proteção contra bypass; mesclado no commit `938f0ff3ec5e2301d9a69b9b7ccac9f10e2668dd`; checks pré-merge e pós-merge aprovados.
 - Gate técnico do Copiloto: **PASS**.
 - Active surface: **PASS**.
 - Immutable core: **PASS**.
 - Integração V2.1: **PASS**.
-- CI canônico pós-merge: **PASS**.
+- CI canônico pós-merge da PR #280: **PASS**.
 
 ## Pendências reais
 
 1. Manifestos de provedores reais continuam ausentes; o provider readiness
-   permanece fail-closed e sem custo.
+   permanece fail-closed e sem custo. O novo gate de preparação também bloqueia
+   qualquer pacote Brazil Files sem receipts completos.
 2. O Runflow ainda não é disparado automaticamente pelo Copiloto; o handoff
-   validado apenas prepara a autorização.
+   validado apenas prepara a autorização. A execução operacional continua manual
+   pelo workflow único, conforme a política vigente.
 3. Nenhum vídeo final foi produzido por estas mudanças.
 4. O preflight do EP001 reconhece o dossiê narrativo, o registro de fontes, a
    semente de pesquisa e o lock de namespace. A trava de recibos contabiliza somente
@@ -127,4 +146,4 @@ Qualquer divergência retorna `RUNFLOW_HANDOFF_BLOCKED`.
 
 ## Próxima ação prioritária
 
-Antes de ativar qualquer produção, resolver a dependência do background aprovado de B16-C01 ou manter o outro bloqueado, e continuar os receipts faltantes com o mesmo contrato fail-closed, mantendo B01-C01, B01-C02, B14-C04 e B15-C01 em HOLD e B14-C03 fora da produção até a licença/Termo de Utilização ser resolvido; depois concluir o caso editorial com os 22 checkpoints, direitos, mapa visual, karaoke, safe zone e QA. Somente então avaliar dispatch controlado do Runflow.
+Antes de ativar qualquer produção, concluir os quatro receipts faltantes do EP001, resolver a dependência do background aprovado de B16-C01 ou manter o outro bloqueado, e finalizar o dossier de seleção, continuidade, direitos, mapa visual, karaoke, safe zone e QA. B12-C02 permanece reenactment documental, B14-C03 permanece fora da produção até a licença/Termo de Utilização, e nenhum pacote novo pode contornar o gate. Somente então avaliar dispatch controlado do Runflow.
