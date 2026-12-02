@@ -5,12 +5,21 @@ from pathlib import Path
 
 from production.runflow import build_plan, resolve_episode_root
 from production.runflow_preparation_gate_v21 import (
+    REQUIRED_BRAZIL_FILES,
     build_preparation_report,
 )
 from production.skills_registry_v21 import validate_skill_registry
 
 
 class RunflowPreparationGateTests(unittest.TestCase):
+    def test_brazil_receipts_use_the_existing_episode_staging_root(self):
+        self.assertEqual(REQUIRED_BRAZIL_FILES, (
+            "flow-receipts.json",
+            "agent-receipts.json",
+            "queue-state.json",
+            "clip-selection-dossier.json",
+        ))
+
     def test_canonical_skill_registry_is_eight_agent_sequential_and_zero_cost(self):
         report = validate_skill_registry()
         self.assertEqual(report["status"], "PASS")
