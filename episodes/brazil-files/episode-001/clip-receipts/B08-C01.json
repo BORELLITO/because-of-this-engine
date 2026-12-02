@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "case_id": "official-ufo-night-1986",
+  "rights_status": "VERIFIED",
+  "fingerprint_status": "VERIFIED",
+  "semantic_review": "PROVISIONAL_PASS",
+  "selected_for_production": false,
+  "production_started": false,
+  "runflow_handoff": "BLOCKED_UNTIL_FULL_DOSSIER_AND_ALL_RECEIPTS",
+  "receipt_id": "brazil-files-ep001-clip-receipt-b08-c01-v1",
+  "beat_id": "B08",
+  "candidate_id": "B08-C01",
+  "source_id": "PEXELS",
+  "source_url": "https://www.pexels.com/video/a-man-walking-in-the-office-8869995/",
+  "media_url": "https://videos.pexels.com/video-files/8869995/8869995-hd_1080_2048_25fps.mp4",
+  "license_url": "https://www.pexels.com/license/",
+  "source_page_evidence": {
+    "title": "A man struggles to carry a stack of books through narrow archive shelves.",
+    "license_claim": "Free to use under the Pexels License",
+    "creator": "MART PRODUCTION",
+    "asset_id": "8869995",
+    "description": "A man carrying a stack of books through narrow archive shelves.",
+    "dimensions": "2160 x 4096",
+    "fps_displayed": 25,
+    "observed_on": "2026-12-02",
+    "ai_generation_label_observed": false
+  },
+  "download_evidence": {
+    "file_name": "8869995-hd_1080_2048_25fps.mp4",
+    "sha256": "73fde28727a2a37d40243ee75db91aa4deeacae07063a1f379809e97f01078f3",
+    "container": "MP4",
+    "video_codec": "h264",
+    "audio_codec": null,
+    "width": 1080,
+    "height": 2048,
+    "duration_seconds": 12.24,
+    "frame_rate": "25/1",
+    "audio_channels": null,
+    "integrity_check": "sha256_verified_against_downloaded_bytes",
+    "download_method": "direct_http_get_from_official_pexels_cdn",
+    "downloaded_media_url": "https://videos.pexels.com/video-files/8869995/8869995-hd_1080_2048_25fps.mp4"
+  },
+  "reviewer_note": "B08-C01 matches the archive-collection visual anchor through narrow shelves and stacked records. The subject's face becomes visible in later sampled frames, so the asset is contextual reenactment only and must not imply a historical archivist or Brazilian institution. Receipt is a verified queue candidate only; final selection still depends on continuity, non-generic treatment and the complete dossier.",
+  "visual_fingerprint_evidence": {
+    "algorithm": "frame-sample-review-v1",
+    "sample_positions": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "source_bytes": "downloaded_media_url",
+    "exact_asset_non_reuse_check": "source_page_url, asset_id and SHA-256 compared against current 18-receipt inventory and episodes/asset-memory-registry.json",
+    "sampled_frame_result": "consistent narrow archive-shelf sequence with stacked records; identifiable subject appears in later frames, no channel branding or trademark observed"
+  }
+}
