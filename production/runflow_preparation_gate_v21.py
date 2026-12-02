@@ -23,6 +23,8 @@ from production.copilot_runflow_handoff_v1 import validate_runflow_handoff
 from production.skills_registry_v21 import validate_skill_registry
 
 
+HISTORICAL_COMPATIBILITY_EPISODES = frozenset({"episode-005"})
+
 REQUIRED_BRAZIL_FILES = (
     "editorial-preparation/flow-receipts.json",
     "editorial-preparation/agent-receipts.json",
@@ -90,6 +92,17 @@ def build_preparation_report(
         "warnings": [],
     }
     if not brazil_files:
+        if str(record.get("episode_id") or "") not in HISTORICAL_COMPATIBILITY_EPISODES:
+            errors.append(
+                "non-Brazil package is not registered for compatibility preview"
+            )
+            report.update({
+                "status": "RUNFLOW_PREPARATION_BLOCKED",
+                "receipt_policy": "unsupported_non_brazil_package",
+                "runflow_eligible": False,
+                "errors": errors,
+            })
+            return report
         report.update({
             "status": "RUNFLOW_PREPARATION_COMPATIBILITY_PASS",
             "receipt_policy": "historical_package_compatibility",
