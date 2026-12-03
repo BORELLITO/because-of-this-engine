@@ -128,6 +128,10 @@ Proibidos sem justificativa editorial e aprovação:
 
 O mapa já aprovado na introdução é exceção controlada e deve permanecer com a função de localização estabelecida.
 
+### Composição e montagem de prévia
+
+O [adaptador de composição manual](../integrations/cinema_preview/README.md) pode preparar planos 2.5D para a timeline de revisão. O adaptador não é autorização de uso de mídia, não inicia produção e não substitui a revisão de narrativa, direitos e continuidade. Usá-lo apenas quando a profundidade ou o movimento tiver função no plano.
+
 ## 8. Protocolo por bloco
 
 Nenhum bloco avança sem os campos abaixo:

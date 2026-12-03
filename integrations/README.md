@@ -41,3 +41,6 @@ Fontes: github.com/obra/superpowers, github.com/anthropics/skills, github.com/mi
 
 ## GitHub Actions: navegador comprovado
 A workflow `.github/workflows/agent-stack-smoke.yml` executa o smoke real de Chromium apenas em mudanças dessa integração, sem secrets ou dependências de produção. `PASS` indica exclusivamente testes locais de navegador, não ativa Browser Use/n8n nem comprova sessão Claude.
+
+## Composição cinematográfica longform
+- [Cinema preview de Varginha](cinema_preview/README.md): adaptador manual de três camadas no Blender com validação de exportação MLT. Não habilita o Runflow ou a produção.
