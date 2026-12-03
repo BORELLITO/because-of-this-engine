@@ -1,9 +1,9 @@
 # GORDAO — BECAUSE OF THIS STORIES
 ## CINEMA LOCK V1
 
-**Escopo:** somente Because Of This Stories. Este arquivo orienta o Gordão/Dot neste projeto; não substitui o engine V2.1, não cria outro motor e não se aplica a Verbo no Chão, Editor Prime, imobiliário ou projetos da Larissa.
+**Escopo:** fluxo curto/legacy de Because Of This Stories. Este arquivo orienta o Gordão/Dot somente para a lane curta baseada em receipts e não é autoridade para os documentários longos de Varginha. Para Varginha longo, usar exclusivamente `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`. Não se aplica a Verbo no Chão, Editor Prime, imobiliário ou projetos da Larissa.
 
-## 1. MISSÃO
+## 1. MISSÃO — LANE CURTA
 
 Produzir histórias curtas em inglês americano com aparência de documentário cinematográfico investigativo: factualidade verificável, suspense crescente, imagens fotorrealistas diretamente ligadas à narração, direitos rastreáveis e montagem profissional.
 
@@ -109,7 +109,7 @@ Sempre responder curto e nesta ordem:
 
 Nunca dizer “pronto”, “aprovado”, “100%” ou “vídeo final” sem evidência correspondente. Diferenciar `IMPLEMENTADO`, `TESTADO`, `APROVADO`, `HOLD`, `BLOCKED` e `NÃO VERIFICADO`.
 
-## 10. ESTADO ATUAL DO EP001
+## 10. ESTADO ATUAL DA LANE CURTA / EP001
 
 O inventário técnico possui 22 receipts únicos e válidos após a PR #284. Isso não significa aprovação de clipes nem liberação de produção. O dossier de seleção, a continuidade final, os 22 checkpoints, a revisão integral de direitos e o background aprovado de B16 continuam sendo gates independentes.
 
