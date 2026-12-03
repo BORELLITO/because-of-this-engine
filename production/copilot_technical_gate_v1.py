@@ -20,6 +20,13 @@ COPILOT_SCOPE_ALLOWLIST = frozenset(
         ".github/workflows/copilot-technical-gate.yml",
         "docs/COPILOTO_CANONICO_V1.md",
         "ESTADO_ATUAL.md",
+        "AGENTS.md",
+        "README.md",
+        "README_PT.md",
+        "docs/GORDAO_BECAUSE_OF_THIS_CINEMA_LOCK_V1.md",
+        "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
+        "production/varginha_longform_preflight_v21.py",
+        "tests/test_varginha_longform_preflight_v21.py",
         "episodes/brazil-files/episode-001/case-brief.json",
         "episodes/brazil-files/episode-001/narrative-beat-dossier.json",
         "production/brazil_files_clip_source_registry_v1.json",
@@ -183,6 +190,24 @@ def contract_failures(contract: dict[str, Any]) -> list[str]:
         required = {"queue_engine_queue", "eight_analysis_receipts_pass", "brazil_files_crosswalk_pass", "current_memory_and_policy"}
         if set(handoff.get("requires", [])) != required:
             failures.append("runflow_handoff.requires drifted")
+    longform = contract.get("varginha_longform")
+    expected_longform = {
+        "episode_id": "varginha-0001",
+        "engine": "2.1",
+        "creative_flow": "Qwen V2",
+        "mode": "READ_ONLY_LONGFORM_PREFLIGHT",
+        "module": "production/varginha_longform_preflight_v21.py",
+        "authority": "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
+        "execution_order": "LONGFORM_BLOCK_CHECKPOINTS",
+        "secondary_engine": False,
+        "auto_dispatch": False,
+        "can_start_engine": False,
+        "can_publish": False,
+    }
+    if not isinstance(longform, dict) or longform.keys() != expected_longform.keys() or any(
+        type(longform[k]) is not type(v) or longform[k] != v for k, v in expected_longform.items()
+    ):
+        failures.append("Varginha longform read-only contract drifted")
     return failures
 
 
@@ -203,8 +228,16 @@ def _run_regressions(root: Path) -> tuple[bool, str]:
         capture_output=True,
         text=True,
     )
-    output = (result.stdout + "\n" + result.stderr).strip()
-    return result.returncode == 0, output[-4000:]
+    longform = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p",
+         "test_varginha_longform_preflight_v21.py", "-v"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    reports = [r for r in (result, longform) if r.returncode]
+    output = "\n".join((r.stdout + "\n" + r.stderr).strip()[-4000:] for r in reports)
+    return not reports, output
 
 
 def run_gate(root: Path, base_ref: str = "main") -> dict[str, Any]:

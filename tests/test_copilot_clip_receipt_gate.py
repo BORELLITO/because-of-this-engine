@@ -46,14 +46,30 @@ def _receipt(index: int, *, digest: str | None = None) -> dict:
 
 
 class ClipReceiptGateTests(unittest.TestCase):
-    def test_real_staged_inventory_is_blocked_with_four_missing(self):
+    def test_real_staged_inventory_never_unlocks_production(self):
         report = evaluate_clip_receipt_gate(Path(__file__).resolve().parents[1])
-        self.assertEqual(report["status"], "CLIP_RECEIPTS_BLOCKED")
-        self.assertEqual(report["receipt_file_count"], 18)
-        self.assertEqual(report["verified_receipt_count"], 18)
-        self.assertEqual(report["missing_receipts"], 4)
+        self.assertGreater(report["receipt_file_count"], 0)
+        self.assertEqual(report["verified_receipt_count"], report["receipt_file_count"])
+        missing = max(0, MIN_REQUIRED_RECEIPTS - report["verified_receipt_count"])
+        self.assertEqual(report["missing_receipts"], missing)
+        self.assertEqual(report["status"], "CLIP_RECEIPTS_BLOCKED" if missing else "CLIP_RECEIPTS_PASS")
         self.assertFalse(report["production_started"])
         self.assertEqual(report["runflow_handoff"], "BLOCKED")
+
+    def test_expected_shortage_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            receipt_dir = root / RECEIPTS_ROOT
+            receipt_dir.mkdir(parents=True)
+            for index in range(1, MIN_REQUIRED_RECEIPTS - 3):
+                (receipt_dir / f"B{index:02d}-C01.json").write_text(
+                    json.dumps(_receipt(index)), encoding="utf-8"
+                )
+            report = evaluate_clip_receipt_gate(root)
+            self.assertEqual(report["status"], "CLIP_RECEIPTS_BLOCKED")
+            self.assertEqual(report["missing_receipts"], 4)
+            self.assertFalse(report["production_started"])
+            self.assertEqual(report["runflow_handoff"], "BLOCKED")
 
     def test_gate_passes_only_when_all_required_receipts_are_valid(self):
         with tempfile.TemporaryDirectory() as directory:

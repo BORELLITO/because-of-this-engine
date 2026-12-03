@@ -134,7 +134,7 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 
 ## Pendências reais
 
-Varginha 0001: falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
+Varginha 0001: o perfil longform consta no contrato do Copiloto; a CI técnica verifica sua configuração e regressões, sem despachar produção. Falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
 
 1. Manifestos de provedores reais continuam ausentes; o provider readiness
    permanece fail-closed e sem custo. O novo gate de preparação também bloqueia
@@ -145,7 +145,7 @@ Varginha 0001: falta a avaliação criativa da prévia B4. As pendências numera
 3. Nenhum vídeo final foi produzido por estas mudanças.
 4. O preflight do EP001 reconhece o dossiê narrativo, o registro de fontes, a
    semente de pesquisa e o lock de namespace. A trava de recibos contabiliza somente
-   evidências verificadas: há 18 recibos válidos (B01-C01, B01-C02, B03-C01, B03-C02, B02-C01, B04-C02, B05-C03, B06-C03, B07-C01, B08-C02, B09-C01, B10-C01, B11-C01, B12-C02, B13-C01, B14-C04, B15-C01 e B15-C02) e faltam 4 para
+   evidências verificadas: na auditoria histórica havia 18 recibos válidos (B01-C01, B01-C02, B03-C01, B03-C02, B02-C01, B04-C02, B05-C03, B06-C03, B07-C01, B08-C02, B09-C01, B10-C01, B11-C01, B12-C02, B13-C01, B14-C04, B15-C01 e B15-C02) e faltavam 4 para
    o mínimo de 22; B04-C01 foi rejeitado na revisão semântica por expor rosto. O dossiê
    completo de seleção, os 22 checkpoints, continuidade e
    revisão final de direitos/fingerprints continuam pendentes; B12-C02 permanece como reenactment documental, B14-C01 foi rejeitado por desalinhamento semântico e qualquer frame ou identificador do relatório SIAN ainda exige clearance específico.
@@ -158,4 +158,4 @@ Avaliar a prévia B4 de Varginha 0001. Não avançar para o B5 ou para produçã
 
 ### Registro histórico do EP001 Brazil Files, sem autorização de execução
 
-Antes de ativar qualquer produção, concluir os quatro receipts faltantes do EP001, resolver a dependência do background aprovado de B16-C01 ou manter o outro bloqueado, e finalizar o dossier de seleção, continuidade, direitos, mapa visual, karaoke, safe zone e QA. B12-C02 permanece reenactment documental, B14-C03 permanece fora da produção até a licença/Termo de Utilização, e nenhum pacote novo pode contornar o gate. Somente então avaliar dispatch controlado do Runflow.
+O snapshot histórico tinha quatro receipts faltantes. A verificação de 03/12 encontrou 22 comprovantes válidos no inventário, sem liberar seleção, handoff ou produção. O checklist técnico histórico não se aplica a Varginha.
