@@ -1,3 +1,5 @@
+> **Direção vigente (03/12/2026): somente documentários longos em inglês americano.** Shorts, vídeos curtos e cortes derivados estão descontinuados. O [contrato operacional de Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) descreve a Engine V2.1 e seu fluxo criativo Qwen V2. As configurações curtas abaixo são referência técnica histórica: não autorizam novos trabalhos, dispatch, render ou publicação.
+
 # BECAUSE OF THIS — Motor Canônico V2.1
 
 > **Fonte única de verdade:** `production/active_engine_policy.json`  
@@ -15,7 +17,7 @@ Este repositório contém o único motor canônico do canal Because Of This. O e
 - Se a memória/estado canônico estiver desatualizado, a execução deve parar em modo fail-closed até a reconciliação.
 - Alterações em arquivos de autoridade exigem marcador explícito de autorização no PR e passam pelos checks imutáveis antes de qualquer merge.
 
-## Contrato ativo
+## Contrato técnico curto (histórico)
 
 - Idioma: inglês norte-americano (`en-US`).
 - Voz: Gemini TTS direto, modelo `gemini-3.8-flash-tts`, voz `Charon`.

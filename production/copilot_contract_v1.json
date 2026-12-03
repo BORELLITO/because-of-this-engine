@@ -222,5 +222,18 @@
     "requires": "Brazil Files receipts and canonical handoff for new packages",
     "historical_compatibility": "explicit_non_brazil_preview_lane",
     "fail_closed": true
+  },
+  "varginha_longform": {
+    "episode_id": "varginha-0001",
+    "engine": "2.1",
+    "creative_flow": "Qwen V2",
+    "mode": "READ_ONLY_LONGFORM_PREFLIGHT",
+    "module": "production/varginha_longform_preflight_v21.py",
+    "authority": "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
+    "execution_order": "LONGFORM_BLOCK_CHECKPOINTS",
+    "secondary_engine": false,
+    "auto_dispatch": false,
+    "can_start_engine": false,
+    "can_publish": false
   }
 }

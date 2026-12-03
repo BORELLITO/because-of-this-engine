@@ -6,6 +6,10 @@
 **Commit verificado:** `125cf67c6c09879290492d96de3a282952c2657d`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
+## Direção editorial vigente (03/12/2026)
+
+Somente documentários longos em inglês americano; nenhum Short ou corte derivado. O [contrato do piloto Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) é a referência operacional longa: Engine V2.1, fluxo criativo Qwen V2, intro preservada, B4 em HOLD para avaliação. A seção técnica abaixo documenta a arquitetura e o fluxo histórico protegido, não uma autorização para usar Charon, karaoke ou o Runflow curto em Varginha.
+
 ## Estado canônico
 
 O projeto possui um único motor canônico V2.1 e uma única fila operacional.
@@ -130,6 +134,8 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 
 ## Pendências reais
 
+Varginha 0001: o perfil longform consta no contrato do Copiloto; a CI técnica verifica sua configuração e regressões, sem despachar produção. Falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
+
 1. Manifestos de provedores reais continuam ausentes; o provider readiness
    permanece fail-closed e sem custo. O novo gate de preparação também bloqueia
    qualquer pacote Brazil Files sem receipts completos.
@@ -139,7 +145,7 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 3. Nenhum vídeo final foi produzido por estas mudanças.
 4. O preflight do EP001 reconhece o dossiê narrativo, o registro de fontes, a
    semente de pesquisa e o lock de namespace. A trava de recibos contabiliza somente
-   evidências verificadas: há 18 recibos válidos (B01-C01, B01-C02, B03-C01, B03-C02, B02-C01, B04-C02, B05-C03, B06-C03, B07-C01, B08-C02, B09-C01, B10-C01, B11-C01, B12-C02, B13-C01, B14-C04, B15-C01 e B15-C02) e faltam 4 para
+   evidências verificadas: na auditoria histórica havia 18 recibos válidos (B01-C01, B01-C02, B03-C01, B03-C02, B02-C01, B04-C02, B05-C03, B06-C03, B07-C01, B08-C02, B09-C01, B10-C01, B11-C01, B12-C02, B13-C01, B14-C04, B15-C01 e B15-C02) e faltavam 4 para
    o mínimo de 22; B04-C01 foi rejeitado na revisão semântica por expor rosto. O dossiê
    completo de seleção, os 22 checkpoints, continuidade e
    revisão final de direitos/fingerprints continuam pendentes; B12-C02 permanece como reenactment documental, B14-C01 foi rejeitado por desalinhamento semântico e qualquer frame ou identificador do relatório SIAN ainda exige clearance específico.
@@ -148,4 +154,8 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 
 ## Próxima ação prioritária
 
-Antes de ativar qualquer produção, concluir os quatro receipts faltantes do EP001, resolver a dependência do background aprovado de B16-C01 ou manter o outro bloqueado, e finalizar o dossier de seleção, continuidade, direitos, mapa visual, karaoke, safe zone e QA. B12-C02 permanece reenactment documental, B14-C03 permanece fora da produção até a licença/Termo de Utilização, e nenhum pacote novo pode contornar o gate. Somente então avaliar dispatch controlado do Runflow.
+Avaliar a prévia B4 de Varginha 0001. Não avançar para o B5 ou para produção integral sem resolver esse HOLD.
+
+### Registro histórico do EP001 Brazil Files, sem autorização de execução
+
+O snapshot histórico tinha quatro receipts faltantes. A verificação de 03/12 encontrou 22 comprovantes válidos no inventário, sem liberar seleção, handoff ou produção. O checklist técnico histórico não se aplica a Varginha.
