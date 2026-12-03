@@ -2,7 +2,7 @@
 
 ## Canonical authority and scope
 Read these files first: ESTADO_ATUAL.md, production/immutable_core_policy_v1.json, production/active_engine_policy.json, tests/
-Preservar motor canônico V2.1, oito papéis sequenciais, gate de direitos e mídia, karaoke, safe zones, identidade, handoff do Runflow e HOLD de produção. Não modificar núcleo imutável, providers, dispatch, TTS nem publicar.
+Preservar a Engine V2.1 e seus oito papéis, direitos, identidade e HOLD de produção. O canal é exclusivamente longform; consulte o [contrato do piloto](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md). Karaoke, voz/presets verticais e handoff histórico não são autoridade longform. Não alterar núcleo imutável, providers, dispatch, TTS ou publicação.
 
 ## Safe integration policy
 - Operate exclusively in this repository. Confirm current branch and live HEAD before writing.

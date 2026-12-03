@@ -6,6 +6,10 @@
 **Commit verificado:** `125cf67c6c09879290492d96de3a282952c2657d`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
+## Direção editorial vigente (03/12/2026)
+
+Somente documentários longos em inglês americano; nenhum Short ou corte derivado. O [contrato do piloto Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) é a referência operacional longa: Engine V2.1, fluxo criativo Qwen V2, intro preservada, B4 em HOLD para avaliação. A seção técnica abaixo documenta a arquitetura e o fluxo histórico protegido, não uma autorização para usar Charon, karaoke ou o Runflow curto em Varginha.
+
 ## Estado canônico
 
 O projeto possui um único motor canônico V2.1 e uma única fila operacional.
@@ -130,6 +134,8 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 
 ## Pendências reais
 
+Varginha 0001: falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
+
 1. Manifestos de provedores reais continuam ausentes; o provider readiness
    permanece fail-closed e sem custo. O novo gate de preparação também bloqueia
    qualquer pacote Brazil Files sem receipts completos.
@@ -147,5 +153,9 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
    exige mudança separada e autorização específica.
 
 ## Próxima ação prioritária
+
+Avaliar a prévia B4 de Varginha 0001. Não avançar para o B5 ou para produção integral sem resolver esse HOLD.
+
+### Registro histórico do EP001 Brazil Files, sem autorização de execução
 
 Antes de ativar qualquer produção, concluir os quatro receipts faltantes do EP001, resolver a dependência do background aprovado de B16-C01 ou manter o outro bloqueado, e finalizar o dossier de seleção, continuidade, direitos, mapa visual, karaoke, safe zone e QA. B12-C02 permanece reenactment documental, B14-C03 permanece fora da produção até a licença/Termo de Utilização, e nenhum pacote novo pode contornar o gate. Somente então avaliar dispatch controlado do Runflow.

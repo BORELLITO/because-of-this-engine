@@ -1,20 +1,20 @@
 # GORDAO — VARGINHA LONGFORM
-## CINEMA LOCK V2 — REGRA INTEGRADA
+## CINEMA LOCK V2.1 — ORQUESTRAÇÃO DE DOCUMENTÁRIO LONGO
 
-**Status do contrato:** integrado ao fluxo canônico do documentário longo Varginha 0001.  
+**Status:** contrato de direção e pré-validação somente leitura; execução de produção não integrada nem autorizada.  
 **Escopo exclusivo:** documentário longo piloto **Varginha 0001**, em inglês americano, produzido no fluxo **Qwen V2**.  
-Este contrato é separado da lane curta, do Brazil Files e de qualquer EP001 curto. Não reutilizar IDs, engine, estrutura, cortes, duração, presets ou regras da lane curta sem autorização explícita.
+A **Engine V2.1** é a arquitetura única de orquestração. **Qwen V2** é o fluxo criativo aprovado para este piloto, não uma segunda Engine. A linha do canal é exclusivamente documentário longo: sem Shorts, vídeos curtos ou cortes derivados. O ID técnico longo `varginha-0001` não é `episode-001` do Brazil Files (Noite Oficial dos OVNIs). Não importar duração, presets ou ativos do fluxo histórico.
 
 ## 1. Regra-mestra
 
 O documentário será desenvolvido por blocos, com continuidade factual, visual e sonora.
 
 - O **editor de narrativa longform** controla o significado: o que a cena comunica, sua função, ordem, factualidade, grau de certeza e relação com a investigação.
-- O **diretor de arte longform** controla a representação visual: como a cena será vista, com que luz, composição, textura, escala, lente, movimento e continuidade.
+- **Direção de cena** controla ação, reação e continuidade entre planos; **arte** controla época, ambiente, figurino e paleta; **fotografia** controla lente, câmera, luz e composição. As três funções compartilham a capacidade Visual sem mudar o sentido aprovado.
 - O **Gordão** coordena o fluxo sequencial e registra decisões, dependências, bloqueios e evidências.
 - O usuário mantém a aprovação final.
 
-Editor e diretor de arte trabalham no mesmo fluxo Qwen V2, em funções sequenciais e complementares. Eles não constituem motores concorrentes, não alteram fatos e não substituem pesquisa, direitos, QA ou aprovação final.
+A direção longa reutiliza os oito papéis canônicos. Subagentes, quando necessários, entregam evidências estruturadas ao responsável, sem editar a main, aprovar o próprio trabalho, abrir uma nova fila ou iniciar produção.
 
 ## 2. Material já aprovado e imutável
 
@@ -30,6 +30,10 @@ A introdução existente deve ser preservada exatamente como aprovada:
 - o panorama é contexto visual e não representa o local exato do relato.
 
 Não reescrever, regenerar, recortar, substituir, recolorir ou alterar a introdução sem autorização específica. Qualquer conflito com ela gera HOLD.
+
+### Ponto atual do piloto
+
+B1–B2 aprovados; B3 mantém o foco na reação das testemunhas, sem mostrar a figura. B4 **Direto aos relatos** é prévia a partir de 31,5 s e segue em **HOLD** para avaliação criativa. A meta de 15–17 min não é duração verificada. A indicação “narração sem novo texto” protege a versão existente; não significa retirar a voz dos cortes aprovados.
 
 ## 3. Hierarquia de decisão
 
@@ -61,34 +65,30 @@ Responsável pela arquitetura narrativa completa em inglês americano:
 
 O editor não pode inventar documentos, testemunhos, diálogos, datas, locais, criaturas, conclusões ou causalidade. Também não pode transformar hipótese em fato por montagem, narração, trilha ou legenda.
 
-### 4.2 Diretor de arte longform
+### 4.2 Direção visual em sequência
 
-Responsável pela tradução visual da decisão editorial:
+1. **Cena:** ação, reação, entrada e saída, continuidade espacial e progressão em relação à narração.
+2. **Arte:** ambiente, época, figurino, objetos, textura e cor; distinguir arquivo, contexto e reconstituição.
+3. **Fotografia:** enquadramento, lente, profundidade, foco, movimento, luz, contraste e atmosfera.
 
-- estabelecer paleta, contraste, luz, textura e densidade visual;
-- definir composição, lente, profundidade, escala, câmera e movimento;
-- manter coerência de época, ambiente, clima, figurino, objetos e continuidade física;
-- diferenciar visualmente arquivo real, reconstituição dramatizada, contexto geográfico e interpretação visual;
-- preservar a estética documental: preto, branco e vermelho como acento controlado, suspense sóbrio e textura cinematográfica;
-- evitar aparência de videogame, fantasia, slideshow, filtro pesado, excesso de IA ou espetáculo sem função narrativa;
-- propor soluções visuais que expressem exatamente o significado aprovado pelo editor.
-
-O diretor de arte não pode mudar o sentido da cena para torná-la mais bonita, dramática ou chamativa. Não pode criar evidência, inventar texto, deslocar época/local, alterar a introdução ou usar um clipe genérico quando a narração exige correspondência específica.
+As três funções devem representar exatamente a intenção editorial. Não dramatizar como fato, esconder limites por montagem ou trocar a introdução para obter impacto.
 
 ## 5. Ordem operacional do mesmo motor
 
-A sequência obrigatória é:
+0. Inicializar um bloco: run, episódio, bloco, versão, main de referência, branch, insumos e riscos.
+1. Congelar narração exata, roteiro, objetivo, introdução, ativos aprovados, créditos e restrições.
+2. Pesquisa e Fatos: registrar fonte primária e classificar fatos, testemunhos, alegações, hipóteses, contradições e lacunas. Se não houver suporte, HOLD.
+3. Narrativa: decidir pergunta, emoção, grau de certeza, revelação, imagem necessária e exclusões.
+4. Visual / Cena: definir ação, reação, planos, eixo, progressão e relação com a voz.
+5. Visual / Arte e Fotografia: tratar época, mundo, cor, composição, óptica, luz e movimento.
+6. Visual / Seleção: classificar candidatos e descartar material genérico ou enganoso.
+7. Direitos: conferir licença por ativo após a seleção e antes de usar, incluindo proveniência, reutilização e crédito.
+8. Timeline: montar provisoriamente com voz e direção aprovadas, mídia validada, legendas em sincronia e nenhum fallback.
+9. QA independente: revisar fatos, narrativa, cena, arte/fotografia, direitos, continuidade, áudio, legendas, duplicação e técnica; o único revisor não pode ser o produtor.
+10. Gate e Entrega: validar o pacote e preparar uma decisão de versão. A aprovação criativa e final é exclusivamente do usuário.
+11. Só após aprovação explícita vinculada à versão/hash: congelar o pacote, registrar a decisão, preservar rollback e impedir troca automática.
 
-1. editor de narrativa longform;
-2. pesquisa e auditoria de fatos;
-3. diretor de arte longform;
-4. continuidade visual e prevenção de duplicação;
-5. direitos, proveniência e créditos;
-6. áudio, timeline e legendas;
-7. QA técnico, factual, editorial, visual e de direitos;
-8. aprovação final do usuário.
-
-Essa ordem não cria engines paralelas. É um único runflow controlado, com checkpoints e handoffs registrados. Nenhuma etapa posterior pode apagar uma decisão factual anterior sem registrar o conflito.
+A ordem acima é de checkpoints do **documentário**, não uma alteração na ordem de dispatch do Copiloto histórico. Em particular, Direitos valida os materiais escolhidos pelo Visual. A pré-validação reaproveita os oito identificadores canônicos sem chamar executores, providers, TTS, rede, fila, render ou publicação. Um recibo ou relatório de teste não libera o vídeo.
 
 ## 6. Classificação visual obrigatória
 
@@ -211,15 +211,30 @@ Toda atualização deve informar, nesta ordem:
 
 **Onde estamos:** Varginha 0001, bloco atual, versão do contrato e estado.  
 **Decisão do editor:** função narrativa, significado e limites factuais.  
-**Decisão do diretor de arte:** representação visual, continuidade e exclusões.  
+**Cena / Arte / Fotografia:** ação e progressão, ambiente e estética, câmera e luz.  
+**Direitos:** fontes, licenças, créditos e pendências.  
 **Preservado:** introdução, ativos, créditos e decisões aprovadas.  
 **Executado:** ações realizadas e arquivos/IDs afetados.  
 **Validado:** testes e evidências verificáveis.  
 **Bloqueado:** pendências, riscos e motivo do HOLD/BLOCKED.  
 **Próximo passo único:** a ação de maior impacto que estiver autorizada.
 
-## 14. Regra final
+## 14. Uso da pré-validação
 
-O longform Varginha será conduzido por blocos, em um único motor Qwen V2, com editor controlando o significado e diretor de arte controlando a representação. O Gordão coordena; o usuário aprova.
+Execute a partir da raiz do checkout:
+
+```sh
+python -m production.varginha_longform_preflight_v21 registro.json \
+  --main-sha <sha-verificado-da-main> --intro-sha256 <hash-da-intro-aprovada>
+python -m unittest discover -s tests -p 'test_varginha_longform_preflight_v21.py'
+```
+
+Forneça a revisão e o hash a partir das fontes confirmadas, independentemente do registro submetido. O registro JSON contém run, episódio, bloco, branch, versão, idioma/fluxo/formato, insumos congelados e bloqueios; os recibos em sequência ligam a cada etapa seu papel, produtor, evidência e o hash da etapa anterior. O protocolo narrativo deste documento continua obrigatório: a pré-validação checa estrutura e referências declaradas, não autentica direitos, revisores, arquivos, material de origem ou decisões humanas. Use os testes como exemplo de estrutura, nunca como evidência do episódio.
+
+O módulo só lê o registro. Com evidências estruturadas completas, retorna TESTADO e o hash do candidato para revisão humana. Se faltar suporte, bloqueia ou mantém HOLD; não emite APROVADO. Nenhuma autorização de render ou publicação é emitida. Alterar introdução/ativos aprovados ou estrutura de produção, gastar, publicar, excluir ou fechar o vídeo exige decisão específica.
+
+## 15. Regra final
+
+O longform Varginha será conduzido por blocos, na Engine V2.1, com o fluxo criativo Qwen V2, com editor controlando o significado e diretor de arte controlando a representação. O Gordão coordena; o usuário aprova.
 
 Preservar a introdução. Não misturar a lane curta. Não inventar evidência. Não usar material inadequado para preencher lacuna. Trabalhar uma camada por vez, registrar a proveniência e bloquear o que não puder ser demonstrado.

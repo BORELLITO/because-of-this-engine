@@ -1,3 +1,5 @@
+> **Direção vigente (03/12/2026): somente documentários longos em inglês americano.** Shorts, vídeos curtos e cortes derivados estão descontinuados. O [contrato operacional de Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) descreve a Engine V2.1 e seu fluxo criativo Qwen V2. As configurações curtas abaixo são referência técnica histórica: não autorizam novos trabalhos, dispatch, render ou publicação.
+
 > **ESTADO CANÔNICO (07/11/2026):** consulte primeiro `production/active_engine_policy.json`.
 > A política declara a candidata V2.1 factual com Gemini TTS/Charon direto,
 > `production/canonical_entrypoint.py` como validador somente leitura,
@@ -8,7 +10,7 @@
 
 # BECAUSE OF THIS — Brazil Files / Motor canônico V2.1 Gemini TTS/Charon
 
-## Nova linha editorial principal
+## Linha editorial Brazil Files (histórico)
 
 O canal agora é dedicado a casos sobrenaturais, lendas e mistérios brasileiros
 contados em inglês para audiência internacional. O contrato editorial está em
@@ -24,7 +26,7 @@ A numeração editorial foi reiniciada: o próximo vídeo brasileiro será o
 **Episódio 001**. IDs técnicos antigos permanecem congelados para auditoria e
 não entram na nova contagem.
 
-## Operação única: Runflow Mestre
+## Runflow Mestre curto (histórico)
 
 Para uma produção preparada, use `.github/workflows/because-of-this-runflow.yml`.
 Ele recebe o episódio e o checkpoint Gemini/Charon com legendas, executa intake
