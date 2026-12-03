@@ -33,7 +33,7 @@ Não reescrever, regenerar, recortar, substituir, recolorir ou alterar a introdu
 
 ### Ponto atual do piloto
 
-B1–B2 aprovados; B3 mantém o foco na reação das testemunhas, sem mostrar a figura. B4 **Direto aos relatos** é prévia a partir de 31,5 s e segue em **HOLD** para avaliação criativa. A meta de 15–17 min não é duração verificada. A indicação “narração sem novo texto” protege a versão existente; não significa retirar a voz dos cortes aprovados.
+B1–B2 aprovados; B3 mantém o foco na reação das testemunhas, sem mostrar a figura. O Teste A de 14 s foi aprovado como referência, sem substituir automaticamente a introdução. A troca B3→B4 aos 31,5 s foi rejeitada como corte seco; a transição lateral V4, prévia isolada, segue em **HOLD** para avaliação criativa. A meta de 15–17 min não é duração verificada. A indicação “narração sem novo texto” protege a versão existente; não significa retirar a voz dos cortes aprovados.
 
 ## 3. Hierarquia de decisão
 
@@ -177,6 +177,14 @@ Aplicar somente o contrato audiovisual do longform Varginha/Qwen V2.
 - Toda alteração temporal deve respeitar a clareza da narração, a continuidade visual e o ritmo investigativo.
 - As legendas devem ser sincronizadas e legíveis conforme o contrato longform aprovado; não presumir automaticamente o formato karaoke da lane curta.
 - Logo, encerramento e safe zones só podem ser aplicados conforme as versões longform aprovadas.
+
+### Trava de montagem corrida e antecipação de falhas
+
+- Antes de renderizar o bloco, decidir **para que serve cada emenda**. Marcar na timeline imagem, voz, ambiente e texto que entram e saem. Um corte seco pode ser a escolha certa se for intencional; não entregar um corte seco no lugar da transição planejada.
+- Revisar a sequência montada no FPS de entrega. Render mais alto pode ajudar a construir uma animação, mas exportar a 60 fps ou duplicar quadros não comprova fluidez. Conferir movimento, congelamentos, saltos, foco e sobreposição em velocidade normal, e inspecionar quadros onde houver dúvida.
+- Para cada emenda do trecho, verificar contexto antes e depois, legibilidade, voz/ambiente no corte, licenças e identificação de arquivo ou reconstituição. Se houver tranco ou efeito ausente, ponto sem função narrativa, áudio deslocado, legenda ilegível ou falha de procedência: HOLD. Corrigir primeiro, não entregar a falha como se fosse apenas uma escolha do usuário.
+- O teste isolado ajuda a diagnosticar; não substitui a montagem corrida. O gate requer FPS da timeline e do export iguais, hash do arquivo revisado, janela de quadros e evidências por emenda, mais QA independente ligado ao mesmo hash. Conferir novamente a montagem completa antes de pedir aprovação final. Este gate valida o registro, não assiste o filme nem promete aprovação criativa.
+- Ao entregar, indique o problema que já antecipou e resolveu, o que foi preservado e a próxima decisão útil. Não empilhe testes nem avance para o B5 enquanto a troca B3→B4 estiver em avaliação.
 
 ## 11. Status permitidos
 

@@ -28,8 +28,14 @@ def fixture():
                         "format","resolution","narrative_fit","disclosure"),"fixture"),
         "id":"a","classification":"RECONSTITUIÇÃO DRAMATIZADA",
         "sha256":"2"*64,"duration_seconds":3,"reuse":"CLEAR"}]},
-        timeline={"timeline_sha256":"3"*64,"narration_sha256":"4"*64,"fallback_used":False},
-        qa={"checks":dict.fromkeys(REVIEWS,"test evidence")},delivery={"package_sha256":"5"*64})
+        timeline={"timeline_sha256":"3"*64,"narration_sha256":"4"*64,"fallback_used":False,
+          "assembly_review":{"mode":"ASSEMBLED_CONTINUITY", "export_sha256":"6"*64,
+          "timeline_fps":"24/1", "export_fps":"24/1", "unresolved":[],
+          "cadence_checked":True, "full_playback_checked":True, "voice_checked":True,
+          "editorial_purpose":"fixture", "seams":[{"before_frame":18,"seam_frame":24,"after_frame":32,
+          "planned":"TRANSITION","observed":"TRANSITION","reason":"fixture","visual_evidence":"fixture",
+          "audio_evidence":"fixture","motion_checked":True,"text_checked":True}]}},
+        qa={"checks":dict.fromkeys(REVIEWS,"test evidence"),"reviewed_export_sha256":"6"*64},delivery={"package_sha256":"5"*64})
     record["receipts"] = []
     for stage in STAGES:
         row = dict(stage=stage, role=OWNERS[stage], producer=OWNERS[stage],
@@ -86,3 +92,23 @@ class LongformPreflight(unittest.TestCase):
         a = fixture()
         a["receipts"][STAGES.index("rights")]["evidence"]["assets"][0]["disclosure"] = "NONE"
         self.assertEqual(run(a)["reason"], "rights_incomplete_or_reuse_blocked")
+
+    def test_assembly_is_required_and_fps_must_match(self):
+        for key, value in (("mode","ISOLATED"),("export_fps","60/1"),("unresolved",["freeze"]),
+                           ("full_playback_checked",False),("seams",[])):
+            a=fixture()
+            review=a["receipts"][STAGES.index("timeline")]["evidence"]["assembly_review"]
+            review[key]=value
+            self.assertEqual(run(a)["reason"],"assembly_continuity_not_validated")
+
+    def test_unexpected_cut_or_window_without_context_blocks(self):
+        for key,value in (("observed","CUT"),("before_frame",24),("audio_evidence","")):
+            a=fixture()
+            review=a["receipts"][STAGES.index("timeline")]["evidence"]["assembly_review"]
+            review["seams"][0][key]=value
+            self.assertEqual(run(a)["reason"],"assembly_continuity_not_validated")
+
+    def test_qa_cannot_validate_a_different_export(self):
+        a=fixture()
+        a["receipts"][STAGES.index("qa")]["evidence"]["reviewed_export_sha256"]="7"*64
+        self.assertEqual(run(a)["reason"],"qa_export_mismatch")
