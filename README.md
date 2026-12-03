@@ -1,3 +1,5 @@
+> **Current editorial direction: long-form documentaries in American English only.** Shorts, other short-form videos, and derivative short cuts are discontinued. The pilot is **Varginha 0001**, refined one block at a time under the [pilot's long-form cinema contract](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md). The V2.1/Charon engine documented below is preserved as a legacy short-form runtime; do not use it for new editorial work. Its historical `episode-001` (the Official UFO Night) is not the Varginha pilot. This note does not enable production, rendering, TTS, or publishing.
+
 # BECAUSE OF THIS — Motor Canônico V2.1
 
 > **Fonte única de verdade:** `production/active_engine_policy.json`  

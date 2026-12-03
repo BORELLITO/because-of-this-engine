@@ -1,3 +1,5 @@
+> **Direção editorial vigente: documentários longos em inglês americano.** O canal não produz Shorts nem vídeos curtos, incluindo cortes derivados. O piloto é **Varginha 0001**, em lapidação por blocos, conforme o [contrato cinematográfico do piloto](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md). A documentação V2.1/Charon abaixo descreve o motor curto legado, mantido apenas para auditoria. O ID histórico `episode-001` (Noite Oficial dos OVNIs) não é o piloto Varginha. Este registro não ativa produção, render, TTS ou publicação.
+
 > **ESTADO CANÔNICO (07/11/2026):** consulte primeiro `production/active_engine_policy.json`.
 > A política declara a candidata V2.1 factual com Gemini TTS/Charon direto,
 > `production/canonical_entrypoint.py` como validador somente leitura,
