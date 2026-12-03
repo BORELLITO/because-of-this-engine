@@ -71,7 +71,22 @@ class CopilotLevelTests(unittest.TestCase):
             "missing_provider": "BLOCKED",
             "unsafe_manifest": "FAIL_CLOSED",
         }
+        contract["varginha_longform"] = {
+            "episode_id": "varginha-0001",
+            "engine": "2.1",
+            "creative_flow": "Qwen V2",
+            "mode": "READ_ONLY_LONGFORM_PREFLIGHT",
+            "module": "production/varginha_longform_preflight_v21.py",
+            "authority": "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
+            "execution_order": "LONGFORM_BLOCK_CHECKPOINTS",
+            "secondary_engine": False,
+            "auto_dispatch": False,
+            "can_start_engine": False,
+            "can_publish": False,
+        }
         self.assertEqual(contract_failures(contract), [])
+        contract["varginha_longform"]["auto_dispatch"] = True
+        self.assertIn("Varginha longform read-only contract drifted", contract_failures(contract))
 
     def test_level_one_declares_all_eight_executable_roles(self):
         contract = json.loads((ROOT / ".." / "production" / "copilot_contract_v1.json").read_text(encoding="utf-8"))
