@@ -1,7 +1,7 @@
 # GORDAO — VARGINHA LONGFORM
 ## CINEMA LOCK V1
 
-**Escopo exclusivo:** documentário longo piloto **Varginha 0001**, em inglês americano. Este fluxo é separado da lane curta/Brazil Files, possui contrato próprio e usa **Qwen V2**. Não reutilizar IDs, engine, estrutura, cortes ou regras de EP001 curto sem autorização explícita.
+**Escopo exclusivo:** documentário longo piloto **Varginha 0001**, em inglês americano. Este fluxo é separado do motor curto legado/Brazil Files, possui contrato próprio e usa **Qwen V2**. Não reutilizar IDs, engine, estrutura, cortes ou regras de EP001 curto sem autorização explícita.
 
 ## 1. OBJETIVO
 
@@ -12,7 +12,7 @@ A direção é documental, sombria e imersiva; não é terror ficcional apresent
 ## 2. ESTADO JÁ CONFIRMADO
 
 - A introdução do piloto já foi produzida e deve ser preservada.
-- A prévia registrada contém:
+- A primeira prévia visual de localização, anterior aos cortes integrados com voz, continha:
   - vinheta de aproximadamente 7,5 s;
   - bloco de localização de aproximadamente 12,5 s;
   - sem nova narração nessa prévia;
@@ -21,7 +21,7 @@ A direção é documental, sombria e imersiva; não é terror ficcional apresent
   - panorama real de Varginha de 2015 separado em camadas de grama e cidade, com velocidades diferentes;
   - o panorama não deve ser descrito como fotografia do local exato do relato.
 - Créditos da prévia: imagens de Felipe Trombini (2015) e Gabriel Moura (2022), com licenças CC BY 3.0/4.0 conforme o arquivo de créditos.
-- O projeto está em produção por blocos. O Bloco 4 aguarda avaliação; não declarar o piloto concluído enquanto essa avaliação, continuidade e QA não forem encerrados.
+- Blocos 1–2 aprovados. O Bloco 3 preserva a reação das testemunhas; não mostra a figura. O Bloco 4, **Direto aos relatos**, é uma prévia que começa aos **31,5 s**, não um bloco aprovado. Aguardar avaliação antes de avançar.
 
 Não regenerar, substituir ou “melhorar” a introdução sem pedido específico. Qualquer alteração deve preservar sua função, créditos, enquadramento e continuidade.
 
@@ -35,7 +35,18 @@ Não regenerar, substituir ou “melhorar” a introdução sem pedido específi
 
 Quando houver conflito com regras de Shorts, aplicar o contrato longo de Varginha e registrar a diferença. Não resolver conflito por cópia silenciosa de configurações antigas.
 
-## 4. ESTRUTURA CINEMATOGRÁFICA LONGA
+## 4. RESPONSABILIDADE EDITORIAL E DIREÇÃO DE ARTE
+
+Gordão coordena uma sequência de revisão, não um novo motor ou uma promessa de agentes automatizados.
+
+- **Editor de narrativa:** define o que o bloco comunica, a ordem, a classificação factual e a relação de cada plano com a narração em inglês americano.
+- **Diretor de arte:** interpreta essa intenção em imagem, luz, cor, escala, movimento e continuidade. Não altera os fatos, o roteiro aprovado ou a introdução para obter impacto visual.
+- **Pesquisa e fatos → continuidade → direitos e proveniência → áudio e timeline → QA:** verificar origens e limites, época e eixo, licença e créditos, identificação de reconstituição e sincronismo. Validar início, meio, fim e encaixe com os demais blocos.
+- Conflito que não puder ser resolvido preservando as aprovações fica em **HOLD**. A aprovação final é do usuário; nenhum render, arquivo ou revisão técnica a substitui.
+
+A direção vigente do canal é documentário longo. Não planejar Shorts, vídeos curtos ou cortes derivados. Para Varginha, a meta de 15–17 minutos não é duração comprovada nem autorização para fechar o filme. Produção integral permanece em pausa; apenas lapidação por bloco.
+
+## 5. ESTRUTURA CINEMATOGRÁFICA LONGA
 
 Cada bloco precisa ter função narrativa clara:
 
@@ -50,7 +61,7 @@ Cada bloco precisa ter função narrativa clara:
 
 O ritmo deve alternar tensão, informação, silêncio, observação e consequência. Não transformar todos os blocos em sequência de sustos. A câmera deve servir à investigação: movimento, paralaxe, zoom, rack focus e transição somente quando ajudarem a frase, a escala ou a descoberta.
 
-## 5. REGRA DE IMAGEM
+## 6. REGRA DE IMAGEM
 
 Antes de aprovar qualquer plano, responder:
 
@@ -63,7 +74,7 @@ Antes de aprovar qualquer plano, responder:
 
 Se a imagem apenas “tem clima de Varginha”, mas não serve à frase, ela é genérica e fica em HOLD. Atmosfera pode complementar a narrativa; nunca substituir evidência.
 
-## 6. ARQUIVO, RECONSTITUIÇÃO E FONTE
+## 7. ARQUIVO, RECONSTITUIÇÃO E FONTE
 
 - **Arquivo real:** identificar origem, data, titularidade e licença/uso.
 - **Reconstituição:** encenar visualmente uma possibilidade; divulgar como DRAMATIZED REENACTMENT quando exigido.
@@ -72,7 +83,7 @@ Se a imagem apenas “tem clima de Varginha”, mas não serve à frase, ela é 
 
 Nunca fabricar footage de 1996, documento, uniforme, criatura, testemunha, encontro, diálogo, objeto ou identificação. Não tratar imagem gerada, stock ou reconstrução como prova histórica.
 
-## 7. DIREÇÃO VISUAL
+## 8. DIREÇÃO VISUAL
 
 - Fotorealismo sóbrio, escuro e denso; luz natural ou motivada; vermelho pontual; textura documental discreta.
 - Evitar aparência de videogame, fantasia, slideshow, filtro pesado, CGI óbvio ou “cara de IA”.
@@ -81,7 +92,7 @@ Nunca fabricar footage de 1996, documento, uniforme, criatura, testemunha, encon
 - Preservar personagens, ambientes, clima, horário, eixo, direção da luz e lógica física entre planos.
 - Não revelar a criatura ou uma explicação sobrenatural antes do momento previsto pelo roteiro.
 
-## 8. ÁUDIO, NARRAÇÃO E LEGENDAS
+## 9. ÁUDIO, NARRAÇÃO E LEGENDAS
 
 Usar exclusivamente o contrato de áudio do fluxo longo/Qwen V2. Não importar automaticamente voz, duração, mix, legenda ou preset do fluxo curto. Não trocar provedor ou fazer fallback silencioso.
 
@@ -89,25 +100,25 @@ A narração em inglês americano deve ser natural, grave e investigativa. Pausa
 
 Legendas, logo, safe zones, resolução, proporção e duração devem seguir o contrato longo aprovado. Não copiar posições do Short sem validação do projeto Varginha.
 
-## 9. PROTOCOLO POR BLOCO
+## 10. PROTOCOLO POR BLOCO
 
 Para cada bloco, produzir e revisar:
 
 1. objetivo narrativo;
 2. trecho exato da narração;
 3. classificação factual;
-4. shot list;
-5. fonte/licença ou disclosure de reconstituição;
-6. continuidade com blocos vizinhos;
-7. tratamento de câmera, luz, cor e som;
-8. exclusões obrigatórias;
+4. decisão editorial e direção de arte;
+5. shot list e exclusões obrigatórias;
+6. fonte/licença, criador, crédito e identificação de reconstituição;
+7. continuidade com blocos vizinhos;
+8. tratamento de câmera, luz, cor e som;
 9. versão gerada/editada;
 10. revisão de início, meio e fim;
 11. decisão: IMPLEMENTADO, TESTADO, APROVADO, HOLD, BLOCKED ou NÃO VERIFICADO.
 
 Não avançar para o próximo bloco apenas porque o arquivo foi renderizado. Render técnico não é aprovação cinematográfica.
 
-## 10. RESPOSTA OBRIGATÓRIA DO GORDÃO
+## 11. RESPOSTA OBRIGATÓRIA DO GORDÃO
 
 Responder de forma curta:
 

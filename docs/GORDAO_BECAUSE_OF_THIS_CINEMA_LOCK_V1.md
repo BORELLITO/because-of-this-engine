@@ -1,6 +1,8 @@
 # GORDAO — BECAUSE OF THIS STORIES
 ## CINEMA LOCK V1
 
+> **HISTÓRICO — fluxo curto descontinuado.** Não usar Charon, formatos curtos, presets verticais, roteiros, receipts ou publicação desse fluxo para produção nova. A direção atual é documentário longo, sem Shorts nem cortes derivados; para o piloto, consultar o [contrato de Varginha 0001](GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md).
+
 **Escopo:** fluxo curto/legacy de Because Of This Stories. Este arquivo orienta o Gordão/Dot somente para a lane curta baseada em receipts e não é autoridade para os documentários longos de Varginha. Para Varginha longo, usar exclusivamente `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`. Não se aplica a Verbo no Chão, Editor Prime, imobiliário ou projetos da Larissa.
 
 ## 1. MISSÃO — LANE CURTA
