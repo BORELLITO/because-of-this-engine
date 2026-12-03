@@ -39,6 +39,37 @@ def label(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def valid_assembly_review(review):
+    if (not isinstance(review, dict) or review.get("mode") != "ASSEMBLED_CONTINUITY"
+            or not is_hash(review.get("export_sha256")) or review.get("unresolved") != []
+            or review.get("cadence_checked") is not True
+            or review.get("full_playback_checked") is not True
+            or review.get("voice_checked") is not True
+            or not label(review.get("editorial_purpose"))):
+        return False
+    fps = review.get("export_fps")
+    if (not isinstance(fps, str) or re.fullmatch(r"[1-9][0-9]{0,5}/[1-9][0-9]{0,5}", fps) is None
+            or fps != review.get("timeline_fps")):
+        return False
+    seams = review.get("seams")
+    if not isinstance(seams, list) or not seams:
+        return False
+    last = -1
+    for seam in seams:
+        if not isinstance(seam, dict):
+            return False
+        before, at, after = (seam.get(k) for k in ("before_frame", "seam_frame", "after_frame"))
+        if (not all(type(n) is int for n in (before, at, after))
+                or not (0 <= before < at < after) or at <= last
+                or seam.get("planned") not in ("CUT", "TRANSITION")
+                or seam.get("observed") != seam.get("planned")
+                or any(not label(seam.get(k)) for k in ("reason", "visual_evidence", "audio_evidence"))
+                or seam.get("motion_checked") is not True or seam.get("text_checked") is not True):
+            return False
+        last = at
+    return True
+
+
 def check(record, *, trusted_main, trusted_intro):
     """Check recorded evidence references; does not authenticate witnesses or approval."""
     done = []
@@ -76,6 +107,7 @@ def check(record, *, trusted_main, trusted_intro):
                   "format", "main_commit", "block_id", "version", "branch", "frozen")})
     producer_ids = set()
     selected = set()
+    reviewed_export = None
     for i, stage in enumerate(STAGES):
         if i == len(receipts):
             return result("HOLD", "missing_stage_evidence", stage)
@@ -127,9 +159,15 @@ def check(record, *, trusted_main, trusted_intro):
                     or not is_hash(evidence.get("narration_sha256"))
                     or evidence.get("fallback_used") is not False):
                 return result("HOLD", "timeline_or_audio_not_validated", stage)
+            review = evidence.get("assembly_review")
+            if not valid_assembly_review(review):
+                return result("HOLD", "assembly_continuity_not_validated", stage)
+            reviewed_export = review["export_sha256"]
         if stage == "qa":
             if producer in producer_ids:
                 return result("HOLD", "qa_not_independent", stage)
+            if evidence.get("reviewed_export_sha256") != reviewed_export:
+                return result("HOLD", "qa_export_mismatch", stage)
             checks = evidence.get("checks")
             if not isinstance(checks, dict) or not all(label(checks.get(k)) for k in REVIEWS):
                 return result("HOLD", "missing_qa_evidence", stage)
