@@ -245,6 +245,7 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 - A amostra `Varginha_Qwen_Direcao_V2.mp3` é a referência vocal aprovada recuperada: Library `libfile_148253939bec81919a43dce02f014981`, 14,208 s, 170.828 bytes, SHA-256 `2ec2d6b4167ca86769002483b0199eab7658944c46a9ffa85101ee475143252b`. Ela é uma referência curta, não um master longform.
 - A prévia V8 possui 42,083 s e áudio AAC estéreo a 48 kHz; a extração auditada tem SHA-256 `7a0b73268ce4b5fe9d9fb1cb456a07a274323a92e9bdd1572ec4e08b6e8cce12`. A comparação limitada com os primeiros 14,208 s da amostra Qwen teve correlação máxima `0,020377`; por mixagem/processamento isso não identifica a voz, mas também não comprova que a tomada Qwen recuperada foi incorporada à V8.
 - Duas referências Qwen adicionais foram auditadas: `Varginha_Abertura_Qwen_V2.mp3` (Library `libfile_ce1016295e108191ae6d501708262662`, 17,832 s, SHA-256 `64895874cade46eb002c30c2a47218566e57527fd9626a412d5bbb67fe44d19c`) e `Varginha_Qwen_Audicao_Inquerito.mp3` (Library `libfile_5bce6bb3e280819180a086e780f6ed8f`, 13,656 s, SHA-256 `e4e1878ab11b72a05687449a3ad0174a22e0b17914f90cad3edf63a193f32c9c`).
+- Auditoria complementar encontrou dois arquivos históricos adicionais na Library: `Varginha_Abertura_Michael.mp3` (Library `libfile_b9a0d35523c08191a8160094550f1c4f`, 22,968 s, MP3 24 kHz mono, SHA-256 `87273d2fca2212bbaf88360cbd86c425921bf6139a5e6faae30bde3b1d99ea26`) e `Varginha_Abertura_Montagem.mp3` (Library `libfile_db509fff8c1c8191a3f37b169df3032a`, 17,184 s, MP3 24 kHz mono, SHA-256 `706ba45037f3cf41c767b37bbdfae384078a064259eff7aff38dae8c9956f569`). Ambos são samples/montagens históricas sem receipt e não são master longform; foram preservados somente para auditoria.
 - As correlações máximas dessas duas referências contra a abertura da V8 foram `0,025219` e `0,013195`; por mixagem/processamento, isso não identifica voz, e nenhuma tomada foi promovida como áudio exato da V8.
 - Os samples nomeados Onyx não possuem receipt de provider/voice ID nem vínculo documental com a prévia R2; o nome do arquivo não prova a identidade da voz audível.
 
@@ -263,7 +264,7 @@ O lock longform mantém a referência Qwen V2 como `APROVADO somente como refer�
 
 ### Estado após a auditoria
 
-- **IMPLEMENTADO:** evidência do GitHub, artifacts, dois samples Onyx e três referências Qwen da Library reconciliados; HEAD e lock registrados.
+- **IMPLEMENTADO:** evidência do GitHub, artifacts, dois samples Onyx, três referências Qwen e dois samples/montagens históricos adicionais da Library reconciliados; HEAD e lock registrados.
 - **TESTADO:** buscas de paths e artifacts; materialização somente para auditoria; `ffprobe` e SHA-256 dos cinco samples conferidos; extração/comparação limitada da V8.
 - **VALIDADO:** Qwen é a referência vocal documentada; a tomada MP3 recuperada não foi comprovada como o áudio incorporado na V8 e os dois samples nomeados Onyx não têm identidade de voz verificável.
 - **APROVADO:** preservação dos dois samples originais; nenhum áudio foi copiado para produção, renomeado, promovido ou reutilizado.
