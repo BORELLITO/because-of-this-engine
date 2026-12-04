@@ -31,6 +31,31 @@ A introdução existente deve ser preservada exatamente como aprovada:
 
 Não reescrever, regenerar, recortar, substituir, recolorir ou alterar a introdução sem autorização específica. Qualquer conflito com ela gera HOLD.
 
+## Emenda de reinício do candidato (2026-12-04)
+
+A decisão explícita mais recente do usuário supersede, **somente para o novo candidato de reinício**, a meta histórica não verificada de 15–17 minutos. O novo alvo editorial é **8–10 minutos**, com duração de trabalho de aproximadamente **9 minutos (540 s)**.
+
+Esta emenda não cria uma Engine, fila ou workflow paralelo. A orquestração continua na Engine V2.1, com os mesmos oito papéis canônicos, execução serial, gates fail-closed e aprovação final humana.
+
+### Perfil de voz candidato
+
+- provedor candidato: **OpenAI TTS**;
+- voz candidata: **onyx**;
+- idioma: `en-US`;
+- estado: **HOLD / NÃO VERIFICADO**;
+- motivo: a preferência foi informada, mas ainda não existe receipt do áudio que comprove provedor, modelo, voice ID, parâmetros, duração e SHA-256;
+- fallback: proibido;
+- TTS, render, dispatch e publicação: permanecem bloqueados.
+
+A documentação oficial registra `onyx` entre as vozes built-in da API, mas essa disponibilidade não prova que o arquivo de referência `214973.mp4` tenha sido gerado com essa voz nem autoriza uma chamada de produção. O modelo/provedor efetivo deverá ser registrado antes do TTS.
+
+### Isolamento e preservação
+
+- O perfil histórico Qwen V2 continua preservado como baseline documental; não é uma segunda Engine.
+- A lane curta, sua política Charon e seus ativos não são importados para o novo longform.
+- O novo candidato começa do zero; introdução, clipes, áudio e montagem históricos não são apagados nem reutilizados automaticamente.
+- Nenhuma imagem, voz ou montagem é promovida a APROVADO por esta emenda.
+
 ### Ponto atual do piloto
 
 B1–B2 aprovados; B3 mantém o foco na reação das testemunhas, sem mostrar a figura. B4 **Direto aos relatos** é prévia a partir de 31,5 s e segue em **HOLD** para avaliação criativa. A meta de 15–17 min não é duração verificada. A indicação “narração sem novo texto” protege a versão existente; não significa retirar a voz dos cortes aprovados.
@@ -235,6 +260,6 @@ O módulo só lê o registro. Com evidências estruturadas completas, retorna TE
 
 ## 15. Regra final
 
-O longform Varginha será conduzido por blocos, na Engine V2.1, com o fluxo criativo Qwen V2, com editor controlando o significado e diretor de arte controlando a representação. O Gordão coordena; o usuário aprova.
+O longform Varginha será conduzido por blocos na Engine V2.1, com o fluxo criativo Qwen V2 como baseline de orquestração, com editor controlando o significado e diretor de arte controlando a representação. A emenda de reinício acima registra o novo candidato de 8–10 minutos e a voz candidata sem ativá-la. O Gordão coordena; o usuário aprova.
 
-Preservar a introdução. Não misturar a lane curta. Não inventar evidência. Não usar material inadequado para preencher lacuna. Trabalhar uma camada por vez, registrar a proveniência e bloquear o que não puder ser demonstrado.
+Preservar materiais históricos. Não misturar a lane curta. Não inventar evidência. Não usar material inadequado para preencher lacuna. Trabalhar uma camada por vez, registrar a proveniência e bloquear o que não puder ser demonstrado.
