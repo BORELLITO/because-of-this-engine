@@ -3,7 +3,7 @@
 **Data da verificação:** 2026-12-02  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**Commit verificado:** `125cf67c6c09879290492d96de3a282952c2657d`  
+**Commit verificado:** `f0077f7b3a71407b902263ad872853b793e0eed2`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Direção editorial vigente (03/12/2026)
