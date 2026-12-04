@@ -1,9 +1,9 @@
 # ESTADO_ATUAL.md — BECAUSE OF THIS
 
-**Data da verificação:** 2026-12-02  
+**Data da verificação:** 2026-12-04 00:55 UTC  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**Commit verificado:** `125cf67c6c09879290492d96de3a282952c2657d`  
+**Commit verificado:** `4f3d7387b413b355aa2eb40f20ad76e0e7d24618`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Direção editorial vigente (03/12/2026)
