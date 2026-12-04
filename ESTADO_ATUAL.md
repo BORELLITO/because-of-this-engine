@@ -3,8 +3,8 @@
 **Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado nesta reconciliação:** `505bb51a0d3535b0a6362ee60684f7d7c0be39e8` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `505bb51a0d3535b0a6362ee60684f7d7c0be39e8`  
+**HEAD live confirmado nesta reconciliação:** `32a5006b9545361380a092e86330222936f7b434` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `32a5006b9545361380a092e86330222936f7b434`  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
 **Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `5a448deba52a4587ff8a67639e1ab3c3aec00a89`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
@@ -196,22 +196,25 @@ O arquivo de referência recebido foi catalogado fora do repositório, sem alter
 - função: referência audiovisual, não master longform;
 - classificação visual observada: cidade/contexto, reconstituição dramatizada e reconstrução ilustrativa, com disclosure visível.
 
-A preferência informada é pela voz **Onyx**, mas o arquivo não prova o provedor nem o identificador da voz. Portanto:
+A evidência mais recente do handoff identifica a referência vocal aprovada como **Qwen V2**, não Onyx. A referência recuperada é curta e serve apenas para direção vocal; ela não prova a existência de uma faixa master de 8–10 minutos nem fornece, sozinha, provider, modelo, voice ID formal, parâmetros e receipt completo.
 
-- Onyx permanece `NÃO VERIFICADO`;
-- não há fallback silencioso para Charon, Qwen, Piper ou outra voz;
-- não produzir TTS, render ou dispatch até existir receipt verificável de provedor/voz;
-- o novo pacote deve continuar dentro da Engine V2.1, fila serial e lock longform;
-- a referência visual pode orientar a direção, mas não promove nenhum clipe nem áudio a aprovado.
+Portanto:
+
+- a referência curta Qwen V2 permanece **APROVADA somente como referência criativa**, sem promoção para produção;
+- a identidade técnica completa da voz, o roteiro associado e a faixa master continuam **HOLD / NÃO VERIFICADOS**;
+- os samples nomeados Onyx permanecem preservados para auditoria, mas não são selecionados para o novo candidato e não podem virar fallback silencioso;
+- não produzir TTS, concatenar samples, renderizar, despachar ou publicar até existir receipt verificável da narração master;
+- o novo pacote continua dentro da Engine V2.1, fila serial e lock longform;
+- a referência visual pode orientar a direção, mas não promove nenhum clipe ou áudio a aprovado.
 
 ### Estado desta reconciliação
 
 - **IMPLEMENTADO:** branch de reconciliação criada a partir do HEAD live `bb7268de...`; nova direção documentada; referência catalogada por hash.
 - **TESTADO:** HEAD, lock, duração, codecs, resolução, taxa de quadros e áudio conferidos.
 - **VALIDADO:** conflito entre o marcador antigo `875b6b2a...` e o HEAD live resolvido documentalmente; produção continua desativada.
-- **APROVADO:** nenhum novo master, voz, clipe ou montagem.
-- **HOLD:** identidade/provedor exatos da voz Onyx e definição do pacote de narração.
-- **BLOCKED:** produção do novo vídeo até o receipt da voz e o briefing editorial de 8–10 minutos estarem registrados.
+- **APROVADO:** somente a referência curta Qwen V2 como referência criativa; nenhum novo master, voz de produção, clipe ou montagem.
+- **HOLD:** receipt da narração master Qwen V2, identidade técnica completa e mapeamento ao roteiro.
+- **BLOCKED:** produção do novo vídeo até o receipt da narração master Qwen V2 e o briefing editorial de 8–10 minutos estarem registrados.
 
 ## Próxima ação prioritária
 
