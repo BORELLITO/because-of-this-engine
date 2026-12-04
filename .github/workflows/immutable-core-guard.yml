@@ -1,7 +1,7 @@
 name: Because Of This immutable core
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: # manual validation only; no production dispatch
   pull_request:
     branches: [main]
   push:
