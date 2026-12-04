@@ -140,6 +140,14 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 - **Falso positivo excluído:** `BOT_EP005_AUDIO_QA_REPORT.json` descreve somente o `episode-005`, voz Charon, experimento de áudio sem render/publicação; não é a narração de Varginha e não pode ser reutilizado.
 - **Conclusão:** `NARRATION_MASTER_ID`, SHA-256, duração real, codec, sample rate, canais, loudness, pico e word timestamps da narração Varginha estão **INACESSÍVEIS**. Não gerar voz substituta nem concluir timeline/render.
 
+## Auditoria pública do B08 — 2026-12-04
+
+- **Fonte live:** a página do Estado de Minas foi aberta no navegador nativo e exibiu o recorte da reportagem de 2 de fevereiro de 1996, com o título sobre depoimentos de testemunhas e o crédito visual `Tony Basilio/Arquivo EM`.
+- **Arquivo observado:** `https://midias.em.com.br/_midias/jpg/2025/12/18/et-varginha20-62266645.jpg`, resolução exibida `2136×1201`; o recorte mostra a página jornalística, a fotografia contextual e a legenda original.
+- **Adequação:** material semanticamente pertinente como documento/arquivo contextual, não como prova independente nem como confirmação do conteúdo jornalístico.
+- **Direitos:** nenhuma licença de reprodução mundial/monetizada foi encontrada na página auditada; o ativo permanece **HOLD**. Nenhum contato foi enviado e nenhum arquivo foi incorporado à timeline.
+- **Preservação:** V11, B4, introdução e ativos aprovados não foram alterados; não houve render ou prévia B08 nova.
+
 ## Pendências reais
 
 Varginha 0001: o perfil longform consta no contrato do Copiloto; a CI técnica verifica sua configuração e regressões, sem despachar produção. Falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
