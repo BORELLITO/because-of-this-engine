@@ -1,11 +1,12 @@
 # ESTADO_ATUAL.md — BECAUSE OF THIS
 
-**Data da verificação:** 2026-12-04 03:06 UTC  
+**Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (refs/heads/main verificado via API; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20`  
-**Commit técnico de referência:** `4f3d7387b413b355aa2eb40f20ad76e0e7d24618` (último estado executável verificado antes do merge documental)  
+**HEAD live confirmado antes desta reconciliação:** `bb7268de627f3d17408a19018c2c873e3039aca3` (refs/heads/main verificado via API; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `bb7268de627f3d17408a19018c2c873e3039aca3`  
+**Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
+**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `948ab505f9a821380ad4a7f36d8a4a9429b89d7b`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Direção editorial vigente (03/12/2026)
@@ -180,6 +181,37 @@ Varginha 0001: o perfil longform consta no contrato do Copiloto; a CI técnica v
    revisão final de direitos/fingerprints continuam pendentes; B12-C02 permanece como reenactment documental, B14-C01 foi rejeitado por desalinhamento semântico e qualquer frame ou identificador do relatório SIAN ainda exige clearance específico.
 5. Qualquer ativação de provedor, gasto, publicação ou dispatch de produção
    exige mudança separada e autorização específica.
+
+## Reconciliação da nova direção do usuário (2026-12-04)
+
+A decisão mais recente do usuário solicita **refazer o piloto Varginha do zero**, como documentário longo em inglês americano, com duração entre **8 e 10 minutos** e média operacional de aproximadamente **9 minutos**. Esta decisão supersede a meta histórica não verificada de 15–17 minutos para o novo candidato, mas não autoriza apagar ou sobrescrever a introdução, clipes, áudios ou montagens antigas: eles permanecem protegidos como histórico até uma decisão de corte vinculada a hash.
+
+O arquivo de referência recebido foi catalogado fora do repositório, sem alteração de ativos canônicos:
+
+- arquivo: `214973.mp4`;
+- duração verificada: 61,25 s;
+- vídeo: 1920×1080, H.264 High, 24 fps;
+- áudio: AAC LC, estéreo, 48 kHz;
+- SHA-256: `d017d57af8020b919faa7331f4dfc1c9e1af473d415c5f5f86d2ec3526b8b9c4`;
+- função: referência audiovisual, não master longform;
+- classificação visual observada: cidade/contexto, reconstituição dramatizada e reconstrução ilustrativa, com disclosure visível.
+
+A preferência informada é pela voz **Onyx**, mas o arquivo não prova o provedor nem o identificador da voz. Portanto:
+
+- Onyx permanece `NÃO VERIFICADO`;
+- não há fallback silencioso para Charon, Qwen, Piper ou outra voz;
+- não produzir TTS, render ou dispatch até existir receipt verificável de provedor/voz;
+- o novo pacote deve continuar dentro da Engine V2.1, fila serial e lock longform;
+- a referência visual pode orientar a direção, mas não promove nenhum clipe nem áudio a aprovado.
+
+### Estado desta reconciliação
+
+- **IMPLEMENTADO:** branch de reconciliação criada a partir do HEAD live `bb7268de...`; nova direção documentada; referência catalogada por hash.
+- **TESTADO:** HEAD, lock, duração, codecs, resolução, taxa de quadros e áudio conferidos.
+- **VALIDADO:** conflito entre o marcador antigo `875b6b2a...` e o HEAD live resolvido documentalmente; produção continua desativada.
+- **APROVADO:** nenhum novo master, voz, clipe ou montagem.
+- **HOLD:** identidade/provedor exatos da voz Onyx e definição do pacote de narração.
+- **BLOCKED:** produção do novo vídeo até o receipt da voz e o briefing editorial de 8–10 minutos estarem registrados.
 
 ## Próxima ação prioritária
 
