@@ -240,6 +240,8 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 - A prévia `Varginha_0001_Creditos_e_Validacao_R2.txt` registra explicitamente que somente a primeira frase foi sintetizada novamente com o perfil **Qwen aprovado**; o restante da faixa foi preservado. Essa prévia não é comprovadamente Onyx.
 - A amostra `Varginha_Qwen_Direcao_V2.mp3` é a referência vocal aprovada recuperada: Library `libfile_148253939bec81919a43dce02f014981`, 14,208 s, 170.828 bytes, SHA-256 `2ec2d6b4167ca86769002483b0199eab7658944c46a9ffa85101ee475143252b`. Ela é uma referência curta, não um master longform.
 - A prévia V8 possui 42,083 s e áudio AAC estéreo a 48 kHz; a extração auditada tem SHA-256 `7a0b73268ce4b5fe9d9fb1cb456a07a274323a92e9bdd1572ec4e08b6e8cce12`. A comparação limitada com os primeiros 14,208 s da amostra Qwen teve correlação máxima `0,020377`; por mixagem/processamento isso não identifica a voz, mas também não comprova que a tomada Qwen recuperada foi incorporada à V8.
+- Duas referências Qwen adicionais foram auditadas: `Varginha_Abertura_Qwen_V2.mp3` (Library `libfile_ce1016295e108191ae6d501708262662`, 17,832 s, SHA-256 `64895874cade46eb002c30c2a47218566e57527fd9626a412d5bbb67fe44d19c`) e `Varginha_Qwen_Audicao_Inquerito.mp3` (Library `libfile_5bce6bb3e280819180a086e780f6ed8f`, 13,656 s, SHA-256 `e4e1878ab11b72a05687449a3ad0174a22e0b17914f90cad3edf63a193f32c9c`).
+- As correlações máximas dessas duas referências contra a abertura da V8 foram `0,025219` e `0,013195`; por mixagem/processamento, isso não identifica voz, e nenhuma tomada foi promovida como áudio exato da V8.
 - Os samples nomeados Onyx não possuem receipt de provider/voice ID nem vínculo documental com a prévia R2; o nome do arquivo não prova a identidade da voz audível.
 
 ### Evidência parcial fora do GitHub
@@ -257,10 +259,10 @@ O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`,
 
 ### Estado após a auditoria
 
-- **IMPLEMENTADO:** evidência do GitHub, artifacts e dois samples Onyx da Library reconciliados; HEAD e lock registrados.
-- **TESTADO:** buscas de paths e artifacts; materialização somente para auditoria; `ffprobe` e SHA-256 dos dois samples conferidos.
+- **IMPLEMENTADO:** evidência do GitHub, artifacts, dois samples Onyx e três referências Qwen da Library reconciliados; HEAD e lock registrados.
+- **TESTADO:** buscas de paths e artifacts; materialização somente para auditoria; `ffprobe` e SHA-256 dos cinco samples conferidos; extração/comparação limitada da V8.
 - **VALIDADO:** Qwen é a referência vocal documentada; a tomada MP3 recuperada não foi comprovada como o áudio incorporado na V8 e os dois samples nomeados Onyx não têm identidade de voz verificável.
 - **APROVADO:** preservação dos dois samples originais; nenhum áudio foi copiado para produção, renomeado, promovido ou reutilizado.
-- **HOLD:** localizar o receipt ou a tomada exata usada na V8/R2 e reconciliá-la com o roteiro.
+- **HOLD:** localizar o receipt ou a tomada exata usada na V8/R2 e reconciliá-la com o roteiro; as referências curtas não são master.
 - **BLOCKED:** gerar TTS adicional, concatenar samples, atribuir Onyx à prévia R2, montar captions/timeline, renderizar ou publicar Varginha enquanto o receipt e o mapeamento de roteiro não estiverem completos.
 
