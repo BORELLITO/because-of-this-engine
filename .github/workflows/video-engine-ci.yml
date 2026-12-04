@@ -1,6 +1,7 @@
 name: Because Of This canonical V2.1 engine CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
