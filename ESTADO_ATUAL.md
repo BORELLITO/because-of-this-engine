@@ -1,10 +1,10 @@
 # ESTADO_ATUAL.md — BECAUSE OF THIS
 
-**Data da verificação:** 2026-12-04 02:12 UTC  
+**Data da verificação:** 2026-12-04 03:06 UTC  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado:** `58a6f4d5f30e26ac1619fd496ac0f49293166137` (refs/heads/main verificado via API; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `58a6f4d5f30e26ac1619fd496ac0f49293166137`  
+**HEAD live confirmado:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (refs/heads/main verificado via API; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20`  
 **Commit técnico de referência:** `4f3d7387b413b355aa2eb40f20ad76e0e7d24618` (último estado executável verificado antes do merge documental)  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
