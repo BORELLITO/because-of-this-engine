@@ -24,6 +24,45 @@ STAGE_FIELDS = {
     "art": ("period", "world", "palette"), "photography": ("camera", "light", "movement"),
 }
 FACT_CLASSES = ("FACT", "TESTIMONY", "ALLEGATION", "HYPOTHESIS", "CONTRADICTION", "GAP")
+VOICE_PROFILE = "Qwen V2"
+VOICE_REQUIRED_FIELDS = (
+    "provider", "model", "voice_id", "artifact_id",
+    "script_sha256", "audio_sha256", "codec",
+)
+
+
+def validate_voice_evidence(value):
+    """Fail closed unless a full Qwen V2 narration master receipt is present."""
+    if not isinstance(value, dict):
+        return "HOLD", "voice_master_receipt_required"
+    if value.get("profile") != VOICE_PROFILE:
+        return "BLOCKED", "wrong_voice_profile"
+    if value.get("artifact_class") != "NARRATION_MASTER":
+        return "BLOCKED", "voice_sample_not_master"
+    if any(not label(value.get(key)) for key in VOICE_REQUIRED_FIELDS):
+        return "HOLD", "voice_master_receipt_incomplete"
+    if not is_hash(value.get("script_sha256")) or not is_hash(value.get("audio_sha256")):
+        return "HOLD", "voice_master_hash_missing"
+    duration = value.get("duration_seconds")
+    if (not isinstance(duration, (int, float)) or isinstance(duration, bool)
+            or not isfinite(duration)):
+        return "HOLD", "voice_master_duration_missing"
+    if not 480 <= duration <= 600:
+        return "HOLD", "voice_duration_outside_target"
+    if value.get("fallback_used") is not False:
+        return "BLOCKED", "voice_fallback_forbidden"
+    for key in ("sample_rate_hz", "channels"):
+        number = value.get(key)
+        if (not isinstance(number, (int, float)) or isinstance(number, bool)
+                or not isfinite(number) or number <= 0):
+            return "HOLD", "voice_audio_probe_incomplete"
+    for key in ("loudness_lufs", "peak_dbfs"):
+        number = value.get(key)
+        if (not isinstance(number, (int, float)) or isinstance(number, bool)
+                or not isfinite(number)):
+            return "HOLD", "voice_audio_probe_incomplete"
+    return None, None
+
 
 
 def sha(value):
@@ -62,6 +101,9 @@ def check(record, *, trusted_main, trusted_intro):
         return result("BLOCKED", "invalid_block_or_branch", "initialization")
     if record.get("blockers") != []:
         return result("HOLD", "resolve_blockers", "initialization")
+    voice_status, voice_reason = validate_voice_evidence(record.get("voice_evidence"))
+    if voice_reason:
+        return result(voice_status, voice_reason, "voice")
     frozen = record.get("frozen")
     if not isinstance(frozen, dict) or frozen.get("intro_sha256") != trusted_intro:
         return result("HOLD", "intro_lock_missing_or_changed", "freeze")
