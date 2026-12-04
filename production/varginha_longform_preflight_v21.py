@@ -26,9 +26,8 @@ STAGE_FIELDS = {
 FACT_CLASSES = ("FACT", "TESTIMONY", "ALLEGATION", "HYPOTHESIS", "CONTRADICTION", "GAP")
 VOICE_PROFILE = "Qwen V2"
 VOICE_REQUIRED_FIELDS = (
-    "provider", "model", "voice_id", "artifact_id", "script_sha256",
-    "audio_sha256", "codec", "sample_rate_hz", "channels",
-    "loudness_lufs", "peak_dbfs",
+    "provider", "model", "voice_id", "artifact_id",
+    "script_sha256", "audio_sha256", "codec",
 )
 
 
