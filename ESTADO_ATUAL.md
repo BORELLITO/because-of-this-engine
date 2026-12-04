@@ -1,6 +1,6 @@
 # ESTADO_ATUAL.md — BECAUSE OF THIS
 
-**Data da verificação:** 2026-12-04 00:55 UTC  
+**Data da verificação:** 2026-12-04 02:12 UTC  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
 **HEAD live confirmado:** `e0b8de66ff2194e6ebf020c44b4cf2ea5e54e5c2` (merge documental da PR #293)  
