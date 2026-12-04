@@ -149,6 +149,18 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 - **Direitos:** nenhuma licença de reprodução mundial/monetizada foi encontrada na página auditada; o ativo permanece **HOLD**. Nenhum contato foi enviado e nenhum arquivo foi incorporado à timeline.
 - **Preservação:** V11, B4, introdução e ativos aprovados não foram alterados; não houve render ou prévia B08 nova.
 
+## Auditoria do candidato B08 em banco gratuito — 2026-12-04
+
+- **Fonte:** Pexels — https://www.pexels.com/photo/a-person-in-black-blazer-holding-on-to-a-desk-with-newspaper-clipping-8382083/
+- **Autor exibido:** cottonbro studio.
+- **Licença consultada:** https://www.pexels.com/license/ — uso gratuito, edição permitida e atribuição não obrigatória, sujeito às restrições da licença.
+- **Arquivo baixado para auditoria:** JPEG, 6720×4480, proporção 3:2, 2,034 MiB; SHA-256 `86302cbf79797221b48f9d76ac215809e83e069f6c183ea004f61a1e75814008`.
+- **Revisão visual:** mostra mãos, pasta, papéis e jornal com fotografia desfocada; não mostra criatura, captura, hospital específico, testemunha identificável ou documento histórico brasileiro.
+- **Classificação:** `RECONSTITUIÇÃO DRAMATIZADA` / contexto documental. Não apresentar como arquivo real de 1996, relatório SIAN ou recorte do Estado de Minas.
+- **Adequação:** candidato útil para ilustrar a ideia de investigação jornalística do B08, mas ainda genérico para afirmar a matéria sobre duas testemunhas e hospitais.
+- **Decisão:** `HOLD`; `selected_for_production=false`; `production_started=false`. Não foi incorporado à V11, à timeline ou a qualquer render.
+- **Limite:** o arquivo baixado é evidência local desta auditoria; a promoção exigiria receipt canônico, disclosure de reconstituição, registro durável do asset e revisão independente do bloco.
+
 ## Pendências reais
 
 Varginha 0001: o perfil longform consta no contrato do Copiloto; a CI técnica verifica sua configuração e regressões, sem despachar produção. Falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
