@@ -37,17 +37,18 @@ A decisão explícita mais recente do usuário supersede, **somente para o novo 
 
 Esta emenda não cria uma Engine, fila ou workflow paralelo. A orquestração continua na Engine V2.1, com os mesmos oito papéis canônicos, execução serial, gates fail-closed e aprovação final humana.
 
-### Perfil de voz candidato
+### Perfil de voz da reinicialização
 
-- provedor candidato: **OpenAI TTS**;
-- voz candidata: **onyx**;
-- idioma: `en-US`;
-- estado: **HOLD / NÃO VERIFICADO**;
-- motivo: a preferência foi informada, mas ainda não existe receipt do áudio que comprove provedor, modelo, voice ID, parâmetros, duração e SHA-256;
-- fallback: proibido;
-- TTS, render, dispatch e publicação: permanecem bloqueados.
+- referência vocal aprovada: **Qwen V2**;
+- estado: **APROVADO somente como referência criativa curta**;
+- evidência recuperada: referência de aproximadamente 14 segundos, preservada fora da produção;
+- provider, modelo, voice ID formal, parâmetros, roteiro associado e áudio master: **HOLD / NÃO VERIFICADOS**;
+- a referência curta não pode ser concatenada, esticada, repetida ou tratada como narração master;
+- os samples nomeados Onyx são históricos e permanecem preservados para auditoria, mas não são selecionados para o novo candidato;
+- fallback de voz: proibido;
+- TTS, render, dispatch e publicação: permanecem bloqueados até um receipt de narração master verificável.
 
-A documentação oficial registra `onyx` entre as vozes built-in da API, mas essa disponibilidade não prova que o arquivo de referência `214973.mp4` tenha sido gerado com essa voz nem autoriza uma chamada de produção. O modelo/provedor efetivo deverá ser registrado antes do TTS.
+A disponibilidade de um nome de voz em qualquer provedor não prova a identidade da referência recuperada e não autoriza uma chamada de produção. O modelo/provedor efetivo deverá ser registrado antes do TTS.
 
 ### Isolamento e preservação
 
@@ -193,6 +194,7 @@ Preservar clipes, áudio, logo, créditos, montagem e versões aprovadas. Não s
 Aplicar somente o contrato audiovisual do longform Varginha/Qwen V2.
 
 - Não importar voz, duração, mixagem, legendas, presets ou regras da lane curta.
+- A pré-validação deve exigir `voice_evidence.artifact_class=NARRATION_MASTER`, perfil `Qwen V2`, hashes do roteiro e do áudio, parâmetros técnicos e duração entre 8 e 10 minutos; amostras curtas e perfis Onyx não passam.
 - Não usar fallback silencioso de voz, música ou efeito.
 - A narração, a trilha, os efeitos e as legendas não podem converter hipótese em fato.
 - Toda alteração temporal deve respeitar a clareza da narração, a continuidade visual e o ritmo investigativo.
@@ -260,6 +262,6 @@ O módulo só lê o registro. Com evidências estruturadas completas, retorna TE
 
 ## 15. Regra final
 
-O longform Varginha será conduzido por blocos na Engine V2.1, com o fluxo criativo Qwen V2 como baseline de orquestração, com editor controlando o significado e diretor de arte controlando a representação. A emenda de reinício acima registra o novo candidato de 8–10 minutos e a voz candidata sem ativá-la. O Gordão coordena; o usuário aprova.
+O longform Varginha será conduzido por blocos na Engine V2.1, com o fluxo criativo Qwen V2 como baseline de orquestração, com editor controlando o significado e diretor de arte controlando a representação. A emenda de reinício acima registra o novo candidato de 8–10 minutos e a referência Qwen V2 sem promovê-la a narração master. O Gordão coordena; o usuário aprova.
 
 Preservar materiais históricos. Não misturar a lane curta. Não inventar evidência. Não usar material inadequado para preencher lacuna. Trabalhar uma camada por vez, registrar a proveniência e bloquear o que não puder ser demonstrado.
