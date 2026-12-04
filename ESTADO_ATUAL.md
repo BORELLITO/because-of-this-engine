@@ -3,8 +3,8 @@
 **Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado nesta reconciliação:** `301245fac237cfc0790ecf48f3a317787a8f5c3a` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `301245fac237cfc0790ecf48f3a317787a8f5c3a`  
+**HEAD live confirmado nesta reconciliação:** `1a753c8fcfa0573991d49bba901b4ca76e95e9b6` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `1a753c8fcfa0573991d49bba901b4ca76e95e9b6`  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
 **Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `5a448deba52a4587ff8a67639e1ab3c3aec00a89`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
@@ -234,21 +234,29 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 - Esse artifact registra provider `gemini_tts`, voz `Charon`, modelo `gemini-3.8-flash-tts`, duração `73.84 s`, áudio SHA-256 `0746581eae60c3cccf69173f24658b8dc49fdbb85c74d060c26b7dcecae66ebe` e execução `42278191077`.
 - O mesmo registro declara `final_mix_bound=false` e `release_authorized=false`.
 - O artifact de captions correspondente também é do `episode-005`, não de Varginha.
-- O inventário público de artifacts pesquisado não contém artifact nomeado como Varginha, Onyx ou Qwen; os artifacts de voz encontrados são Charon dos episódios 005 e 006.
-- O inventário recursivo da `main` não contém um arquivo de áudio Varginha/Onyx versionado nem um master Varginha verificável.
+- O inventário público de artifacts do GitHub Actions pesquisado não contém artifact nomeado como Varginha, Onyx ou Qwen; os artifacts de voz encontrados são Charon dos episódios 005 e 006.
+- A árvore versionada da `main` não contém áudio Varginha/Onyx nem master Varginha; porém, a Library persistente contém dois samples de áudio associados a Onyx, localizados fora do GitHub.
+- Os dois samples encontrados são parciais: uma abertura de 24,024 s e um teste de 95,448 s. Nenhum master longform de 8–10 minutos foi localizado.
+
+### Evidência parcial fora do GitHub
+
+- `Varginha_Abertura_Onyx.mp3` — Library `libfile_32c748eeae6881919fca0ac0046ff4eb`; criado em 2026-12-03; 24,024 s; MP3, 24 kHz, mono; SHA-256 `1e887b56b0438d0d72da0bfa9598081ca1ef8a4376ebdaed53710f8311bce46f`.
+- `Varginha_Onyx_Teste_Inquerito.mp3` — Library `libfile_b4c5f9de230881918bdf6046cda3edee`; criado em 2026-12-03; 95,448 s; MP3, 24 kHz, mono; SHA-256 `c47c279787de4023ef24b0958bfce3563458a005b31de83903d8b5fc882150b9`.
+- Os dois arquivos foram materializados somente para auditoria técnica; não foram concatenados, editados, incorporados à timeline ou promovidos a master.
+- Os arquivos não carregam receipt completo de provider, modelo, voice ID formal, parâmetros, SHA do roteiro e autorização de release. O nome `Onyx` é evidência parcial de intenção, não prova suficiente para produção.
 
 ### Reconciliação
 
-A afirmação “a voz já foi gerada uma vez” é comprovada apenas para a rota histórica `episode-005 / Gemini / Charon`. Ela não comprova que a voz do piloto Varginha tenha sido gerada, nem que tenha sido Onyx.
+A afirmação “a voz já foi gerada uma vez” é agora parcialmente comprovada para Varginha: existem samples associados a Onyx. Isso não comprova um master longform nem preserva, por si só, o receipt completo necessário para produção. A rota histórica `episode-005 / Gemini / Charon` permanece isolada e não será reutilizada.
 
 O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`, exige receipt de provider, modelo, voice ID, parâmetros, duração e SHA-256, e proíbe fallback silencioso. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
 
 ### Estado após a auditoria
 
-- **IMPLEMENTADO:** evidência do repositório, artifacts e registros de voz reconciliada; HEAD e lock atualizados neste documento.
-- **TESTADO:** buscas de paths, artifacts, registros de TTS e production record conferidas.
-- **VALIDADO:** voz existente identificada como Charon/EP005; ausência de evidência Varginha/Onyx registrada sem inferência.
-- **APROVADO:** nenhum áudio foi copiado, renomeado, promovido ou reutilizado.
-- **HOLD:** localizar o artifact/arquivo exato da narração Varginha, se existir fora do inventário público, e obter receipt verificável.
-- **BLOCKED:** gerar TTS substituto, montar timeline, renderizar ou publicar Varginha enquanto a identidade do áudio não estiver comprovada.
+- **IMPLEMENTADO:** evidência do GitHub, artifacts e dois samples Onyx da Library reconciliados; HEAD e lock registrados.
+- **TESTADO:** buscas de paths e artifacts; materialização somente para auditoria; `ffprobe` e SHA-256 dos dois samples conferidos.
+- **VALIDADO:** existe evidência parcial de voz Onyx em Varginha; não existe master longform nem receipt completo.
+- **APROVADO:** preservação dos dois samples originais; nenhum áudio foi copiado para produção, renomeado, promovido ou reutilizado.
+- **HOLD:** reconciliar cada sample com o trecho exato do roteiro e obter receipt completo de provider/modelo/voice ID/parâmetros/script SHA/duração/autorização.
+- **BLOCKED:** gerar TTS adicional, concatenar samples, montar captions/timeline, renderizar ou publicar Varginha enquanto o receipt e o mapeamento de roteiro não estiverem completos.
 
