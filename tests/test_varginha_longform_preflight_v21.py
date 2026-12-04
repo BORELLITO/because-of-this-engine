@@ -21,7 +21,7 @@ def fixture():
                     artifact_id="fixture-master", script_sha256="a"*64,
                     audio_sha256="b"*64, codec="pcm_s16le", sample_rate_hz=48000,
                     channels=1, loudness_lufs=-16.0, peak_dbfs=-1.0,
-                    duration_seconds=540.0, fallback_used=False,
+                    duration_seconds=540.0, fallback_used=False),
                   main_commit=MAIN, block_id="B04", version="test",
                   branch="test/sample", blockers=[], frozen=dict(
                     intro_sha256=INTRO, narration="Fixture only", script_version="test",
