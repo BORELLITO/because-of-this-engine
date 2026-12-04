@@ -43,6 +43,13 @@ class OnyxLongformPreflightTests(unittest.TestCase):
         self.assertEqual(report["max_input_characters"], MAX_INPUT_CHARACTERS)
         self.assertIn("MODEL_NOT_PINNED", report["reason_codes"])
 
+    def test_blocked_plan_cannot_look_ready_for_execution(self):
+        report = build_plan("No provider call.", model="gpt-4o-mini-tts")
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertEqual(report["estimated_cost_cents"], 0)
+        self.assertFalse(report["network_called"])
+        self.assertFalse(report["audio_generated"])
+
 
 if __name__ == "__main__":
     unittest.main()
