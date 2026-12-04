@@ -3,7 +3,8 @@
 **Data da verificação:** 2026-12-04 02:12 UTC  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado:** `e0b8de66ff2194e6ebf020c44b4cf2ea5e54e5c2` (merge documental da PR #293)  
+**HEAD live confirmado:** `58a6f4d5f30e26ac1619fd496ac0f49293166137` (refs/heads/main verificado via API; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `58a6f4d5f30e26ac1619fd496ac0f49293166137`  
 **Commit técnico de referência:** `4f3d7387b413b355aa2eb40f20ad76e0e7d24618` (último estado executável verificado antes do merge documental)  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
