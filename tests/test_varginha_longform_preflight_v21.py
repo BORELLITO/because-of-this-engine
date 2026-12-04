@@ -26,7 +26,7 @@ def fixture():
                   branch="test/sample", blockers=[], frozen=dict(
                     intro_sha256=INTRO, narration="Fixture only", script_version="test",
                     objective="test", approved_assets=[], credits=[], restrictions=[]))
-    prefix = sha({k:v for k,v in record.items() if k != "blockers"})
+    prefix = sha({k: record[k] for k in ("run_id", "episode_id", "engine", "flow",\n                                  "language", "format", "main_commit", "block_id",\n                                  "version", "branch", "frozen")})
     data = {stage: {key: "fixture" for key in fields} for stage, fields in STAGE_FIELDS.items()}
     data.update(facts={"claims":[{"classification":"TESTIMONY","claim":"fixture","source":"fixture"}]},
         selection={"asset_ids":["a"]}, rights={"assets":[{
