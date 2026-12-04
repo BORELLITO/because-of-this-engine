@@ -3,10 +3,10 @@
 **Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado nesta reconciliação:** `32a5006b9545361380a092e86330222936f7b434` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `32a5006b9545361380a092e86330222936f7b434`  
+**HEAD live confirmado nesta reconciliação:** `9d2be04b972bc6d6c29ccba1d96bb54d8bafa3ef` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `9d2be04b972bc6d6c29ccba1d96bb54d8bafa3ef`  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
-**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `5a448deba52a4587ff8a67639e1ab3c3aec00a89`  
+**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `069dcea3ff1d6bb576889c039e138a4a3895b984`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Direção editorial vigente (03/12/2026)
