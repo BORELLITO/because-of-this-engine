@@ -236,7 +236,9 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 - O artifact de captions correspondente também é do `episode-005`, não de Varginha.
 - O inventário público de artifacts do GitHub Actions pesquisado não contém artifact nomeado como Varginha, Onyx ou Qwen; os artifacts de voz encontrados são Charon dos episódios 005 e 006.
 - A árvore versionada da `main` não contém áudio Varginha/Onyx nem master Varginha; porém, a Library persistente contém dois samples de áudio associados a Onyx, localizados fora do GitHub.
-- Os dois samples encontrados são parciais: uma abertura de 24,024 s e um teste de 95,448 s. Nenhum master longform de 8–10 minutos foi localizado.
+- Os dois samples encontrados são parciais e apenas nomeados `Onyx`: uma abertura de 24,024 s e um teste de 95,448 s. Nenhum master longform de 8–10 minutos foi localizado.
+- A prévia `Varginha_0001_Creditos_e_Validacao_R2.txt` registra explicitamente que somente a primeira frase foi sintetizada novamente com o perfil **Qwen aprovado**; o restante da faixa foi preservado. Essa prévia não é comprovadamente Onyx.
+- Os samples nomeados Onyx não possuem receipt de provider/voice ID nem vínculo documental com a prévia R2; o nome do arquivo não prova a identidade da voz audível.
 
 ### Evidência parcial fora do GitHub
 
@@ -247,7 +249,7 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 
 ### Reconciliação
 
-A afirmação “a voz já foi gerada uma vez” é agora parcialmente comprovada para Varginha: existem samples associados a Onyx. Isso não comprova um master longform nem preserva, por si só, o receipt completo necessário para produção. A rota histórica `episode-005 / Gemini / Charon` permanece isolada e não será reutilizada.
+A afirmação “a voz já foi gerada uma vez” não identifica a voz da prévia R2 como Onyx. A evidência disponível registra Qwen na primeira frase regenerada e preservação do restante; os dois samples nomeados Onyx são testes separados, sem vínculo ou receipt completo. Isso não comprova um master longform. A rota histórica `episode-005 / Gemini / Charon` permanece isolada e não será reutilizada.
 
 O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`, exige receipt de provider, modelo, voice ID, parâmetros, duração e SHA-256, e proíbe fallback silencioso. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
 
@@ -255,8 +257,8 @@ O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`,
 
 - **IMPLEMENTADO:** evidência do GitHub, artifacts e dois samples Onyx da Library reconciliados; HEAD e lock registrados.
 - **TESTADO:** buscas de paths e artifacts; materialização somente para auditoria; `ffprobe` e SHA-256 dos dois samples conferidos.
-- **VALIDADO:** existe evidência parcial de voz Onyx em Varginha; não existe master longform nem receipt completo.
+- **VALIDADO:** a prévia R2 não é comprovadamente Onyx; há evidência documental de Qwen na primeira frase e dois samples nomeados Onyx sem identidade de voz verificável.
 - **APROVADO:** preservação dos dois samples originais; nenhum áudio foi copiado para produção, renomeado, promovido ou reutilizado.
-- **HOLD:** reconciliar cada sample com o trecho exato do roteiro e obter receipt completo de provider/modelo/voice ID/parâmetros/script SHA/duração/autorização.
-- **BLOCKED:** gerar TTS adicional, concatenar samples, montar captions/timeline, renderizar ou publicar Varginha enquanto o receipt e o mapeamento de roteiro não estiverem completos.
+- **HOLD:** reconciliar cada sample nomeado Onyx com o trecho exato do roteiro, obter receipt completo e separar sua identidade da voz efetivamente usada na prévia R2.
+- **BLOCKED:** gerar TTS adicional, concatenar samples, atribuir Onyx à prévia R2, montar captions/timeline, renderizar ou publicar Varginha enquanto o receipt e o mapeamento de roteiro não estiverem completos.
 
