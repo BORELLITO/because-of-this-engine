@@ -3,10 +3,10 @@
 **Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado antes desta reconciliação:** `bb7268de627f3d17408a19018c2c873e3039aca3` (refs/heads/main verificado via API; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `bb7268de627f3d17408a19018c2c873e3039aca3`  
+**HEAD live confirmado nesta reconciliação:** `301245fac237cfc0790ecf48f3a317787a8f5c3a` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
+**Commit verificado:** `301245fac237cfc0790ecf48f3a317787a8f5c3a`  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
-**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `948ab505f9a821380ad4a7f36d8a4a9429b89d7b`  
+**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `5a448deba52a4587ff8a67639e1ab3c3aec00a89`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Direção editorial vigente (03/12/2026)
@@ -220,3 +220,35 @@ Avaliar a prévia B4 de Varginha 0001. Não avançar para o B5 ou para produçã
 ### Registro histórico do EP001 Brazil Files, sem autorização de execução
 
 O snapshot histórico tinha quatro receipts faltantes. A verificação de 03/12 encontrou 22 comprovantes válidos no inventário, sem liberar seleção, handoff ou produção. O checklist técnico histórico não se aplica a Varginha.
+
+
+## Reconciliação de voz e artifacts no GitHub — 2026-12-04
+
+A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do GitHub Actions separou a evidência existente do piloto Varginha da evidência histórica de outros episódios.
+
+### Fatos comprovados
+
+- A `main` live foi confirmada em `301245fac237cfc0790ecf48f3a317787a8f5c3a`.
+- O lock vigente foi confirmado no blob `5a448deba52a4587ff8a67639e1ab3c3aec00a89`.
+- O artifact de narração comprovado no repositório é do `episode-005`: `episode005-gemini-charon-narration`.
+- Esse artifact registra provider `gemini_tts`, voz `Charon`, modelo `gemini-3.8-flash-tts`, duração `73.84 s`, áudio SHA-256 `0746581eae60c3cccf69173f24658b8dc49fdbb85c74d060c26b7dcecae66ebe` e execução `42278191077`.
+- O mesmo registro declara `final_mix_bound=false` e `release_authorized=false`.
+- O artifact de captions correspondente também é do `episode-005`, não de Varginha.
+- O inventário público de artifacts pesquisado não contém artifact nomeado como Varginha, Onyx ou Qwen; os artifacts de voz encontrados são Charon dos episódios 005 e 006.
+- O inventário recursivo da `main` não contém um arquivo de áudio Varginha/Onyx versionado nem um master Varginha verificável.
+
+### Reconciliação
+
+A afirmação “a voz já foi gerada uma vez” é comprovada apenas para a rota histórica `episode-005 / Gemini / Charon`. Ela não comprova que a voz do piloto Varginha tenha sido gerada, nem que tenha sido Onyx.
+
+O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`, exige receipt de provider, modelo, voice ID, parâmetros, duração e SHA-256, e proíbe fallback silencioso. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
+
+### Estado após a auditoria
+
+- **IMPLEMENTADO:** evidência do repositório, artifacts e registros de voz reconciliada; HEAD e lock atualizados neste documento.
+- **TESTADO:** buscas de paths, artifacts, registros de TTS e production record conferidas.
+- **VALIDADO:** voz existente identificada como Charon/EP005; ausência de evidência Varginha/Onyx registrada sem inferência.
+- **APROVADO:** nenhum áudio foi copiado, renomeado, promovido ou reutilizado.
+- **HOLD:** localizar o artifact/arquivo exato da narração Varginha, se existir fora do inventário público, e obter receipt verificável.
+- **BLOCKED:** gerar TTS substituto, montar timeline, renderizar ou publicar Varginha enquanto a identidade do áudio não estiver comprovada.
+
