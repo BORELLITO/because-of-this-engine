@@ -238,6 +238,7 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 - A árvore versionada da `main` não contém áudio Varginha/Onyx nem master Varginha; porém, a Library persistente contém dois samples de áudio associados a Onyx, localizados fora do GitHub.
 - Os dois samples encontrados são parciais e apenas nomeados `Onyx`: uma abertura de 24,024 s e um teste de 95,448 s. Nenhum master longform de 8–10 minutos foi localizado.
 - A prévia `Varginha_0001_Creditos_e_Validacao_R2.txt` registra explicitamente que somente a primeira frase foi sintetizada novamente com o perfil **Qwen aprovado**; o restante da faixa foi preservado. Essa prévia não é comprovadamente Onyx.
+- A amostra `Varginha_Qwen_Direcao_V2.mp3` é a referência vocal aprovada recuperada: Library `libfile_148253939bec81919a43dce02f014981`, 14,208 s, 170.828 bytes, SHA-256 `2ec2d6b4167ca86769002483b0199eab7658944c46a9ffa85101ee475143252b`. Ela é uma referência curta, não um master longform.
 - Os samples nomeados Onyx não possuem receipt de provider/voice ID nem vínculo documental com a prévia R2; o nome do arquivo não prova a identidade da voz audível.
 
 ### Evidência parcial fora do GitHub
@@ -257,7 +258,7 @@ O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`,
 
 - **IMPLEMENTADO:** evidência do GitHub, artifacts e dois samples Onyx da Library reconciliados; HEAD e lock registrados.
 - **TESTADO:** buscas de paths e artifacts; materialização somente para auditoria; `ffprobe` e SHA-256 dos dois samples conferidos.
-- **VALIDADO:** a prévia R2 não é comprovadamente Onyx; há evidência documental de Qwen na primeira frase e dois samples nomeados Onyx sem identidade de voz verificável.
+- **VALIDADO:** a referência vocal aprovada recuperada é Qwen; a prévia R2 não é integralmente rastreada e os dois samples nomeados Onyx não têm identidade de voz verificável.
 - **APROVADO:** preservação dos dois samples originais; nenhum áudio foi copiado para produção, renomeado, promovido ou reutilizado.
 - **HOLD:** reconciliar cada sample nomeado Onyx com o trecho exato do roteiro, obter receipt completo e separar sua identidade da voz efetivamente usada na prévia R2.
 - **BLOCKED:** gerar TTS adicional, concatenar samples, atribuir Onyx à prévia R2, montar captions/timeline, renderizar ou publicar Varginha enquanto o receipt e o mapeamento de roteiro não estiverem completos.
