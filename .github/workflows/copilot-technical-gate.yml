@@ -56,7 +56,6 @@ on:
       - "tests/test_copilot_clip_research_seed.py"
       - "tests/test_copilot_runflow_handoff.py"
       - "tests/test_copilot_state_memory.py"
-  workflow_dispatch:
 
 permissions:
   contents: read
