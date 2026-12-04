@@ -5,6 +5,7 @@
 **Branch canônica:** `main`  
 **HEAD live:** `refs/heads/main` é a fonte de verdade; o SHA deve ser confirmado via API imediatamente antes de cada alteração.  
 **Último SHA lido antes desta reconciliação:** `436908835cdb79e802cb0650fbfe10260fe87e08` (registro operacional, não autorreferente).  
+**Commit verificado:** `refs/heads/main` — confirmar o SHA via API imediatamente antes de cada alteração; este campo evita um SHA estático autorreferente.  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
 **Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `069dcea3ff1d6bb576889c039e138a4a3895b984`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
