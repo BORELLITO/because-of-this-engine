@@ -3,8 +3,8 @@
 **Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado nesta reconciliação:** `9d2be04b972bc6d6c29ccba1d96bb54d8bafa3ef` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `9d2be04b972bc6d6c29ccba1d96bb54d8bafa3ef`  
+**HEAD live:** `refs/heads/main` é a fonte de verdade; o SHA deve ser confirmado via API imediatamente antes de cada alteração.  
+**Último SHA lido antes desta reconciliação:** `436908835cdb79e802cb0650fbfe10260fe87e08` (registro operacional, não autorreferente).  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
 **Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `069dcea3ff1d6bb576889c039e138a4a3895b984`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
