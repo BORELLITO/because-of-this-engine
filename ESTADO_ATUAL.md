@@ -133,6 +133,13 @@ read-only, serial, sem rede, sem custo, sem TTS, sem Drive e sem publicação.
 - Integração V2.1: **PASS**.
 - CI canônico pós-merge da PR #280: **PASS**.
 
+## Auditoria da narração master — 2026-12-04
+
+- **Drive nativo:** buscas por `Varginha Qwen V2`, `Varginha` e `Qwen` não retornaram arquivos ou pastas.
+- **Library:** a busca por referências de Varginha/Qwen retornou roteiros, relatórios e prévias, mas nenhum áudio master; buscas por extensões de áudio não localizaram faixa Gordão/Qwen V2.
+- **Falso positivo excluído:** `BOT_EP005_AUDIO_QA_REPORT.json` descreve somente o `episode-005`, voz Charon, experimento de áudio sem render/publicação; não é a narração de Varginha e não pode ser reutilizado.
+- **Conclusão:** `NARRATION_MASTER_ID`, SHA-256, duração real, codec, sample rate, canais, loudness, pico e word timestamps da narração Varginha estão **INACESSÍVEIS**. Não gerar voz substituta nem concluir timeline/render.
+
 ## Pendências reais
 
 Varginha 0001: o perfil longform consta no contrato do Copiloto; a CI técnica verifica sua configuração e regressões, sem despachar produção. Falta a avaliação criativa da prévia B4. As pendências numeradas abaixo registram o fluxo histórico Brazil Files; não são uma fila editorial ativa.
