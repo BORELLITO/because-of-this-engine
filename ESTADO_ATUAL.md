@@ -272,3 +272,28 @@ O lock longform mantém a referência Qwen V2 como `APROVADO somente como refer�
 - **BLOCKED:** gerar TTS adicional, concatenar samples, atribuir Onyx à prévia R2, montar captions/timeline, renderizar ou publicar Varginha enquanto o receipt e o mapeamento de roteiro não estiverem completos.
 
 \n## Reconciliação adicional — Qwen V2 em prévias aprovadas V9–V11 (2026-12-04)\n\nBusca no histórico acessível da conversa do Gordão encontrou registros de 2026-12-03 afirmando que o pacote privado da voz foi localizado, que o modelo exato Qwen V2 e seus arquivos foram carregados localmente e que a prévia narrada do B5 foi aprovada. O mesmo histórico registra a integração da voz nas prévias V9 e posteriores.\n\nEssa evidência comprova o histórico de uso/aprovação no nível documental da conversa, mas não substitui um receipt técnico independente: o nome do arquivo do modelo, provider formal, voice ID, parâmetros, SHA do roteiro e localização persistente do pacote não foram recuperados. O pacote bruto não foi encontrado na árvore pública do GitHub nem como arquivo persistente da Library.\n\nPré-vias preservadas e materializadas somente para auditoria:\n\n| Arquivo | Library file ID | Duração | Vídeo | Áudio | SHA-256 |\n|---|---|---:|---|---|---|\n| `Varginha_0001_B01_a_B05_Montagem_Corrida_V9.mp4` | `libfile_b408aa7a4ef08191b1dc437ed8564657` | 52,600 s | H.264, 1920×1080, 24 fps | AAC, 48 kHz, estéreo | `aa44dd555351587b64b773f54215ea25182a4e1b3d3142be3a9c969d4f9a1f61` |\n| `Varginha_0001_B01_a_B06_Montagem_Corrida_V10.mp4` | `libfile_8ceed9e9ab84819182c4ef554b42ac4a` | 61,250 s | H.264, 1920×1080, 24 fps | AAC, 48 kHz, estéreo | `2b1661e4cb4fe3d631478b43e4d6e3b9a9cd298b4a6045aff392c9fa30635605` |\n| `Varginha_0001_B01_a_B07_V11_Master.mp4` | `libfile_f349f7529f7c819186a81aacea62a4ae` | 74,583 s | H.264, 1920×1080, 24 fps | AAC, 48 kHz, estéreo | `d7afbccaec6f96e5d5b47f916acd24219a5e9db14017288279b0c9aad379fa1c` |\n\nO áudio embutido da V11 foi extraído sem recodificação para auditoria: AAC, 48 kHz, estéreo, 74,583 s, SHA-256 `3ed6422fbeda458f4769ea556e33f204c1d8fae3cec1a1318d7fd7a42b18c809`. Essas prévias comprovam áudio Qwen no histórico aprovado, mas não são narração master de 8–10 minutos.\n\n### Estado desta reconciliação\n\n- **IMPLEMENTADO:** evidência histórica Qwen V2 e três prévias aprovadas registradas.\n- **TESTADO:** hashes, duração, codecs, resolução, frame rate, sample rate, canais e extração de áudio.\n- **VALIDADO:** Qwen V2 foi usado em prévias curtas aprovadas; o pacote bruto, o receipt completo e o master longform continuam não localizados.\n- **APROVADO:** preservação de V9–V11; nenhuma prévia foi promovida a master ou usada para sobrescrever V8.\n- **HOLD:** pacote/modelo Qwen V2, receipt técnico e narração integral de aproximadamente 9 minutos.\n- **BLOCKED:** novo TTS, montagem integral, captions, render e publicação.\n\n**Próximo passo único:** recuperar do ambiente local do Gordão o pacote/modelo Qwen V2 ou o receipt completo usado nas prévias aprovadas.\n
+
+
+## Reconciliação final da busca canônica — master Qwen V2 ausente no GitHub (2026-12-04)
+
+A árvore pública de `main` foi verificada diretamente após o HEAD
+`e99cf54a267c988cf15a74418d736a1f8615b805`. A busca no código por
+`Qwen V2`, `NARRATION_MASTER`, `Varginha 0001`, `voice_evidence`,
+`voice`, `varginha`, `audio`, `narration` e `longform` não localizou
+artefato de Varginha/Qwen.
+
+A pasta `episodes/episode-005` contém somente o fluxo histórico do caso
+Stanislav Petrov: `en-US-charon-v1.txt`, `tts-call-record.json` com
+`microsoft_edge_tts`/ `en-US-ChristopherNeural` e
+`production-record.json`. Esses arquivos não são Varginha, não são Qwen V2
+e não podem ser usados como fallback ou como prova do master.
+
+- **IMPLEMENTADO:** busca canônica do repositório e registro da ausência do master.
+- **TESTADO:** leitura direta dos três artefatos históricos encontrados e conferência do HEAD.
+- **VALIDADO:** o GitHub não contém pacote Qwen V2, receipt completo ou narração master Varginha.
+- **APROVADO:** nenhum ativo histórico foi promovido; o relatório persistente de auditoria foi atualizado para a versão 7.
+- **HOLD:** recuperação do pacote/configuração privada Qwen V2 ou receipt completo das prévias V9–V11.
+- **BLOCKED:** TTS longform, mixagem, captions, timeline, render e publicação.
+
+**Próximo passo único comprovável:** materializar o pacote/configuração original Qwen V2
+ou um receipt `NARRATION_MASTER` completo; sem isso, não executar áudio novo.
