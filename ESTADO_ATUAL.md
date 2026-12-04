@@ -3,8 +3,9 @@
 **Data da verificação:** 2026-12-04  
 **Repositório canônico:** `BORELLITO/because-of-this-engine`  
 **Branch canônica:** `main`  
-**HEAD live confirmado nesta reconciliação:** `9d2be04b972bc6d6c29ccba1d96bb54d8bafa3ef` (refs/heads/main verificado via API após os merges protegidos; prevalece sobre ponteiros históricos)  
-**Commit verificado:** `9d2be04b972bc6d6c29ccba1d96bb54d8bafa3ef`  
+**HEAD live:** `refs/heads/main` é a fonte de verdade; o SHA deve ser confirmado via API imediatamente antes de cada alteração.  
+**Último SHA lido antes desta reconciliação:** `436908835cdb79e802cb0650fbfe10260fe87e08` (registro operacional, não autorreferente).  
+**Commit verificado:** `refs/heads/main` — confirmar o SHA via API imediatamente antes de cada alteração; este campo evita um SHA estático autorreferente.  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
 **Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `069dcea3ff1d6bb576889c039e138a4a3895b984`  
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
@@ -258,7 +259,7 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 
 A afirmação “a voz já foi gerada uma vez” não identifica a voz da prévia R2 como Onyx. A evidência disponível registra Qwen na primeira frase regenerada e preservação do restante; os dois samples nomeados Onyx são testes separados, sem vínculo ou receipt completo. Isso não comprova um master longform. A rota histórica `episode-005 / Gemini / Charon` permanece isolada e não será reutilizada.
 
-O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`, exige receipt de provider, modelo, voice ID, parâmetros, duração e SHA-256, e proíbe fallback silencioso. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
+O lock longform mantém a referência Qwen V2 como `APROVADO somente como referência criativa curta`; exige receipt verificável de narração master com provider, modelo, voice ID, parâmetros, duração, hashes e probe técnico, e proíbe fallback silencioso. Os samples nomeados Onyx não são selecionados para o novo candidato. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
 
 ### Estado após a auditoria
 
