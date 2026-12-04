@@ -16,6 +16,12 @@ def run(record, main=MAIN):
 def fixture():
     record = dict(run_id="test", episode_id="varginha-0001", engine="2.1",
                   flow="Qwen V2", language="en-US", format="longform",
+                  voice_evidence=dict(profile="Qwen V2", artifact_class="NARRATION_MASTER",
+                    provider="qwen", model="fixture-tts", voice_id="fixture-qwen",
+                    artifact_id="fixture-master", script_sha256="a"*64,
+                    audio_sha256="b"*64, codec="pcm_s16le", sample_rate_hz=48000,
+                    channels=1, loudness_lufs=-16.0, peak_dbfs=-1.0,
+                    duration_seconds=540.0, fallback_used=False,
                   main_commit=MAIN, block_id="B04", version="test",
                   branch="test/sample", blockers=[], frozen=dict(
                     intro_sha256=INTRO, narration="Fixture only", script_version="test",
@@ -55,6 +61,18 @@ class LongformPreflight(unittest.TestCase):
         self.assertEqual(run(record, "a"*40)["status"], "NÃO VERIFICADO")
         record["frozen"]["intro_sha256"] = "0"*64
         self.assertEqual(run(record)["reason"], "intro_lock_missing_or_changed")
+
+    def test_voice_receipt_is_fail_closed(self):
+        record = fixture()
+        record["voice_evidence"]["artifact_class"] = "REFERENCE_SAMPLE"
+        record["voice_evidence"]["duration_seconds"] = 14.208
+        self.assertEqual(run(record)["reason"], "voice_sample_not_master")
+        record = fixture()
+        record["voice_evidence"]["profile"] = "Onyx"
+        self.assertEqual(run(record)["reason"], "wrong_voice_profile")
+        record = fixture()
+        del record["voice_evidence"]
+        self.assertEqual(run(record)["reason"], "voice_master_receipt_required")
 
     def test_short_and_historical_episode_rejected(self):
         for key, value in (("format", "short"), ("flow", "Charon"), ("episode_id", "episode-001")):
