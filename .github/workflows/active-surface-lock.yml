@@ -1,6 +1,7 @@
 name: Because Of This active surface lock
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
