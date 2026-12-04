@@ -1,6 +1,7 @@
 name: Because Of This Copilot technical gate
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
