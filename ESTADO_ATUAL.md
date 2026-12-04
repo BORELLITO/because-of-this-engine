@@ -258,7 +258,7 @@ A auditoria da `main`, do inventário recursivo de arquivos e dos artifacts do G
 
 A afirmação “a voz já foi gerada uma vez” não identifica a voz da prévia R2 como Onyx. A evidência disponível registra Qwen na primeira frase regenerada e preservação do restante; os dois samples nomeados Onyx são testes separados, sem vínculo ou receipt completo. Isso não comprova um master longform. A rota histórica `episode-005 / Gemini / Charon` permanece isolada e não será reutilizada.
 
-O lock longform mantém OpenAI TTS/Onyx como candidato `HOLD / NÃO VERIFICADO`, exige receipt de provider, modelo, voice ID, parâmetros, duração e SHA-256, e proíbe fallback silencioso. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
+O lock longform mantém a referência Qwen V2 como `APROVADO somente como referência criativa curta`; exige receipt verificável de narração master com provider, modelo, voice ID, parâmetros, duração, hashes e probe técnico, e proíbe fallback silencioso. Os samples nomeados Onyx não são selecionados para o novo candidato. O áudio Charon do `episode-005` não será importado para Varginha, porque a lane curta e seus ativos estão explicitamente isolados.
 
 ### Estado após a auditoria
 
