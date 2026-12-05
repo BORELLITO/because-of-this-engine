@@ -366,3 +366,50 @@ operacional aproximado de 540 s. O valor de 13–15 não é parâmetro de produ�
 - **BLOCKED:** TTS longform, mixagem, captions, timeline, render, dispatch e publicação; o pacote não satisfaz `NARRATION_MASTER` de 8–10 minutos.
 
 **Próximo passo único comprovável:** recuperar no ambiente do Gordão os pesos Qwen e o receipt da geração, ou uma faixa integral com `artifact_class=NARRATION_MASTER`, hash do roteiro, parâmetros, probe técnico e duração de 8–10 minutos.
+
+---
+
+## Reconciliação da aprovação do teste de voz Qwen V2 — 2026-12-05
+
+A aprovação explícita mais recente do usuário foi registrada para o artefato curto
+`VARGINHA_0001_Qwen_V2_Teste.wav`. Esta decisão é uma aprovação do teste vocal e da
+referência criativa; ela não é uma aprovação de narração master longform.
+
+### Evidência
+
+- Arquivo: `VARGINHA_0001_Qwen_V2_Teste.wav`.
+- Receipt: perfil `bot-longform-en-us-qwen-v2`, provider `qwen3_tts_local`,
+  modelo `Qwen/Qwen3-TTS-12Hz-1.7B-Base`, revisão
+  `fd4b254389122332181a7c3db7f27e918eec64e3`.
+- Duração: 71,2 s; PCM16 WAV; mono; 24 kHz; 1.708.800 frames;
+  3.417.644 bytes.
+- SHA-256 do áudio:
+  `cb609ffab6fe8bde52913e75652b085f6fe98d4e5d34690605cbb71d22ff6e8a`.
+- Fallback: desativado/não utilizado; production enablement: false;
+  publication enablement: false.
+- Artefatos persistentes: Library
+  `libfile_d2ed90ac789c8191838db26020af012f` (áudio),
+  `libfile_a7a3b9d4f70c81918839bc6eed94c047` (receipt) e
+  `libfile_46a69111705c8191a78991c7ff809115` (QA).
+
+### Reconciliação de estado
+
+- **IMPLEMENTADO:** aprovação e receipt do teste registrados no repositório.
+- **TESTADO:** probe técnico e SHA-256 do artefato registrados.
+- **VALIDADO:** a aprovação está limitada ao teste curto; introdução, clipes, logo,
+  montagem e demais ativos aprovados não foram alterados.
+- **APROVADO:** Qwen V2 como referência vocal e o teste curto acima.
+- **HOLD:** narração integral de 8–10 minutos, hash do roteiro associado, mix final
+  e receipt `NARRATION_MASTER`.
+- **BLOCKED:** dispatch TTS longform, timeline, captions, render, release e
+  publicação até a existência do receipt master e dos demais gates longform.
+
+Onyx permanece histórico e não pode ser usado como fallback. Charon e qualquer outra
+voz permanecem fora deste candidato. Esta seção é aditiva: preserva os registros
+anteriores e não altera o lock longform `069dcea3ff1d6bb576889c039e138a4a3895b984`.
+
+
+### Proveniência da reconciliação
+
+- Esta atualização documental está sendo validada no PR #322, originado do HEAD live `9ff7434ffad7658a8b0656e9c5fbca28c494f894`.
+- O PR altera somente a memória canônica; não altera o lock, a Engine V2.1, a fila serial ou ativos audiovisuais.
