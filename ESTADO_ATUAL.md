@@ -413,3 +413,29 @@ anteriores e não altera o lock longform `069dcea3ff1d6bb576889c039e138a4a3895b9
 
 - Esta atualização documental está sendo validada no PR #322, originado do HEAD live `9ff7434ffad7658a8b0656e9c5fbca28c494f894`.
 - O PR altera somente a memória canônica; não altera o lock, a Engine V2.1, a fila serial ou ativos audiovisuais.
+
+
+## Reconciliação do contrato Qwen V2 longform e duração vigente — 2026-12-05
+
+A meta editorial vigente do piloto Varginha 0001 é **8–10 minutos**, com duração de trabalho aproximada de 540 segundos. Um pacote privado de trava de voz recuperado para auditoria ainda declara a meta histórica de 13–15 minutos; essa declaração foi superseded e não pode orientar TTS, timeline ou render.
+
+O pacote privado confirma apenas o perfil de referência vocal:
+
+- perfil: `bot-longform-en-us-qwen-v2`;
+- provider: `qwen3_tts_local`;
+- modelo declarado: `Qwen/Qwen3-TTS-12Hz-1.7B-Base`;
+- condicionamento: referência de áudio e transcrição;
+- fallback: proibido.
+
+O pacote não contém pesos verificáveis, tokenizer, faixa integral, `NARRATION_MASTER` ou autorização de produção. A verificação do ambiente também não localizou os pesos ou um runner Qwen executável.
+
+### Estado
+
+- **IMPLEMENTADO:** conflito de duração documentado; 8–10 minutos é a meta canônica.
+- **TESTADO:** inventário do pacote privado, preflight declarado e ambiente de execução verificados.
+- **VALIDADO:** o pacote de trava é preflight/reverência, não gerador nem narração master.
+- **APROVADO:** referência vocal Qwen V2, sem fallback silencioso.
+- **HOLD:** pesos, tokenizer, roteiro integral, pronúncia, receipt de geração e `NARRATION_MASTER`.
+- **BLOCKED:** TTS longform, captions, timeline, render, release e publicação.
+
+Nenhum áudio, clipe ou montagem foi alterado por esta reconciliação.
