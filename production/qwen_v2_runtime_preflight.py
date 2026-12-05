@@ -35,6 +35,16 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def sha256_tree(path: Path) -> str:
+    """Hash a directory deterministically without following symlinks."""
+    digest = hashlib.sha256()
+    files = sorted(item for item in path.rglob("*") if item.is_file() and not item.is_symlink())
+    for item in files:
+        relative = item.relative_to(path).as_posix().encode("utf-8")
+        digest.update(relative + b"\0" + sha256_file(item).encode("ascii") + b"\n")
+    return digest.hexdigest()
+
+
 def _required_entry(manifest: dict[str, Any], key: str) -> dict[str, Any] | None:
     value = manifest.get(key)
     return value if isinstance(value, dict) else None
@@ -51,10 +61,24 @@ def _verify_entry(root: Path, entry: dict[str, Any] | None, key: str,
         failures.append(f"{key}: path must stay inside runtime root")
         return
     path = root / relative
-    if not path.is_file():
+    if path.is_symlink():
+        failures.append(f"{key}: symlinks are not allowed")
+        return
+    resolved = path.resolve()
+    if not resolved.is_relative_to(root):
+        failures.append(f"{key}: resolved path must stay inside runtime root")
+        return
+    if not path.is_file() and not path.is_dir():
         missing.append(f"{key}:{relative}")
         return
-    observed = sha256_file(path)
+    hash_mode = entry.get("hash_mode", "file")
+    if path.is_dir() and hash_mode != "tree":
+        failures.append(f"{key}: directory requires hash_mode=tree")
+        return
+    if path.is_file() and hash_mode != "file":
+        failures.append(f"{key}: file requires hash_mode=file")
+        return
+    observed = sha256_tree(path) if path.is_dir() else sha256_file(path)
     declared = entry.get("sha256")
     if declared != observed:
         failures.append(f"{key}: manifest hash does not match file")
@@ -97,6 +121,9 @@ def check_runtime(root: Path = DEFAULT_ROOT) -> dict[str, Any]:
         return report
 
     locked = {
+        "manifest_version": 1,
+        "episode_id": "varginha-0001",
+        "scope": "longform_documentary_16x9",
         "profile": PROFILE,
         "provider": PROVIDER,
         "model_id": MODEL,
@@ -104,12 +131,17 @@ def check_runtime(root: Path = DEFAULT_ROOT) -> dict[str, Any]:
         "fallback": False,
         "production_enablement": False,
         "publication_enablement": False,
+        "duration_min_seconds": 480,
+        "duration_max_seconds": 600,
     }
     for key, expected in locked.items():
         if manifest.get(key) != expected:
             report["failures"].append(f"{key} must equal locked value {expected!r}")
 
-    _verify_entry(root, _required_entry(manifest, "runner"), "runner", None,
+    runner = _required_entry(manifest, "runner")
+    if runner is not None and runner.get("type") not in {"python_script", "python_module", "binary"}:
+        report["failures"].append("runner.type must be python_script, python_module, or binary")
+    _verify_entry(root, runner, "runner", None,
                   report["missing"], report["failures"], report["verified"])
     _verify_entry(root, _required_entry(manifest, "model"), "model",
                   EXPECTED_MODEL_SHA256, report["missing"], report["failures"], report["verified"])
