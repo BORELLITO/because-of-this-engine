@@ -407,3 +407,9 @@ referência criativa; ela não é uma aprovação de narração master longform.
 Onyx permanece histórico e não pode ser usado como fallback. Charon e qualquer outra
 voz permanecem fora deste candidato. Esta seção é aditiva: preserva os registros
 anteriores e não altera o lock longform `069dcea3ff1d6bb576889c039e138a4a3895b984`.
+
+
+### Proveniência da reconciliação
+
+- Esta atualização documental está sendo validada no PR #322, originado do HEAD live `9ff7434ffad7658a8b0656e9c5fbca28c494f894`.
+- O PR altera somente a memória canônica; não altera o lock, a Engine V2.1, a fila serial ou ativos audiovisuais.
