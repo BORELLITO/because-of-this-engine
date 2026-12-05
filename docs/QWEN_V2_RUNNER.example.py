@@ -121,16 +121,18 @@ def main() -> int:
         )
     verify_file_hash(runner_path, manifest["runner"], "runner")
 
-    model_path = contained_path(root, manifest["model"]["path"], "model")
-    tokenizer_path = contained_path(root, manifest["tokenizer"]["path"], "tokenizer")
+    model_file = contained_path(root, manifest["model"]["path"], "model")
+    tokenizer_file = contained_path(root, manifest["tokenizer"]["path"], "tokenizer")
     reference_audio = contained_path(
         root, manifest["reference_audio"]["path"], "reference audio"
     )
     reference_transcript = contained_path(
         root, manifest["reference_transcript"]["path"], "reference transcript"
     )
-    if not model_path.is_dir() or not tokenizer_path.is_dir():
-        raise RuntimeError("BLOCKED: model and tokenizer must be directories")
+    verify_file_hash(model_file, manifest["model"], "model")
+    verify_file_hash(tokenizer_file, manifest["tokenizer"], "tokenizer")
+    if not model_file.parent.is_dir() or not tokenizer_file.parent.is_dir():
+        raise RuntimeError("BLOCKED: model and tokenizer parent directories are missing")
     verify_file_hash(reference_audio, manifest["reference_audio"], "reference audio")
     verify_file_hash(
         reference_transcript,
@@ -161,7 +163,7 @@ def main() -> int:
         raise RuntimeError("BLOCKED: requested CUDA device is unavailable")
 
     model = Qwen3TTSModel.from_pretrained(
-        str(model_path),
+        str(model_file.parent),
         device_map=args.device,
         dtype=torch.bfloat16 if args.device.startswith("cuda") else torch.float32,
         local_files_only=True,
