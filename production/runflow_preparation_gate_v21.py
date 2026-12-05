@@ -20,6 +20,7 @@ from production.brazil_files_orchestrator import (
     validate_flow_receipts,
 )
 from production.copilot_runflow_handoff_v1 import validate_runflow_handoff
+from production.varginha_longform_orchestrator_v21 import evaluate_record as evaluate_varginha_record
 from production.skills_registry_v21 import validate_skill_registry
 
 
@@ -70,6 +71,27 @@ def build_preparation_report(
     episode_root: Path,
     record: Mapping[str, Any],
 ) -> dict[str, Any]:
+    if str(record.get("episode_id") or "") == "varginha-0001":
+        scoped = evaluate_varginha_record(
+            record,
+            repo_root=repo_root,
+            episode_root=episode_root,
+        )
+        scoped.update({
+            "schema_version": "because-of-this-runflow-preparation-1.0",
+            "receipt_policy": "Varginha Qwen V2 eight-agent serial longform contract",
+            "brazil_files_contract": False,
+            "runflow_eligible": False,
+            "can_start_engine": False,
+            "production_started": False,
+            "network_started": False,
+            "estimated_cost_cents": 0,
+        })
+        scoped["holds"] = list(scoped.get("holds", []))
+        scoped["holds"].append("Varginha remains HOLD until owner approval and all scoped evidence pass")
+        scoped["next_action"] = "resolve:" + ",".join(scoped.get("failures", []) + scoped["holds"])
+        return scoped
+
     skills = validate_skill_registry()
     crosswalk = validate_crosswalk()
     errors = [
