@@ -413,3 +413,30 @@ anteriores e não altera o lock longform `069dcea3ff1d6bb576889c039e138a4a3895b9
 
 - Esta atualização documental está sendo validada no PR #322, originado do HEAD live `9ff7434ffad7658a8b0656e9c5fbca28c494f894`.
 - O PR altera somente a memória canônica; não altera o lock, a Engine V2.1, a fila serial ou ativos audiovisuais.
+
+## Decisão de seleção visual do novo candidato — 2026-12-05
+
+A direção visual do arquivo de referência `214973.mp4` foi aceita como **nível de acabamento**, sem promover o vídeo ou qualquer frame a ativo do episódio. O novo pacote visual de Varginha deve usar materiais alternativos com qualidade e linguagem equivalentes, mantendo a classificação de cada plano e o disclosure quando houver reconstituição ou reconstrução ilustrativa.
+
+### Brief operacional
+
+- Formato de trabalho: 16:9, 1920×1080, 24 fps, composição documental cinematográfica.
+- Fotografia: imagem realista, escala humana, profundidade e movimento discretos, transições suaves e continuidade entre planos.
+- Design editorial: mapas funcionais, lower thirds, fonte de origem, datas e classificações visuais com hierarquia consistente.
+- Cor: base sóbria e natural, preto/carvão para informações, vermelho usado somente como acento narrativo controlado.
+- Classificações permitidas: contexto geográfico, reconstituição dramatizada e reconstrução ilustrativa, sempre explicitadas quando aplicável.
+- Seleção: usar candidatos alternativos próximos desse nível, com licença, proveniência, hash, probe técnico e adequação ao beat registrados antes da timeline.
+- Regra de decisão: imagens originais do pacote histórico não são candidatas do novo corte. Permanecem preservadas para auditoria e rollback histórico.
+
+### Estado
+
+- **IMPLEMENTADO:** decisão de seleção visual e briefing técnico registrados no estado canônico.
+- **TESTADO:** duração, resolução, codec, taxa de quadros, áudio e SHA-256 do arquivo de referência conferidos.
+- **VALIDADO:** `214973.mp4` é referência de acabamento e linguagem, não ativo de produção.
+- **APROVADO:** nível visual da referência e uso de materiais alternativos como direção do novo candidato.
+- **HOLD:** seleção dos candidatos alternativos, direitos, continuidade por beat e aprovação final do usuário.
+- **BLOCKED:** timeline, render, dispatch e publicação até os beats, direitos e áudio longform passarem pelos gates.
+
+Esta decisão não altera a introdução aprovada nem promove clipes históricos automaticamente. Qualquer substituição da introdução exige decisão específica vinculada à versão e ao hash.
+
+**Próximo passo único comprovável:** montar um inventário de candidatos alternativos por beat, começando pelos blocos que exigem cidade, mapa, reconstituição das três testemunhas, documentos e escola, com licença e proveniência registradas antes de qualquer seleção final.
