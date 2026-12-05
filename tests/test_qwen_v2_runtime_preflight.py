@@ -127,5 +127,26 @@ class QwenV2RuntimePreflightTests(unittest.TestCase):
         self.assertTrue(any("symlinks are not allowed" in item for item in report["failures"]))
 
 
+    def test_canonical_manifest_uses_locked_file_hashes(self):
+        manifest_path = (
+            Path(__file__).resolve().parents[1]
+            / "docs"
+            / "QWEN_V2_RUNTIME_MANIFEST.example.json"
+        )
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["model"]["path"], "model/model.safetensors")
+        self.assertEqual(manifest["model"]["hash_mode"], "file")
+        self.assertEqual(
+            manifest["model"]["sha256"],
+            EXPECTED_MODEL_SHA256,
+        )
+        self.assertEqual(manifest["tokenizer"]["path"], "tokenizer/model.safetensors")
+        self.assertEqual(manifest["tokenizer"]["hash_mode"], "file")
+        self.assertEqual(
+            manifest["tokenizer"]["sha256"],
+            EXPECTED_TOKENIZER_SHA256,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
