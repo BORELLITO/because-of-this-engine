@@ -92,6 +92,33 @@ Após um resultado READY, a próxima barreira continua sendo manual e separada:
 duração final de 8–10 minutos e aprovação humana. Sem essas evidências, o
 estado permanece `HOLD`/`BLOCKED` conforme a causa.
 
+## Provisionamento pelo próprio GitHub Actions
+
+O Runflow Mestre possui um caminho único e opcional para receber o runtime a
+partir de um artefato de outra execução do mesmo repositório. Ele não consulta
+Gordão, máquina local, URL externa ou outro motor.
+
+Configure as duas variáveis do repositório somente quando existir um artefato
+autorizado e verificável:
+
+```text
+QWEN_V2_RUNTIME_RUN_ID
+QWEN_V2_RUNTIME_ARTIFACT_NAME
+```
+
+O artefato deve conter diretamente runtime.json, o runner, os pesos, o
+tokenizer, a referência WAV e a transcrição, exatamente conforme o manifesto.
+O Runflow usa actions/download-artifact com o token do próprio GitHub e
+deposita o conteúdo em artifacts/qwen-v2/; em seguida, o
+qwen_v2_github_gate.py valida repositório, workspace, manifesto e hashes.
+Nenhum runner é executado nessa etapa.
+
+Se as variáveis não existirem, o download é pulado e o gate retorna
+BLOCKED. Se o artefato estiver errado, incompleto ou adulterado, o
+preflight também retorna BLOCKED. Não há fallback silencioso. A criação ou
+o preenchimento do artefato continua sendo uma etapa autorizada separadamente;
+este PR não baixa pesos, não gera TTS e não consome recursos de execução.
+
 ## Motor único no GitHub
 
 O GitHub é a única autoridade do projeto e a única superfície operacional. Não
