@@ -59,7 +59,7 @@ jobs:
 
       - name: Stage locked Qwen V2 runtime from same-repository artifact
         if: ${{ inputs.episode_id == 'varginha-0001' && vars.QWEN_V2_RUNTIME_RUN_ID != '' && vars.QWEN_V2_RUNTIME_ARTIFACT_NAME != '' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: ${{ vars.QWEN_V2_RUNTIME_ARTIFACT_NAME }}
           github-token: ${{ github.token }}
@@ -162,7 +162,7 @@ jobs:
 
       - name: Download approved narration and caption checkpoint
         if: ${{ inputs.episode_id != 'varginha-0001' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: ${{ steps.resolve.outputs.source_artifact_name }}
           github-token: ${{ github.token }}
