@@ -1,0 +1,37 @@
+{
+  "episode_id": "varginha-0001",
+  "lane_id": "varginha-longform-qwen-v2",
+  "engine_version": "2.1",
+  "format": "longform",
+  "scope": "longform_documentary_16x9",
+  "language": "en-US",
+  "status": "HOLD",
+  "production_enablement": false,
+  "source_script": {
+    "path": "narration/Varginha_0001_Narracao_EN_V4_2_9min.txt",
+    "sha256": null,
+    "status": "HOLD"
+  },
+  "agent_order": [
+    "research_analyst",
+    "factual_reviewer",
+    "story_editorial_agent",
+    "rights_provenance_agent",
+    "visual_continuity_agent",
+    "timeline_caption_agent",
+    "qa_release_reviewer",
+    "delivery_agent"
+  ],
+  "beats": [],
+  "disclosure_policy": {
+    "archive_real": "must_be_proven",
+    "dramatized_reenactment": "must_be_disclosed",
+    "generic_stock": "cannot_fill_missing_evidence"
+  },
+  "blockers": [
+    "script hash and canonical script file missing",
+    "research and factual receipts missing",
+    "no scene contracts approved"
+  ],
+  "approval_state": "HOLD"
+}
