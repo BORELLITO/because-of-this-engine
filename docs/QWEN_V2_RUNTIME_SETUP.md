@@ -91,3 +91,25 @@ Após um resultado READY, a próxima barreira continua sendo manual e separada:
 `NARRATION_MASTER` revisado, hash do roteiro V4.2, receipt técnico do áudio,
 duração final de 8–10 minutos e aprovação humana. Sem essas evidências, o
 estado permanece `HOLD`/`BLOCKED` conforme a causa.
+
+## Recuperação do ambiente original do Gordão
+
+Se o runtime foi usado em outro computador ou container, execute nele o scanner
+somente leitura antes de baixar qualquer coisa:
+
+```bash
+python -m production.qwen_v2_recovery_scan --root "/caminho/do/cache"
+```
+
+Para verificar hashes dos candidatos encontrados, use `--hash`. Isso lê os
+arquivos e pode consumir tempo em pesos de vários gigabytes:
+
+```bash
+python -m production.qwen_v2_recovery_scan --root "/caminho/do/cache" --hash
+```
+
+O scanner procura pesos `model.safetensors`, tokenizer, runners e receipts em
+raízes explicitamente informadas ou em caches locais conhecidos. Ele não usa
+rede, não importa o runner, não copia arquivos e não gera TTS. Um resultado
+`NOT_FOUND` nesse ambiente significa apenas que aquela raiz foi varrida; não
+prova que o arquivo foi apagado de outros ambientes.
