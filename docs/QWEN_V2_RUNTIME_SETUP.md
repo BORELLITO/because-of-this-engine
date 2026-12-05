@@ -119,6 +119,15 @@ preflight também retorna BLOCKED. Não há fallback silencioso. A criação ou
 o preenchimento do artefato continua sendo uma etapa autorizada separadamente;
 este PR não baixa pesos, não gera TTS e não consome recursos de execução.
 
+## Política da dependência de artefatos
+
+O Runflow fixa `actions/download-artifact` no commit oficial
+`d3f86a106a0bac45b974a628896c90dbdf5c8093` (v4.3.0), já validado pelo CI.
+A série v8 não é adotada automaticamente: a release oficial documenta mudanças
+de comportamento e falha padrão em divergência de hash. Qualquer upgrade exige
+PR separado, teste do workflow de recebimento e confirmação de que o layout
+`artifacts/qwen-v2/` continua idêntico.
+
 ## Motor único no GitHub
 
 O GitHub é a única autoridade do projeto e a única superfície operacional. Não
