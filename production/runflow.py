@@ -132,7 +132,7 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
     if record:
         if record.get("episode_id") != episode_id:
             failures.append("production record episode_id mismatch")
-        if record.get("canonical_engine_version", 2.1) != 2.1:
+        if str(record.get("canonical_engine_version", "2.1")) != "2.1":
             failures.append("episode package is not V2.1")
     if episode_id == VARGINHA_EPISODE_ID:
         source_checkpoint = {
