@@ -28,6 +28,9 @@ class VarginhaRunflowRouteTests(unittest.TestCase):
         self.assertEqual(plan["status"], "RUNFLOW_READY")
         self.assertEqual(plan["source_checkpoint"]["kind"], "qwen_v2_longform_runtime")
         self.assertTrue(all("charon" not in str(stage).lower() for stage in plan["stages"]))
+        stage_ids = [stage["id"] for stage in plan["stages"]]
+        self.assertLess(stage_ids.index("qwen_runtime_preflight"), stage_ids.index("agent_research_analyst"))
+        self.assertLess(stage_ids.index("agent_delivery_agent"), stage_ids.index("varginha_scoped_guard"))
 
     def test_varginha_preparation_uses_scoped_lane_and_stays_blocked(self):
         record = json.loads((EPISODE_ROOT / "production-record.json").read_text(encoding="utf-8"))
