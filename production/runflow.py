@@ -141,7 +141,12 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
             "downloaded_by": "github_actions_same_repository_artifact",
             "tts_called": False,
         }
-        stages = [
+        stages = [{
+            "id": "qwen_runtime_preflight",
+            "agent": "qwen_v2_github_gate",
+            "command": "production/qwen_v2_github_gate.py",
+        }]
+        stages.extend([
             {"id": f"agent_{agent_id}", "agent": agent_id, "order": order,
              "command": "production/varginha_longform_orchestrator_v21.py",
              "expected_artifact": artifact}
@@ -155,12 +160,7 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
                 ("qa_release_reviewer", "qa_receipt"),
                 ("delivery_agent", "delivery_package"),
             ), start=1)
-        ]
-        stages.append({
-            "id": "qwen_runtime_preflight",
-            "agent": "qwen_v2_github_gate",
-            "command": "production/qwen_v2_github_gate.py",
-        })
+        ])
         stages.append({
             "id": "varginha_scoped_guard",
             "agent": "varginha_longform_engine_guard_v21",
