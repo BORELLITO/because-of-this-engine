@@ -71,6 +71,8 @@ existirem. Cada artefato precisa de um SHA-256 coerente com seu conteúdo.
 O runner é apenas declarado (`python_script`, `python_module` ou `binary`); o
 preflight nunca o executa.
 
+O template versionado `docs/QWEN_V2_RUNNER.example.py` implementa a interface local oficial do Qwen3-TTS para voice clone. Ele é fail-closed: exige o manifesto, verifica os caminhos e hashes, força modo offline, exige dispositivo explícito e não contém fallback de voz. Ele não é executado por este PR e não substitui os pesos, tokenizer, áudio de referência ou transcrição reais.
+
 ## Verificação segura
 
 Na raiz do repositório:
