@@ -57,6 +57,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Stage locked Qwen V2 runtime from same-repository artifact
+        if: ${{ inputs.episode_id == 'varginha-0001' && vars.QWEN_V2_RUNTIME_RUN_ID != '' && vars.QWEN_V2_RUNTIME_ARTIFACT_NAME != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ vars.QWEN_V2_RUNTIME_ARTIFACT_NAME }}
+          github-token: ${{ github.token }}
+          run-id: ${{ vars.QWEN_V2_RUNTIME_RUN_ID }}
+          path: artifacts/qwen-v2
+
       - name: Enforce scoped Qwen V2 GitHub gate for Varginha
         if: ${{ inputs.episode_id == 'varginha-0001' }}
         run: |
