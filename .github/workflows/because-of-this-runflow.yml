@@ -1,7 +1,9 @@
 name: BECAUSE OF THIS — Runflow Mestre
 
 # The only normal operational entrypoint for a prepared V2.1 episode.
-# It consumes an already approved Charon/caption checkpoint, runs the canonical
+# Varginha 0001 is fail-closed until a verified Qwen V2 longform master exists.
+# No TTS, visual download, render, release, or publication may precede that receipt.
+# It consumes an already approved caption checkpoint for the historical lane, runs the canonical
 # visual/render/QA chain, and returns one downloadable video artifact. It does
 # not call TTS, publish to a platform, or touch another project's repository.
 on:
@@ -100,6 +102,14 @@ jobs:
             --repo-root . \
             --report artifacts/runflow/runflow-plan.json
 
+      - name: Enforce Varginha Qwen V2 longform contract
+        if: ${{ inputs.episode_id == 'varginha-0001' }}
+        run: |
+          echo "RUNFLOW_BLOCKED: varginha-0001 requires a verified Qwen V2 NARRATION_MASTER."
+          echo "The historical Charon checkpoint lane is not compatible with the Varginha longform lock."
+          echo "Required: 8-10 minute Qwen V2 master, script hash, generation receipt, technical probe, and no fallback."
+          exit 1
+
       - name: Run canonical editorial preparation gate
         id: preparation_gate
         run: |
@@ -143,7 +153,7 @@ jobs:
           python - <<'PY'
           import hashlib, json, wave
           from pathlib import Path
-          root = Path("artifacts/charon")
+          root = Path("artifacts/charon")  # historical lane only; Varginha is blocked above
           audio, captions, profile = root / "narration.wav", root / "narration.ass", root / "voice-profile.json"
           assert audio.is_file() and captions.is_file() and profile.is_file()
           data = json.loads(profile.read_text())
