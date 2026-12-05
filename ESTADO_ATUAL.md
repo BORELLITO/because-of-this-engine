@@ -458,3 +458,34 @@ Fonte primária: [Autos Findos 908/1997 — IPM 18/97, STM](https://arquimedes.s
 - **APROVADO:** uso da distinção alegação versus conclusão oficial.
 - **HOLD:** texto integral V4.1 não está presente no repositório para aplicação linha a linha.
 - **BLOCKED:** TTS longform até roteiro integral congelado, pesos Qwen V2 e receipt master.
+
+
+## Reconciliação do roteiro integral V4.2 e lock factual — 2026-12-05
+
+O roteiro integral aprovado para revisão editorial foi recuperado na Library e lido integralmente:
+
+- arquivo: `Varginha_0001_Narracao_EN_V4_2_9min.txt`;
+- SHA-256: `73fec88d57eee07d3535efc42b72519dba75affa05e349facb4daa56b614ec28`;
+- contagem: 1.321 palavras;
+- duração estimada a 140 palavras/minuto: 581,14 s de fala, aproximadamente 9:41;
+- reserva editorial registrada: 15 s de silêncio/visual sem fala, aproximadamente 9:56;
+- decisão operacional: dentro da meta vigente de 8–10 minutos; a meta histórica de 13–15 minutos permanece superseded.
+
+O lock factual V4.2 também foi recuperado e lido integralmente:
+
+- arquivo: `Varginha_0001_Factual_Lock_V4_2.md`;
+- SHA-256: `dd05a9437efc7bce99cadf78f7e34e19c8ab51456789361fd42e259051b245de`;
+- F05–F09: `VALIDADO`, com fonte, classe de evidência e limite de afirmação documentados;
+- a formulação jurídica V4.2 usa somente pedido e decisão de arquivamento, sem apresentar a captura como fato provado;
+- o roteiro separa testemunho, reportagem, alegação, hipótese investigativa, procedimento judicial e contexto cultural.
+
+### Estado da reconciliação
+
+- **IMPLEMENTADO:** roteiro integral V4.2 e lock factual V4.2 localizados, lidos, hashados e vinculados ao estado canônico.
+- **TESTADO:** contagem, SHA-256, estimativa de duração e leitura integral do roteiro/lock.
+- **VALIDADO:** o roteiro atende à meta de 8–10 minutos e à redação factual documentada; nenhum claim foi promovido além da evidência.
+- **APROVADO:** V4.2 como master editorial para a próxima validação de voz; isso não aprova TTS longform, clipes, timeline, render ou publicação.
+- **HOLD:** pesos/tokenizer/runner Qwen V2, receipt de geração, pronunciations/voice timing, NARRATION_MASTER, captions, direitos visuais e aprovação humana final.
+- **BLOCKED:** TTS longform, montagem, captions, render, dispatch, release e publicação até o receipt verificável do Qwen V2 e os gates subsequentes.
+
+Nenhum áudio, clipe, logo, montagem ou ativo aprovado foi alterado. O teste curto Qwen V2 continua aprovado somente como referência vocal; Charon, Onyx e qualquer fallback permanecem fora deste candidato.
