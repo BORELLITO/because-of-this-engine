@@ -17,13 +17,13 @@
     "sha256": "<sha256-do-runner>"
   },
   "model": {
-    "path": "model",
-    "hash_mode": "tree",
+    "path": "model/model.safetensors",
+    "hash_mode": "file",
     "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
   },
   "tokenizer": {
-    "path": "tokenizer",
-    "hash_mode": "tree",
+    "path": "tokenizer/model.safetensors",
+    "hash_mode": "file",
     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
   },
   "reference_audio": {
