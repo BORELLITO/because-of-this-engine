@@ -118,6 +118,30 @@ jobs:
           run-id: ${{ inputs.reference_run_id }}
           path: artifacts/qwen-v2
 
+      - name: Bootstrap private approved reference from one-time protected URL
+        shell: bash
+        env:
+          INPUT_REFERENCE_RUN_ID: ${{ inputs.reference_run_id }}
+          INPUT_REFERENCE_ARTIFACT_NAME: ${{ inputs.reference_artifact_name }}
+          QWEN_V2_REF_SOURCE_URL: ${{ secrets.QWEN_V2_REF_SOURCE_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_REFERENCE_RUN_ID" || -n "$INPUT_REFERENCE_ARTIFACT_NAME" ]]; then
+            exit 0
+          fi
+          if [[ -z "$QWEN_V2_REF_SOURCE_URL" ]]; then
+            exit 0
+          fi
+          zip="$RUNNER_TEMP/qwen-v2-approved-reference.zip"
+          curl --silent --show-error --fail --location --retry 2 --output "$zip" "$QWEN_V2_REF_SOURCE_URL"
+          test "$(sha256sum "$zip" | awk '{print $1}')" = "7b2fb5c14552f57b156fad8c4c5fca7083169f7319ee29e7e5597ce893ab7068"
+          mkdir -p artifacts/qwen-v2/reference
+          unzip -p "$zip" privado/referencia-aprovada.wav > artifacts/qwen-v2/reference/referencia-aprovada.wav
+          unzip -p "$zip" privado/referencia-transcricao.txt > artifacts/qwen-v2/reference/referencia-transcricao.txt
+          test "$(sha256sum artifacts/qwen-v2/reference/referencia-aprovada.wav | awk '{print $1}')" = "222b46c124e27b50dddbb1d8792fb4a179a038435d35c9905fe7ad7f87d1a596"
+          test "$(sha256sum artifacts/qwen-v2/reference/referencia-transcricao.txt | awk '{print $1}')" = "f378c1d239d5c38bbe9cf955faf1257d8eba97af8e3c322cd1b68ac6fe9985e7"
+          rm -f "$zip"
+
       - name: Stage fail-closed runner and manifest
         shell: bash
         run: |
