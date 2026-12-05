@@ -35,6 +35,18 @@ A ordem é implementada por
 `production/varginha_longform_contract_v21.py` e auditada por
 `production/varginha_longform_orchestrator_v21.py`.
 
+## Ordem de entrada no Runflow
+
+A ordem de execução é uma barreira de segurança, não apenas uma descrição:
+
+1. `qwen_runtime_preflight`: comprova o runtime Qwen V2 no workspace do GitHub;
+2. os oito agentes canônicos executam em fila serial, da pesquisa à entrega;
+3. `varginha_scoped_guard`: reconcilia o record, receipts, hashes, direitos e estado final.
+
+Se o primeiro passo falhar, a fila de agentes não é iniciada. Nenhuma etapa
+pode selecionar Charon, Gemini ou outro fallback para compensar a ausência do
+runtime Qwen.
+
 ## Barreiras
 
 1. **GitHub-only:** o job precisa pertencer ao repositório canônico e executar no
