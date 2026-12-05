@@ -113,3 +113,6 @@ raízes explicitamente informadas ou em caches locais conhecidos. Ele não usa
 rede, não importa o runner, não copia arquivos e não gera TTS. Um resultado
 `NOT_FOUND` nesse ambiente significa apenas que aquela raiz foi varrida; não
 prova que o arquivo foi apagado de outros ambientes.
+
+Esta execução precisa ocorrer no computador ou container original do Gordão;
+executá-la no workspace do ChatGPT apenas verifica o workspace do ChatGPT.
