@@ -92,27 +92,18 @@ Após um resultado READY, a próxima barreira continua sendo manual e separada:
 duração final de 8–10 minutos e aprovação humana. Sem essas evidências, o
 estado permanece `HOLD`/`BLOCKED` conforme a causa.
 
-## Recuperação do ambiente original do Gordão
+## Motor único no GitHub
 
-Se o runtime foi usado em outro computador ou container, execute nele o scanner
-somente leitura antes de baixar qualquer coisa:
+O GitHub é a única autoridade do projeto e a única superfície operacional. Não
+há dependência de Gordão, Hermes, computador local ou runner externo para
+consultar estado, validar o runtime ou executar o Runflow.
 
-```bash
-python -m production.qwen_v2_recovery_scan --root "/caminho/do/cache"
-```
+O preflight e os gates futuros devem rodar em workflows do próprio repositório,
+sempre em branch/PR, com fila serial, lock longform e evidência persistida no
+GitHub. Pesos e arquivos privados não devem ser commitados no repositório sem
+uma decisão explícita de armazenamento seguro; até existir uma forma aprovada
+de disponibilizá-los ao workflow, o estado permanece `HOLD`/`BLOCKED`.
 
-Para verificar hashes dos candidatos encontrados, use `--hash`. Isso lê os
-arquivos e pode consumir tempo em pesos de vários gigabytes:
-
-```bash
-python -m production.qwen_v2_recovery_scan --root "/caminho/do/cache" --hash
-```
-
-O scanner procura pesos `model.safetensors`, tokenizer, runners e receipts em
-raízes explicitamente informadas ou em caches locais conhecidos. Ele não usa
-rede, não importa o runner, não copia arquivos e não gera TTS. Um resultado
-`NOT_FOUND` nesse ambiente significa apenas que aquela raiz foi varrida; não
-prova que o arquivo foi apagado de outros ambientes.
-
-Esta execução precisa ocorrer no computador ou container original do Gordão;
-executá-la no workspace do ChatGPT apenas verifica o workspace do ChatGPT.
+O preflight não baixa artefatos automaticamente, não executa runner e não usa
+fallback. Ele só pode retornar READY quando o workflow tiver recebido o
+manifesto e todos os artefatos compatíveis dentro da execução controlada.
