@@ -13,8 +13,9 @@ import re
 from pathlib import Path
 from typing import Any
 
-EPISODE_ID = re.compile(r"episode-[0-9]{3}")
+EPISODE_ID = re.compile(r"(?:episode-[0-9]{3}|varginha-0001)")
 CANONICAL_REPOSITORY = "BORELLITO/because-of-this-engine"
+VARGINHA_EPISODE_ID = "varginha-0001"
 FORBIDDEN_SCOPE_MARKERS = (
     "verbo-no-chao",
     "verbo_no_chao",
@@ -90,15 +91,19 @@ def load_request(path: Path, *, repo_root: Path) -> dict[str, Any]:
     failures = _scope_guard(repo_root, request)
     if failures:
         raise RunflowError("; ".join(failures))
-    if not source_run_id or not source_artifact_name:
-        evidence_path = resolve_episode_root(repo_root, episode_id) / "production-record.json"
-        evidence = _read_json(evidence_path).get("caption_artifact_evidence") or {}
-        source_run_id = source_run_id or str(evidence.get("workflow_run_id") or "").strip()
-        source_artifact_name = source_artifact_name or str(evidence.get("artifact_name") or "").strip()
-    if not source_run_id.isdigit():
-        raise RunflowError("source_run_id is missing and no approved caption checkpoint is recorded")
-    if not source_artifact_name:
-        raise RunflowError("source_artifact_name is missing and no approved caption checkpoint is recorded")
+    if episode_id != VARGINHA_EPISODE_ID:
+        if not source_run_id or not source_artifact_name:
+            evidence_path = resolve_episode_root(repo_root, episode_id) / "production-record.json"
+            evidence = _read_json(evidence_path).get("caption_artifact_evidence") or {}
+            source_run_id = source_run_id or str(evidence.get("workflow_run_id") or "").strip()
+            source_artifact_name = source_artifact_name or str(evidence.get("artifact_name") or "").strip()
+        if not source_run_id.isdigit():
+            raise RunflowError("source_run_id is missing and no approved caption checkpoint is recorded")
+        if not source_artifact_name:
+            raise RunflowError("source_artifact_name is missing and no approved caption checkpoint is recorded")
+    else:
+        source_run_id = ""
+        source_artifact_name = ""
     request["episode_id"] = episode_id
     request["mode"] = mode
     request["source_run_id"] = source_run_id
@@ -129,23 +134,56 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
             failures.append("production record episode_id mismatch")
         if record.get("canonical_engine_version", 2.1) != 2.1:
             failures.append("episode package is not V2.1")
-    captioned_artifact = {
-        "run_id": request["source_run_id"],
-        "name": request["source_artifact_name"],
-        "required_files": ["narration.wav", "narration.ass", "voice-profile.json"],
-    }
-    stages = [
-        {"id": "editorial_preparation", "agent": "skills_and_canonical_agent_preparation_gate", "command": "production/runflow_preparation_gate_v21.py"},
-        {"id": "package", "agent": "canonical_package_gate", "command": "production/canonical_entrypoint.py"},
-        {"id": "visual_intake", "agent": "visual_asset_intake_and_rights", "command": "production/fetch_v21_visuals.py"},
-        {"id": "caption_lock", "agent": "audio_caption_evidence", "command": "production/recolor_karaoke_ass.py"},
-        {"id": "render", "agent": "canonical_v21_renderer", "command": "production/render_v21_preview.py"},
-        {"id": "technical_qa", "agent": "quality_gates_and_media_contract", "command": "production/v21_singleton_guard.py"},
-        {"id": "delivery_artifact", "agent": "github_artifact_delivery", "command": "actions/upload-artifact@v4"},
-    ]
-    if request["mode"] == "final":
-        stages.insert(4, {"id": "final_audio_qa", "agent": "independent_audio_postflight", "command": "production/render_v21_final.py"})
-        stages.insert(6, {"id": "drive_delivery", "agent": "verified_drive_delivery", "command": "production/google_drive_delivery.py"})
+    if episode_id == VARGINHA_EPISODE_ID:
+        source_checkpoint = {
+            "kind": "qwen_v2_longform_runtime",
+            "required_files": ["runtime.json", "runner", "model", "tokenizer", "reference_audio", "reference_transcript"],
+            "downloaded_by": "github_actions_same_repository_artifact",
+            "tts_called": False,
+        }
+        stages = [
+            {"id": f"agent_{agent_id}", "agent": agent_id, "order": order,
+             "command": "production/varginha_longform_orchestrator_v21.py",
+             "expected_artifact": artifact}
+            for order, (agent_id, artifact) in enumerate((
+                ("research_analyst", "research_card"),
+                ("factual_reviewer", "factual_receipt"),
+                ("story_editorial_agent", "script_candidate"),
+                ("rights_provenance_agent", "rights_ledger"),
+                ("visual_continuity_agent", "visual_map"),
+                ("timeline_caption_agent", "timeline_preflight"),
+                ("qa_release_reviewer", "qa_receipt"),
+                ("delivery_agent", "delivery_package"),
+            ), start=1)
+        ]
+        stages.append({
+            "id": "qwen_runtime_preflight",
+            "agent": "qwen_v2_github_gate",
+            "command": "production/qwen_v2_github_gate.py",
+        })
+        stages.append({
+            "id": "varginha_scoped_guard",
+            "agent": "varginha_longform_engine_guard_v21",
+            "command": "production/varginha_longform_engine_guard_v21.py",
+        })
+    else:
+        source_checkpoint = {
+            "run_id": request["source_run_id"],
+            "name": request["source_artifact_name"],
+            "required_files": ["narration.wav", "narration.ass", "voice-profile.json"],
+        }
+        stages = [
+            {"id": "editorial_preparation", "agent": "skills_and_canonical_agent_preparation_gate", "command": "production/runflow_preparation_gate_v21.py"},
+            {"id": "package", "agent": "canonical_package_gate", "command": "production/canonical_entrypoint.py"},
+            {"id": "visual_intake", "agent": "visual_asset_intake_and_rights", "command": "production/fetch_v21_visuals.py"},
+            {"id": "caption_lock", "agent": "audio_caption_evidence", "command": "production/recolor_karaoke_ass.py"},
+            {"id": "render", "agent": "canonical_v21_renderer", "command": "production/render_v21_preview.py"},
+            {"id": "technical_qa", "agent": "quality_gates_and_media_contract", "command": "production/v21_singleton_guard.py"},
+            {"id": "delivery_artifact", "agent": "github_artifact_delivery", "command": "actions/upload-artifact@v4"},
+        ]
+        if request["mode"] == "final":
+            stages.insert(4, {"id": "final_audio_qa", "agent": "independent_audio_postflight", "command": "production/render_v21_final.py"})
+            stages.insert(6, {"id": "drive_delivery", "agent": "verified_drive_delivery", "command": "production/google_drive_delivery.py"})
     return {
         "schema_version": "because-of-this-runflow-1.0",
         "status": "RUNFLOW_BLOCKED" if failures else "RUNFLOW_READY",
@@ -154,7 +192,7 @@ def build_plan(request: dict[str, Any], *, repo_root: Path) -> dict[str, Any]:
         "episode_id": episode_id,
         "episode_root": episode_root.relative_to(repo_root).as_posix(),
         "mode": request["mode"],
-        "source_checkpoint": captioned_artifact,
+        "source_checkpoint": source_checkpoint,
         "episode_files": files,
         "stages": stages,
         "execution_policy": {
