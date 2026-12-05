@@ -57,10 +57,14 @@ reference   222b46c124e27b50dddbb1d8792fb4a179a038435d35c9905fe7ad7f87d1a596
 transcript  f378c1d239d5c38bbe9cf955faf1257d8eba97af8e3c322cd1b68ac6fe9985e7
 ```
 
-Modelo e tokenizer podem ser arquivos ou diretórios. Para diretórios, o
-manifesto deve usar `hash_mode: "tree"`; o hash é determinístico e inclui o
-caminho relativo e o SHA-256 de cada arquivo. Symlinks são recusados para
-impedir que um manifesto escape do diretório privado.
+O manifesto canônico usa os arquivos `model/model.safetensors` e
+`tokenizer/model.safetensors` com `hash_mode: "file"`. Os hashes travados
+`38fc…` e `836b…` são os SHA-256 dos arquivos públicos correspondentes,
+não hashes de diretório. O preflight continua aceitando diretórios com
+`hash_mode: "tree"` para outros pacotes, mas o exemplo oficial deste episódio
+deve permanecer no modo `file` para não transformar um hash de arquivo em hash
+de árvore. Symlinks são recusados para impedir que um manifesto escape do
+diretório privado.
 
 ## Manifesto
 
