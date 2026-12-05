@@ -1,6 +1,6 @@
 # Qwen V2 — runtime privado do Varginha 0001
 
-Este documento define onde o runtime local deve ficar e como verificar sua
+Este documento define onde o runtime privado deve ser disponibilizado no workspace do GitHub Actions e como verificar sua
 integridade. A verificação é somente de localização e hashes: ela não baixa
 modelos, não executa o runner, não chama TTS, não gera áudio e não autoriza
 produção ou publicação.
@@ -10,12 +10,12 @@ política global da Engine V2.1 continua preservada; esta exceção controlada
 não substitui Charon globalmente. Não é permitido usar Onyx, Charon ou
 fallback silencioso neste lock.
 
-## Diretório privado
+## Layout no workspace do GitHub Actions
 
-Por padrão, use:
+O único layout operacional é o diretório preparado pelo Runflow Mestre:
 
 ```text
-~/.cache/because-of-this/qwen-v2/
+artifacts/qwen-v2/
 ├── runtime.json
 ├── runner.py                 # ou outro arquivo declarado no manifesto
 ├── model/                    # arquivo ou diretório do modelo
@@ -25,11 +25,11 @@ Por padrão, use:
     └── referencia-transcricao.txt
 ```
 
-É possível apontar para outro diretório privado sem alterar o código:
-
-```bash
-export BECAUSE_OF_THIS_QWEN_V2_ROOT=/caminho/privado/qwen-v2
-```
+O gate aceita esse root somente quando ele está dentro de GITHUB_WORKSPACE
+e a execução pertence a BORELLITO/because-of-this-engine. Diretórios locais,
+Gordão, Hermes, computador pessoal e runners externos não fazem parte do
+procedimento atual. A variável BECAUSE_OF_THIS_QWEN_V2_ROOT não provisiona
+runtime no GitHub e não é usada pelo Runflow Mestre.
 
 O ZIP do piloto fornece a referência de voz e a transcrição aprovadas, mas
 não contém pesos, tokenizer, runner nem `NARRATION_MASTER`. Portanto, possuir
