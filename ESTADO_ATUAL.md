@@ -439,3 +439,22 @@ O pacote não contém pesos verificáveis, tokenizer, faixa integral, `NARRATI
 - **BLOCKED:** TTS longform, captions, timeline, render, release e publicação.
 
 Nenhum áudio, clipe ou montagem foi alterado por esta reconciliação.
+
+
+## Fechamento factual do HOLD jurídico — STM/IPM 18/97 — 2026-12-05
+
+A fonte primária do Superior Tribunal Militar foi revisada para corrigir a formulação jurídica do roteiro:
+
+- O catálogo do STM identifica o IPM 18/1997 e descreve a captura/transporte como alegação atribuída ao livro `Incidente em Varginha`, não como fato comprovado.
+- O parecer do Ministério Público Militar registrado nos autos afirma que eram inverídicos os fatos atribuídos à EsSA, à Polícia Militar e ao Corpo de Bombeiros.
+- O mesmo trecho registra que os caminhões do Exército saíram para manutenção normal, sem confirmar uma operação de captura.
+- A redação segura para o documentário é: **o IPM concluiu que as instituições não estiveram envolvidas em uma ocorrência daquela natureza; a narrativa da captura permaneceu como alegação investigada, não como prova oficial.**
+
+Fonte primária: [Autos Findos 908/1997 — IPM 18/97, STM](https://arquimedes.stm.jus.br/uploads/r/superior-tribunal-militar-in/c/b/5/cb5788ae000fe5405b8bf96a7e1ebe5eaa87adefb4d9633801dbec25f1de28a7/Autos_Findos_908_-_vol._2_OT.pdf).
+
+- **IMPLEMENTADO:** formulação jurídica segura registrada.
+- **TESTADO:** catálogo e autos oficiais consultados.
+- **VALIDADO:** a captura militar não pode ser narrada como fato confirmado pelo IPM.
+- **APROVADO:** uso da distinção alegação versus conclusão oficial.
+- **HOLD:** texto integral V4.1 não está presente no repositório para aplicação linha a linha.
+- **BLOCKED:** TTS longform até roteiro integral congelado, pesos Qwen V2 e receipt master.
