@@ -1,9 +1,10 @@
 name: BECAUSE OF THIS — Runflow Mestre
 
 # The only normal operational entrypoint for a prepared V2.1 episode.
-# It consumes an already approved Charon/caption checkpoint, runs the canonical
-# visual/render/QA chain, and returns one downloadable video artifact. It does
-# not call TTS, publish to a platform, or touch another project's repository.
+# Historical episodes consume their approved narration/caption checkpoint.
+# Varginha is intercepted by the scoped Qwen V2 GitHub gate before any media
+# dependency or artifact download. This workflow never silently selects a voice,
+# calls TTS, publishes to a platform, or touches another project's repository.
 on:
   workflow_dispatch:
     inputs:
@@ -56,7 +57,31 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Stage locked Qwen V2 runtime from same-repository artifact
+        if: ${{ inputs.episode_id == 'varginha-0001' && vars.QWEN_V2_RUNTIME_RUN_ID != '' && vars.QWEN_V2_RUNTIME_ARTIFACT_NAME != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ vars.QWEN_V2_RUNTIME_ARTIFACT_NAME }}
+          github-token: ${{ github.token }}
+          run-id: ${{ vars.QWEN_V2_RUNTIME_RUN_ID }}
+          path: artifacts/qwen-v2
+
+      - name: Enforce scoped Qwen V2 GitHub gate for Varginha
+        if: ${{ inputs.episode_id == 'varginha-0001' }}
+        run: |
+          mkdir -p artifacts/runflow artifacts/qwen-v2
+          set +e
+          PYTHONPATH=. python production/qwen_v2_github_gate.py \
+            --root artifacts/qwen-v2 \
+            --episode-id "$EPISODE_ID" \
+            --report artifacts/runflow/qwen-v2-github-gate.json
+          status=$?
+          set -e
+          cat artifacts/runflow/qwen-v2-github-gate.json
+          exit "$status"
+
       - name: Install bounded render dependencies
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           python -m pip install --disable-pip-version-check --quiet Pillow==11.3.0
           if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
@@ -77,8 +102,11 @@ jobs:
           evidence = record.get("caption_artifact_evidence") or {}
           source_run_id = os.environ.get("SOURCE_RUN_ID", "").strip() or str(evidence.get("workflow_run_id", "")).strip()
           source_artifact_name = os.environ.get("SOURCE_ARTIFACT_NAME", "").strip() or str(evidence.get("artifact_name", "")).strip()
-          if not source_run_id.isdigit() or not source_artifact_name:
+          if os.environ["EPISODE_ID"] != "varginha-0001" and (not source_run_id.isdigit() or not source_artifact_name):
               raise SystemExit("No approved caption checkpoint found in inputs or production-record.json")
+          if os.environ["EPISODE_ID"] == "varginha-0001":
+              source_run_id = ""
+              source_artifact_name = ""
           payload = {
               "episode_id": os.environ["EPISODE_ID"],
               "source_run_id": source_run_id,
@@ -110,6 +138,7 @@ jobs:
           cat artifacts/runflow/editorial-preparation-report.json
 
       - name: Run canonical package audit
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         id: canonical_audit
         run: |
           set +e
@@ -126,11 +155,13 @@ jobs:
           fi
 
       - name: Run V2.1 singleton guard
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           PYTHONPATH=. python production/v21_singleton_guard.py --repo-root . \
             | tee artifacts/runflow/singleton-guard-report.json
 
       - name: Download approved narration and caption checkpoint
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         uses: actions/download-artifact@v4
         with:
           name: ${{ steps.resolve.outputs.source_artifact_name }}
@@ -139,6 +170,7 @@ jobs:
           path: artifacts/charon
 
       - name: Verify checkpoint identity and scope
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           python - <<'PY'
           import hashlib, json, wave
@@ -159,6 +191,7 @@ jobs:
           PY
 
       - name: Prepare pinned FFmpeg 7.1.5 media runtime
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           set -euo pipefail
           runtime=because-of-this-v21-media-runtime
@@ -177,6 +210,7 @@ jobs:
           '
 
       - name: Download and verify V2.1 visual candidates
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           docker exec \
             --env EPISODE_ID="$EPISODE_ID" \
@@ -191,12 +225,14 @@ jobs:
             '
 
       - name: Apply canonical karaoke caption lock
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           PYTHONPATH=. python production/recolor_karaoke_ass.py \
             --input artifacts/charon/narration.ass \
             --output artifacts/charon/narration-preview.ass
 
       - name: Build canonical outro card
+        if: ${{ inputs.episode_id != 'varginha-0001' }}
         run: |
           mkdir -p artifacts/video
           python production/generate_outro_card.py \
@@ -205,7 +241,7 @@ jobs:
             --output artifacts/video/outro-card.png
 
       - name: Render canonical V2.1 video
-        if: ${{ inputs.mode == 'preview' }}
+        if: ${{ inputs.mode == 'preview' && inputs.episode_id != 'varginha-0001' }}
         run: |
           docker exec \
             --env EPISODE_ID="$EPISODE_ID" \
@@ -234,6 +270,7 @@ jobs:
           exit 1
 
       - name: Run technical QA and bind delivery report
+        if: ${{ success() && inputs.episode_id != 'varginha-0001' }}
         run: |
           python - <<'PY'
           import json, subprocess
@@ -265,7 +302,7 @@ jobs:
           PY
 
       - name: Upload one Runflow delivery bundle
-        if: success()
+        if: ${{ success() && inputs.episode_id != 'varginha-0001' }}
         uses: actions/upload-artifact@v4
         with:
           name: because-of-this-${{ inputs.episode_id }}-runflow

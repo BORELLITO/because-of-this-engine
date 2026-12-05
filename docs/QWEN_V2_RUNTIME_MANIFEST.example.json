@@ -1,0 +1,37 @@
+{
+  "manifest_version": 1,
+  "episode_id": "varginha-0001",
+  "scope": "longform_documentary_16x9",
+  "profile": "bot-longform-en-us-qwen-v2",
+  "provider": "qwen3_tts_local",
+  "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "fallback": false,
+  "production_enablement": false,
+  "publication_enablement": false,
+  "duration_min_seconds": 480,
+  "duration_max_seconds": 600,
+  "runner": {
+    "type": "python_script",
+    "path": "runner.py",
+    "sha256": "<sha256-do-runner>"
+  },
+  "model": {
+    "path": "model",
+    "hash_mode": "tree",
+    "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+  },
+  "tokenizer": {
+    "path": "tokenizer",
+    "hash_mode": "tree",
+    "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+  },
+  "reference_audio": {
+    "path": "reference/referencia-aprovada.wav",
+    "sha256": "222b46c124e27b50dddbb1d8792fb4a179a038435d35c9905fe7ad7f87d1a596"
+  },
+  "reference_transcript": {
+    "path": "reference/referencia-transcricao.txt",
+    "sha256": "f378c1d239d5c38bbe9cf955faf1257d8eba97af8e3c322cd1b68ac6fe9985e7"
+  }
+}
