@@ -68,6 +68,47 @@ jobs:
               --output "$tokenizer_root/$path" "$tokenizer_base/$path"
           done
 
+      - name: Materialize private approved reference from encrypted repository chunks
+        shell: bash
+        env:
+          INPUT_REFERENCE_RUN_ID: ${{ inputs.reference_run_id }}
+          INPUT_REFERENCE_ARTIFACT_NAME: ${{ inputs.reference_artifact_name }}
+          REF_CHUNK_00: ${{ secrets.QWEN_V2_REF_CHUNK_00 }}
+          REF_CHUNK_01: ${{ secrets.QWEN_V2_REF_CHUNK_01 }}
+          REF_CHUNK_02: ${{ secrets.QWEN_V2_REF_CHUNK_02 }}
+          REF_CHUNK_03: ${{ secrets.QWEN_V2_REF_CHUNK_03 }}
+          REF_CHUNK_04: ${{ secrets.QWEN_V2_REF_CHUNK_04 }}
+          REF_CHUNK_05: ${{ secrets.QWEN_V2_REF_CHUNK_05 }}
+          REF_CHUNK_06: ${{ secrets.QWEN_V2_REF_CHUNK_06 }}
+          REF_CHUNK_07: ${{ secrets.QWEN_V2_REF_CHUNK_07 }}
+          REF_CHUNK_08: ${{ secrets.QWEN_V2_REF_CHUNK_08 }}
+          REF_CHUNK_09: ${{ secrets.QWEN_V2_REF_CHUNK_09 }}
+          REF_CHUNK_10: ${{ secrets.QWEN_V2_REF_CHUNK_10 }}
+          REF_CHUNK_11: ${{ secrets.QWEN_V2_REF_CHUNK_11 }}
+          REF_CHUNK_12: ${{ secrets.QWEN_V2_REF_CHUNK_12 }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_REFERENCE_RUN_ID" || -n "$INPUT_REFERENCE_ARTIFACT_NAME" ]]; then
+            exit 0
+          fi
+          if [[ -z "$REF_CHUNK_00" ]]; then
+            exit 0
+          fi
+          for chunk in "$REF_CHUNK_00" "$REF_CHUNK_01" "$REF_CHUNK_02" "$REF_CHUNK_03" "$REF_CHUNK_04" "$REF_CHUNK_05" "$REF_CHUNK_06" "$REF_CHUNK_07" "$REF_CHUNK_08" "$REF_CHUNK_09" "$REF_CHUNK_10" "$REF_CHUNK_11" "$REF_CHUNK_12"; do
+            [[ -n "$chunk" ]]
+          done
+          encoded="$RUNNER_TEMP/qwen-v2-reference.tar.xz.b64"
+          bundle="$RUNNER_TEMP/qwen-v2-reference.tar.xz"
+          printf '%s' "$REF_CHUNK_00$REF_CHUNK_01$REF_CHUNK_02$REF_CHUNK_03$REF_CHUNK_04$REF_CHUNK_05$REF_CHUNK_06$REF_CHUNK_07$REF_CHUNK_08$REF_CHUNK_09$REF_CHUNK_10$REF_CHUNK_11$REF_CHUNK_12" > "$encoded"
+          base64 --decode "$encoded" > "$bundle"
+          test "$(sha256sum "$bundle" | awk '{print $1}')" = "fc9e3b3aaec5bd32090116ab78a2dc35f0581a7a39a3c83b0f4b3f82ec0e5c6d"
+          mkdir -p artifacts/qwen-v2/reference
+          mapfile -t members < <(tar -tJf "$bundle")
+          test "${#members[@]}" -eq 2
+          test "${members[0]}" = "reference/referencia-aprovada.wav"
+          test "${members[1]}" = "reference/referencia-transcricao.txt"
+          tar -xJf "$bundle" -C artifacts/qwen-v2 --no-same-owner --no-same-permissions
+
       - name: Import approved reference from same-repository artifact
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.reference_run_id != '' && inputs.reference_artifact_name != '' }}
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
