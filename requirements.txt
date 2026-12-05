@@ -1,8 +1,0 @@
-Pillow==11.3.0
-google-api-python-client==2.201.0
-google-auth==2.62.0
-google-auth-httplib2==0.4.4
-vosk==0.3.45
-piper-tts==1.8.0
-edge-tts==7.3.1
-imageio-ffmpeg==0.8.1
