@@ -2,6 +2,15 @@ name: BECAUSE OF THIS — Materialize locked Qwen V2 runtime
 
 on:
   workflow_dispatch:
+    inputs:
+      reference_run_id:
+        description: "Run ID that owns the private approved-reference artifact"
+        required: false
+        type: string
+      reference_artifact_name:
+        description: "Exact same-repository artifact name containing reference/"
+        required: false
+        type: string
   push:
     branches:
       - fix/qwen-v2-runtime-preflight-20261205
@@ -10,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: because-of-this-qwen-v2-runtime-materialize
@@ -57,6 +67,15 @@ jobs:
             curl -L --fail --retry 3 --retry-delay 2 \
               --output "$tokenizer_root/$path" "$tokenizer_base/$path"
           done
+
+      - name: Import approved reference from same-repository artifact
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reference_run_id != '' && inputs.reference_artifact_name != '' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.reference_artifact_name }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reference_run_id }}
+          path: artifacts/qwen-v2
 
       - name: Stage fail-closed runner and manifest
         shell: bash
