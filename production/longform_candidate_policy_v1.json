@@ -1,0 +1,50 @@
+{
+  "policy_id": "because-of-this-longform-candidate-v1",
+  "policy_version": "1.0",
+  "status": "BLOCKED_FOR_PRODUCTION",
+  "lane_id": "VARGINHA_LONGFORM_QWEN_V2",
+  "lane_status": "EDITORIAL_CANDIDATE_ONLY",
+  "engine_version": "2.1",
+  "flow": "Qwen V2",
+  "format": "longform",
+  "language": "en-US",
+  "editorial_contract": "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
+  "target_duration_seconds": 540,
+  "duration_range_seconds": {
+    "min": 480,
+    "max": 600
+  },
+  "voice": {
+    "profile": "Qwen V2",
+    "provider": "qwen3_tts_local",
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "state": "REFERENCE_ONLY",
+    "master_artifact_class": "NARRATION_MASTER",
+    "master_receipt_required": true,
+    "fallback": "forbidden"
+  },
+  "preflight": {
+    "allowed": true,
+    "module": "production/varginha_longform_preflight_v21.py",
+    "network_allowed": false,
+    "parallel": false,
+    "estimated_cost_cents": 0
+  },
+  "production_enablement": false,
+  "render_enablement": false,
+  "publication_policy": "manual_only",
+  "human_approval_required": true,
+  "master_requirements": [
+    "provider",
+    "model",
+    "voice_id",
+    "parameters",
+    "script_sha256",
+    "audio_sha256",
+    "technical_probe",
+    "duration_seconds",
+    "artifact_class=NARRATION_MASTER"
+  ],
+  "historical_compatibility_policy": "production/active_engine_policy.json",
+  "no_cross_lane_import": true
+}

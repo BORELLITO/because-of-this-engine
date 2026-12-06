@@ -1,6 +1,16 @@
 {
   "policy_version": "3.1",
-  "candidate_status": "IMPLEMENTATION_CANDIDATE",
+  "candidate_status": "HISTORICAL_COMPATIBILITY_CANDIDATE",
+  "surface_classification": {
+    "lane_id": "V21_HISTORICAL_COMPATIBILITY",
+    "status": "HISTORICAL_COMPATIBILITY_ONLY",
+    "editorial_authority": false,
+    "new_longform_selection": "FORBIDDEN",
+    "allowed_use": "isolated historical preview and regression compatibility",
+    "current_editorial_candidate": "production/longform_candidate_policy_v1.json",
+    "cross_lane_import": "FORBIDDEN",
+    "note": "This policy preserves the tested Gemini/Charon short-lane surface. It is not the authority for the current Varginha longform candidate."
+  },
   "active_engine_profile": "because-of-this-v2.1-canonical-factual-gemini-charon-2026-11",
   "active_engine_version": "2.1",
   "master_prompt_version": "V3",
