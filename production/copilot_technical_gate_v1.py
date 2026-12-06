@@ -26,6 +26,7 @@ COPILOT_SCOPE_ALLOWLIST = frozenset(
         "docs/GORDAO_BECAUSE_OF_THIS_CINEMA_LOCK_V1.md",
         "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
         "production/varginha_longform_preflight_v21.py",
+        "docs/receipts/VARGINHA_0001_Qwen_V2_Voice_Decision_Receipt.json",
         "production/voice_decision_gate_v21.py",
         "tests/test_varginha_longform_preflight_v21.py",
         "tests/test_voice_decision_gate_v21.py",
