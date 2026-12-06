@@ -18,6 +18,7 @@ from typing import Any
 COPILOT_SCOPE_ALLOWLIST = frozenset(
     {
         ".github/workflows/copilot-technical-gate.yml",
+        ".env.example",
         "docs/COPILOTO_CANONICO_V1.md",
         "ESTADO_ATUAL.md",
         "AGENTS.md",
@@ -25,6 +26,7 @@ COPILOT_SCOPE_ALLOWLIST = frozenset(
         "README_PT.md",
         "docs/GORDAO_BECAUSE_OF_THIS_CINEMA_LOCK_V1.md",
         "docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md",
+        "docs/ECC_SELECTIVE_ADOPTION_AUDIT_20261206.md",
         "production/varginha_longform_preflight_v21.py",
         "docs/receipts/VARGINHA_0001_Qwen_V2_Voice_Decision_Receipt.json",
         "production/voice_decision_gate_v21.py",
@@ -79,11 +81,14 @@ COPILOT_SCOPE_ALLOWLIST = frozenset(
         "tests/test_copilot_runflow_handoff.py",
         ".github/workflows/because-of-this-runflow.yml",
         "production/active_engine_policy.json",
+        "production/canonical_state_audit_v1.py",
         "production/immutable_core_policy_v1.json",
+        "production/longform_candidate_policy_v1.json",
         "production/runflow.py",
         "production/runflow_preparation_gate_v21.py",
         "production/skills_registry_v21.py",
         "tests/test_runflow_preparation_gate_v21.py",
+        "tests/test_canonical_state_audit_v1.py",
         "tests/test_copilot_state_memory.py",
     }
 )
