@@ -2,12 +2,12 @@
 
 ## Estado da decisão
 
-**Status:** IMPLEMENTADO — AUDITORIA DOCUMENTAL  
-**Escopo:** avaliar a adoção seletiva dos princípios do ECC no motor Because Of This.  
-**Branch de trabalho:** `audit/ecc-selective-adoption-20261206`  
-**Base verificada:** `725e836127bcdad286389b934fee9a0f7a83994f` (`main`, confirmado via API antes da alteração).  
-**Produção:** não iniciada.  
-**TTS/render/Drive/publicação:** não executados.  
+**Status:** IMPLEMENTADO — AUDITORIA DOCUMENTAL
+**Escopo:** avaliar a adoção seletiva dos princípios do ECC no motor Because Of This.
+**Branch de trabalho:** `audit/ecc-selective-adoption-20261206`
+**Base verificada:** `725e836127bcdad286389b934fee9a0f7a83994f` (`main`, confirmado via API antes da alteração).
+**Produção:** não iniciada.
+**TTS/render/Drive/publicação:** não executados.
 **Núcleo imutável:** não alterado.
 
 ## Conclusão executiva
