@@ -1,66 +1,50 @@
-> **Direção vigente (03/12/2026): somente documentários longos em inglês americano.** Shorts, vídeos curtos e cortes derivados estão descontinuados. O [contrato operacional de Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) descreve a Engine V2.1 e seu fluxo criativo Qwen V2. As configurações curtas abaixo são referência técnica histórica: não autorizam novos trabalhos, dispatch, render ou publicação.
+# BECAUSE OF THIS — Canonical Engine V2.1
 
-# BECAUSE OF THIS — Motor Canônico V2.1
+> **Current editorial direction:** longform Brazilian mystery documentaries in American English. The Varginha pilot is the current editorial candidate; it remains blocked for production until the Qwen V2 master narration receipt and all manual gates exist.
 
-> **Fonte única de verdade:** `production/active_engine_policy.json`  
-> **Entrypoint único normal:** `production/canonical_entrypoint.py`  
-> **Guard de singleton:** `production/v21_singleton_guard.py`
+## Two explicit surfaces
 
-Este repositório contém o único motor canônico do canal Because Of This. O estado ativo é o candidato V2.1 factual-documentary com Gemini TTS direto, voz Charon e publicação manual. Nenhum outro motor, prompt, workflow ou provedor pode ser selecionado silenciosamente.
+The repository contains two intentionally separated policy surfaces:
 
-## Regra operacional permanente
+1. `production/longform_candidate_policy_v1.json` is the current editorial candidate: Varginha, longform, Qwen V2 reference, approximately nine minutes, preflight only, no production/TTS/render/publication enablement.
+2. `production/active_engine_policy.json` is the historical compatibility surface: the tested Gemini TTS/Charon short-lane contract. It is isolated for regression and historical preview only, is not editorial authority for new longform work, and cannot import or export state across lanes.
 
-- Existe apenas um motor canônico ativo: `production/canonical_entrypoint.py`.
-- O Runflow usa a trava global `because-of-this-canonical-engine`; execuções de episódios diferentes não rodam em paralelo.
-- `cancel-in-progress: false`: uma nova solicitação aguarda a execução existente, sem cancelamento silencioso.
-- `ESTADO_ATUAL.md` deve ser atualizado antes e depois de mudanças relevantes; nenhum motor paralelo, prompt paralelo ou fallback silencioso pode alterar o estado.
-- Se a memória/estado canônico estiver desatualizado, a execução deve parar em modo fail-closed até a reconciliação.
-- Alterações em arquivos de autoridade exigem marcador explícito de autorização no PR e passam pelos checks imutáveis antes de qualquer merge.
+The separation is deliberate. The historical policy remains protected by the immutable-core checks; the longform candidate does not silently replace that runtime or claim that a Qwen master already exists.
 
-## Contrato técnico curto (histórico)
+## Canonical authority
 
-- Idioma: inglês norte-americano (`en-US`).
-- Voz: Gemini TTS direto, modelo `gemini-3.8-flash-tts`, voz `Charon`.
-- Fallback de provedor: proibido.
-- Vídeo: 1080×1920, 60 fps, 60–75 s (exceção máxima de 80 s).
-- Áudio final: relógio mestre; legendas por alinhamento forçado palavra a palavra.
-- Legendas: no máximo duas linhas, safe zone superior aprovada, base branca, palavra ativa `#F04444`, sem travessão em/en.
-- Visual: clipes/reconstruções cinematográficas fotorrealistas, coerentes com cada beat; sem gráficos, diagramas, HUD, mapas, loops, clipes reutilizados ou preenchimento genérico.
-- Branding: logo transparente na posição aprovada; história/narração terminam antes do endfilm de 5–6 s e fade para preto.
-- Custos: zero gasto adicional; novas chamadas externas não verificadas ficam bloqueadas.
-- Publicação e Drive: somente manualmente; nenhuma automação publica ou grava mídia remotamente.
+- Editorial lock: `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`
+- Current candidate policy: `production/longform_candidate_policy_v1.json`
+- Historical compatibility policy: `production/active_engine_policy.json`
+- Entrypoint: `production/canonical_entrypoint.py`
+- Singleton guard: `production/v21_singleton_guard.py`
+- Immutable policy: `production/immutable_core_policy_v1.json`
 
-## Ordem obrigatória
+## Permanent rules
 
-`STORY → HOOK → AUDIO/TIMECODES → BEATS → SHOT MAP → RIGHTS → REUSE → HUMAN STORY APPROVAL → TTS → MIX → TRANSCRIPTION → CAPTIONS → VISUAL ASSEMBLY → PREVIEW → HUMAN PREVIEW REVIEW → RENDER → QA → DELIVERY → MANUAL PUBLICATION`
+- No silent fallback, provider substitution, parallel engine, or cross-lane import.
+- Production, TTS, rendering, Drive writes and publication remain disabled unless their actual gates pass and human approval exists.
+- The Qwen V2 candidate requires a real `NARRATION_MASTER` receipt with provider, model, voice, parameters, script/audio hashes, technical probe and duration.
+- The historical short lane is not a route for new Varginha longform episodes.
+- Cost remains zero by default; no external spend is authorized by this repository.
 
-Um gate bloqueado é uma parada intencional. Não existe fallback silencioso, promoção automática ou substituição por outro motor.
-
-## Entrypoints e validação
-
-Antes de qualquer operação:
+## Read-only audit
 
 ```bash
-PYTHONPATH=. python production/v21_singleton_guard.py --repo-root .
-PYTHONPATH=. python production/canonical_entrypoint.py \
+PYTHONPATH=. python production/canonical_state_audit_v1.py \
   --repo-root . \
-  --manifest episodes/episode-005/production-record.json \
-  --report /tmp/episode005-v21-report.json
+  --fail-on-blocked
 ```
 
-Testes canônicos:
+The audit does not start the engine, call a provider, generate media, access Drive or publish.
+
+## Validation
 
 ```bash
 PYTHONPATH=. python -m unittest discover -s tests -p 'test_v21*.py' -v
+PYTHONPATH=. python -m unittest discover -s tests -p 'test_varginha*.py' -v
+PYTHONPATH=. python -m unittest discover -s tests -p 'test_canonical_state_audit_v1.py' -v
 PYTHONPATH=. python -m py_compile production/*.py
 ```
 
-O preview só pode existir quando os gates permitirem. A produção permanece desabilitada até autorização humana explícita.
-
-## Histórico isolado
-
-Implementações V7/Piper, Edge TTS, Creative Claw e outros experimentos permanecem somente como evidência histórica, rollback ou auditoria. Não são runbooks atuais, não são fallback e não podem ser escolhidos pelo runtime.
-
-A identidade visual canônica está registrada em `docs/CANONICAL_VISUAL_EDITORIAL_LOCK_20261112.md`. O estado editorial do EP005 e suas fontes são mantidos nos artefatos canônicos da Library; a falta de cobertura visual ou de evidência de áudio mantém o episódio bloqueado.
-
-Governança: este documento acompanha a política canônica e deve ser reconciliado com `ESTADO_ATUAL.md` em toda mudança estrutural.
+Any blocked gate is an intentional fail-closed stop. A preview or report never equals editorial approval or publication authorization.
