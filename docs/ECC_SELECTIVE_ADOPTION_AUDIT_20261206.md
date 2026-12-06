@@ -163,3 +163,10 @@ Esta auditoria adiciona somente este documento em uma branch separada. O rollbac
 - **VALIDADO:** o motor já possui equivalentes internos para os principais princípios do ECC.
 - **PRESERVADO:** núcleo imutável, produção bloqueada, custo zero, publicação manual e fila canônica.
 - **BLOQUEADO:** instalação do ECC e qualquer alteração de provider/formato até reconciliação da autoridade.
+
+## Reconciliação de CI desta revisão
+
+- O job `immutable-core` falhou inicialmente porque o título do PR não continha o marcador de autorização exigido pelo guard.
+- O título foi corrigido para `AUTHORIZED-IMMUTABLE-CORE-UPDATE: docs: record selective ECC adoption audit`.
+- Nenhum arquivo de autoridade, workflow, ativo, segredo ou branch `main` foi alterado.
+- Esta nota existe somente para registrar a causa-raiz e permitir uma nova execução rastreável do gate.
