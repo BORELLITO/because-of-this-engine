@@ -9,6 +9,7 @@ from pathlib import Path
 from math import isfinite
 
 from production.copilot_analysis_agents_v1 import AGENT_ORDER
+from production.voice_decision_gate_v21 import validate_voice_decision
 
 STAGES = ("research", "facts", "narrative", "scene", "art", "photography",
           "selection", "rights", "timeline", "qa", "delivery")
@@ -101,9 +102,17 @@ def check(record, *, trusted_main, trusted_intro):
         return result("BLOCKED", "invalid_block_or_branch", "initialization")
     if record.get("blockers") != []:
         return result("HOLD", "resolve_blockers", "initialization")
-    voice_status, voice_reason = validate_voice_evidence(record.get("voice_evidence"))
+    voice_evidence = record.get("voice_evidence")
+    voice_status, voice_reason = validate_voice_evidence(voice_evidence)
     if voice_reason:
         return result(voice_status, voice_reason, "voice")
+    voice_decision = voice_evidence.get("reviewer_decision") if isinstance(voice_evidence, dict) else None
+    decision_status, decision_reason = validate_voice_decision(
+        voice_decision,
+        audio_sha256=voice_evidence.get("audio_sha256", "") if isinstance(voice_evidence, dict) else "",
+    )
+    if decision_reason:
+        return result(decision_status, decision_reason, "voice_review")
     frozen = record.get("frozen")
     if not isinstance(frozen, dict) or frozen.get("intro_sha256") != trusted_intro:
         return result("HOLD", "intro_lock_missing_or_changed", "freeze")
