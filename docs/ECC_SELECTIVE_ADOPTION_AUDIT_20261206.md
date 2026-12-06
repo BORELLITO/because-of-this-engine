@@ -170,3 +170,6 @@ Esta auditoria adiciona somente este documento em uma branch separada. O rollbac
 - O título foi corrigido para `AUTHORIZED-IMMUTABLE-CORE-UPDATE: docs: record selective ECC adoption audit`.
 - Nenhum arquivo de autoridade, workflow, ativo, segredo ou branch `main` foi alterado.
 - Esta nota existe somente para registrar a causa-raiz e permitir uma nova execução rastreável do gate.
+## Reconciliação do guard de transparência
+
+O corpo do PR foi alinhado às seções obrigatórias do protocolo de mudança e o título contém o marcador de autorização exigido. Esta atualização não altera arquivos de autoridade, ativos ou produção; ela apenas torna a evidência de governança verificável pelo workflow.
