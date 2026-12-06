@@ -1,4 +1,4 @@
-# BECAUSE OF THIS — Canonical Engine V2.1
+# BECAUSE OF THIS — Motor Canônico V2.1
 
 > **Current editorial direction:** longform Brazilian mystery documentaries in American English. The Varginha pilot is the current editorial candidate; it remains blocked for production until the Qwen V2 master narration receipt and all manual gates exist.
 
@@ -8,6 +8,8 @@ The repository contains two intentionally separated policy surfaces:
 
 1. `production/longform_candidate_policy_v1.json` is the current editorial candidate: Varginha, longform, Qwen V2 reference, approximately nine minutes, preflight only, no production/TTS/render/publication enablement.
 2. `production/active_engine_policy.json` is the historical compatibility surface: the tested Gemini TTS/Charon short-lane contract. It is isolated for regression and historical preview only, is not editorial authority for new longform work, and cannot import or export state across lanes.
+
+For compatibility with the historical active-surface guard, that lane retains the explicit identity `gemini-3.8-flash-tts` / `Charon`; this is a runtime marker for the isolated historical surface, not a promotion of Gemini over the current Qwen candidate.
 
 The separation is deliberate. The historical policy remains protected by the immutable-core checks; the longform candidate does not silently replace that runtime or claim that a Qwen master already exists.
 
