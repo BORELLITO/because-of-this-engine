@@ -14,7 +14,7 @@
   "authority_files": [
     {
       "path": "production/active_engine_policy.json",
-      "git_blob_sha1": "5a595e181576ce39813e270eed74dcec337f9b06"
+      "git_blob_sha1": "a8df6f0ba4ef2e9efcb37f1d1870299b7cfcfdd8"
     },
     {
       "path": "production/active_surface_lock_v21.py",
