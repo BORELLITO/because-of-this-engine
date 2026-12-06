@@ -1,0 +1,40 @@
+{
+  "receipt_type": "VOICE_REVIEW_DECISION",
+  "receipt_version": 1,
+  "episode_id": "varginha-0001",
+  "artifact_class": "REFERENCE_SAMPLE",
+  "profile": "Qwen V2",
+  "reviewer_agent_id": "qa_release_reviewer",
+  "decision_version": "voice-decision-v21",
+  "audio_sha256": "cb609ffab6fe8bde52913e75652b085f6fe98d4e5d34690605cbb71d22ff6e8a",
+  "script_sha256": "a1ffcd895ff5055b009ce79a6c9d650105a16831b10805ae01a645118bde1bda",
+  "source_receipt_sha256": "31ff5df8bf4fd1f8fdfa7ada7a5cf6f0139ce7ea9ae04085c8778599f2d51844",
+  "source_qa_report_sha256": "35b41b23c88ea40768f8572cf078f5f17bedc943677a901250240645fe82d285",
+  "decision": "HOLD",
+  "decision_reason": "The audio passes technical integrity checks, but the available ASR evidence renders the proper noun Varginha as Virginia with low confidence. Phonetic identity and naturalness are therefore not established for production.",
+  "pronunciation_targets": [
+    "Varginha"
+  ],
+  "evidence": {
+    "asr_consensus": "HOLD",
+    "phonetic_match": "HOLD",
+    "audio_quality": "PASS",
+    "naturalness": "HOLD"
+  },
+  "fallback_used": false,
+  "human_review_required": false,
+  "production_approval": false,
+  "master_narration_approval": false,
+  "promotion": "BLOCKED",
+  "method": [
+    "reproducible SHA-256 comparison",
+    "receipt technical probe",
+    "existing Whisper transcript evidence",
+    "existing QA report discrepancy review"
+  ],
+  "limitations": [
+    "No new ASR model was installed or executed in this environment.",
+    "The decision relies on the existing reproducible Whisper evidence and QA report.",
+    "This receipt does not approve the voice master or authorize rendering."
+  ]
+}
