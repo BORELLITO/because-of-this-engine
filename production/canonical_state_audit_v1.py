@@ -30,12 +30,14 @@ def _finding(code: str, severity: str, message: str, paths: list[str]) -> dict[s
 
 def audit_repository(repo_root: Path) -> dict[str, Any]:
     policy_path = repo_root / "production" / "active_engine_policy.json"
+    candidate_path = repo_root / "production" / "longform_candidate_policy_v1.json"
     immutable_path = repo_root / "production" / "immutable_core_policy_v1.json"
     state_path = repo_root / "ESTADO_ATUAL.md"
     readme_path = repo_root / "README.md"
     env_path = repo_root / ".env.example"
 
     policy = _read_json(policy_path)
+    candidate = _read_json(candidate_path)
     immutable = _read_json(immutable_path)
     state = _read_text(state_path)
     readme = _read_text(readme_path)
@@ -53,6 +55,22 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
     immutable_runtime = immutable_contract.get("runtime")
     immutable_runtime = immutable_runtime if isinstance(immutable_runtime, dict) else {}
 
+    surface = policy.get("surface_classification")
+    surface = surface if isinstance(surface, dict) else {}
+    candidate_voice = candidate.get("voice")
+    candidate_voice = candidate_voice if isinstance(candidate_voice, dict) else {}
+    candidate_duration = candidate.get("duration_range_seconds")
+    candidate_duration = candidate_duration if isinstance(candidate_duration, dict) else {}
+    lanes_are_explicit = (
+        surface.get("status") == "HISTORICAL_COMPATIBILITY_ONLY"
+        and surface.get("editorial_authority") is False
+        and surface.get("new_longform_selection") == "FORBIDDEN"
+        and surface.get("current_editorial_candidate") == "production/longform_candidate_policy_v1.json"
+        and candidate.get("status") == "BLOCKED_FOR_PRODUCTION"
+        and candidate.get("flow") == "Qwen V2"
+        and candidate.get("format") == "longform"
+    )
+
     current_state_header = "\n".join(state.splitlines()[:30]).lower()
     longform_state = "somente documentários longos" in current_state_header
     state_lower = state.lower()
@@ -69,7 +87,7 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
         and voice.get("voice_name") == "Charon"
     )
 
-    if longform_state and policy_short_window:
+    if longform_state and policy_short_window and not lanes_are_explicit:
         findings.append(_finding(
             "EDITORIAL_FORMAT_CONFLICT",
             "BLOCKING",
@@ -77,7 +95,7 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
             ["ESTADO_ATUAL.md", "production/active_engine_policy.json"],
         ))
 
-    if qwen_state and policy_charon:
+    if qwen_state and policy_charon and not lanes_are_explicit:
         findings.append(_finding(
             "VOICE_PROFILE_CONFLICT",
             "BLOCKING",
@@ -85,7 +103,12 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
             ["ESTADO_ATUAL.md", "production/active_engine_policy.json"],
         ))
 
-    if policy_charon and ("piper" in env_example.lower() or "v7.1" in env_example.lower()):
+    env_lower = env_example.lower()
+    env_declares_legacy_provider = (
+        "canonical narration provider" in env_lower
+        or "canonical provedor de narração" in env_lower
+    ) and ("piper" in env_lower or "v7.1" in env_lower)
+    if policy_charon and env_declares_legacy_provider:
         findings.append(_finding(
             "ENV_TEMPLATE_DRIFT",
             "WARNING",
@@ -93,7 +116,7 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
             [".env.example", "production/active_engine_policy.json"],
         ))
 
-    if "somente documentários longos" in readme.lower() and policy_short_window:
+    if "somente documentários longos" in readme.lower() and policy_short_window and not lanes_are_explicit:
         findings.append(_finding(
             "README_SURFACE_AMBIGUITY",
             "WARNING",
@@ -138,6 +161,20 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
             "production_enablement": policy.get("production_enablement"),
             "publication_policy": policy.get("publication_policy"),
             "editorial_era": editorial.get("editorial_era"),
+        },
+        "lane_separation": {
+            "status": "PASS" if lanes_are_explicit else "BLOCKED",
+            "active_surface": surface,
+            "longform_candidate": {
+                "policy_id": candidate.get("policy_id"),
+                "status": candidate.get("status"),
+                "flow": candidate.get("flow"),
+                "format": candidate.get("format"),
+                "target_duration_seconds": candidate.get("target_duration_seconds"),
+                "duration_range_seconds": candidate_duration,
+                "voice_profile": candidate_voice.get("profile"),
+                "voice_state": candidate_voice.get("state"),
+            },
         },
         "authority_drift": authority_drift,
         "findings": findings,
