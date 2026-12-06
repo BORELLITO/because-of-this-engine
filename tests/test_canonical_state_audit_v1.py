@@ -11,18 +11,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CanonicalStateAuditTests(unittest.TestCase):
-    def test_current_repository_exposes_blocking_authority_ambiguity(self):
+    def test_current_repository_has_explicit_lane_separation(self):
         report = audit_repository(ROOT)
 
-        self.assertEqual(report["status"], "BLOCKED")
+        self.assertEqual(report["status"], "PASS")
         self.assertTrue(report["read_only"])
         self.assertFalse(report["network_started"])
         self.assertFalse(report["engine_started"])
         self.assertFalse(report["media_generated"])
         self.assertFalse(report["publication_started"])
-        codes = {item["code"] for item in report["findings"]}
-        self.assertIn("EDITORIAL_FORMAT_CONFLICT", codes)
-        self.assertIn("VOICE_PROFILE_CONFLICT", codes)
+        self.assertEqual(report["lane_separation"]["status"], "PASS")
+        self.assertEqual(report["lane_separation"]["longform_candidate"]["voice_profile"], "Qwen V2")
+        self.assertEqual(report["findings"], [])
 
     def test_cli_is_non_mutating_and_returns_blocked_only_when_requested(self):
         command = [
@@ -34,7 +34,7 @@ class CanonicalStateAuditTests(unittest.TestCase):
         result = subprocess.run(command, cwd=ROOT, check=False, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
         report = json.loads(result.stdout)
-        self.assertEqual(report["status"], "BLOCKED")
+        self.assertEqual(report["status"], "PASS")
         self.assertFalse(report["network_started"])
 
         strict = subprocess.run(
@@ -44,7 +44,7 @@ class CanonicalStateAuditTests(unittest.TestCase):
             capture_output=True,
             text=True,
         )
-        self.assertEqual(strict.returncode, 2)
+        self.assertEqual(strict.returncode, 0)
 
 
 if __name__ == "__main__":
