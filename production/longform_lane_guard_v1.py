@@ -30,11 +30,18 @@ def is_varginha_longform_candidate(value: Mapping[str, Any]) -> bool:
 def historical_surface_guard(value: Mapping[str, Any]) -> dict[str, Any]:
     """Describe whether the historical short surface may accept the record."""
     if is_varginha_longform_candidate(value):
+        lane_id = value.get("lane_id")
+        reason = (
+            "LONGFORM_LANE_ID_MISSING_OR_INVALID"
+            if lane_id != "VARGINHA_LONGFORM_QWEN_V2"
+            else "LONGFORM_QWEN_V2_REQUIRES_LONGFORM_PREFLIGHT"
+        )
         return {
             "status": "BLOCKED",
-            "reason": "LONGFORM_QWEN_V2_REQUIRES_LONGFORM_PREFLIGHT",
+            "reason": reason,
             "historical_surface": "V21_HISTORICAL_COMPATIBILITY",
             "candidate_lane": "VARGINHA_LONGFORM_QWEN_V2",
+            "lane_id_verified": lane_id == "VARGINHA_LONGFORM_QWEN_V2",
             "execution": "NOT_RUN",
             "tts": "NOT_RUN",
             "render": "NOT_RUN",
