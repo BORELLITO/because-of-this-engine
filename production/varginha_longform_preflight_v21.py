@@ -27,6 +27,9 @@ STAGE_FIELDS = {
 FACT_CLASSES = ("FACT", "TESTIMONY", "ALLEGATION", "HYPOTHESIS", "CONTRADICTION", "GAP")
 VOICE_PROFILE = "Qwen V2"
 LONGFORM_LANE_ID = "VARGINHA_LONGFORM_QWEN_V2"
+QWEN_PROVIDER = "qwen3_tts_local"
+QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+FORBIDDEN_HISTORICAL_VOICE_IDS = frozenset({"charon", "onyx", "sharon"})
 VOICE_REQUIRED_FIELDS = (
     "provider", "model", "voice_id", "artifact_id", "parameters",
     "script_sha256", "audio_sha256", "codec",
@@ -43,7 +46,9 @@ def validate_voice_evidence(value):
         return "BLOCKED", "voice_sample_not_master"
     if value.get("lane_id") != LONGFORM_LANE_ID:
         return "BLOCKED", "voice_cross_lane_import"
-    if value.get("provider") == "gemini_tts" or value.get("voice_id") == "Charon":
+    if value.get("provider") != QWEN_PROVIDER or value.get("model") != QWEN_MODEL:
+        return "BLOCKED", "voice_identity_mismatch"
+    if str(value.get("voice_id", "")).strip().casefold() in FORBIDDEN_HISTORICAL_VOICE_IDS:
         return "BLOCKED", "voice_cross_lane_import"
     for key in VOICE_REQUIRED_FIELDS:
         present = (
