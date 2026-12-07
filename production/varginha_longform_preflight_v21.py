@@ -133,7 +133,7 @@ def check(record, *, trusted_main, trusted_intro):
     if not isinstance(receipts, list) or len(receipts) > len(STAGES):
         return result("BLOCKED", "invalid_receipts", "review")
     prefix = sha({k: record[k] for k in ("run_id", "episode_id", "engine", "flow", "language",
-                  "format", "main_commit", "block_id", "version", "branch", "frozen")})
+                  "format", "lane_id", "main_commit", "block_id", "version", "branch", "frozen")})
     producer_ids = set()
     selected = set()
     for i, stage in enumerate(STAGES):
