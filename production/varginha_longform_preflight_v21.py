@@ -45,8 +45,14 @@ def validate_voice_evidence(value):
         return "BLOCKED", "voice_cross_lane_import"
     if value.get("provider") == "gemini_tts" or value.get("voice_id") == "Charon":
         return "BLOCKED", "voice_cross_lane_import"
-    if any(not label(value.get(key)) for key in VOICE_REQUIRED_FIELDS):
-        return "HOLD", "voice_master_receipt_incomplete"
+    for key in VOICE_REQUIRED_FIELDS:
+        present = (
+            isinstance(value.get(key), dict) and bool(value.get(key))
+            if key == "parameters"
+            else label(value.get(key))
+        )
+        if not present:
+            return "HOLD", "voice_master_receipt_incomplete"
     if not is_hash(value.get("script_sha256")) or not is_hash(value.get("audio_sha256")):
         return "HOLD", "voice_master_hash_missing"
     duration = value.get("duration_seconds")
