@@ -19,7 +19,7 @@ def fixture():
                   flow="Qwen V2", language="en-US", format="longform",
                   lane_id="VARGINHA_LONGFORM_QWEN_V2",
                   voice_evidence=dict(profile="Qwen V2", artifact_class="NARRATION_MASTER",
-                    provider="qwen3_tts_local", model="fixture-tts", voice_id="fixture-qwen",
+                    provider="qwen3_tts_local", model="Qwen/Qwen3-TTS-12Hz-1.7B-Base", voice_id="fixture-qwen",
                     artifact_id="fixture-master", parameters={"temperature":0.7},
                     lane_id="VARGINHA_LONGFORM_QWEN_V2", script_sha256="a"*64,
                     audio_sha256="b"*64, codec="pcm_s16le", sample_rate_hz=48000,
@@ -81,6 +81,18 @@ class LongformPreflight(unittest.TestCase):
 
         record = fixture()
         record["voice_evidence"]["lane_id"] = "V21_HISTORICAL_COMPATIBILITY"
+        self.assertEqual(run(record)["reason"], "voice_cross_lane_import")
+
+        record = fixture()
+        record["voice_evidence"]["provider"] = "gemini_tts"
+        self.assertEqual(run(record)["reason"], "voice_identity_mismatch")
+
+        record = fixture()
+        record["voice_evidence"]["model"] = "legacy-model"
+        self.assertEqual(run(record)["reason"], "voice_identity_mismatch")
+
+        record = fixture()
+        record["voice_evidence"]["voice_id"] = "Onyx"
         self.assertEqual(run(record)["reason"], "voice_cross_lane_import")
 
         record = fixture()
