@@ -31,7 +31,7 @@ QWEN_PROVIDER = "qwen3_tts_local"
 QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 FORBIDDEN_HISTORICAL_VOICE_IDS = frozenset({"charon", "onyx", "sharon"})
 VOICE_REQUIRED_FIELDS = (
-    "provider", "model", "voice_id", "artifact_id", "parameters",
+    "provider", "model", "voice_id", "artifact_id", "parameters", "technical_probe",
     "script_sha256", "audio_sha256", "codec",
 )
 
@@ -53,7 +53,7 @@ def validate_voice_evidence(value):
     for key in VOICE_REQUIRED_FIELDS:
         present = (
             isinstance(value.get(key), dict) and bool(value.get(key))
-            if key == "parameters"
+            if key in {"parameters", "technical_probe"}
             else label(value.get(key))
         )
         if not present:
