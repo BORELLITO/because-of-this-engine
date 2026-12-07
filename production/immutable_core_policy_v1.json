@@ -26,7 +26,7 @@
     },
     {
       "path": "production/render_v21_preview.py",
-      "git_blob_sha1": "7b37b481051518ee270ebb459c491d0bbb9c61fc"
+      "git_blob_sha1": "fb240b3347de03fd8fbff5b7a52bec7b50ca769c"
     },
     {
       "path": "production/render_v21_final.py",
