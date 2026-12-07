@@ -1,6 +1,7 @@
 """Synthetic fixtures only; no episode rights or approvals inferred."""
 import unittest
 
+from production.longform_lane_guard_v1 import historical_surface_guard
 from production.varginha_longform_preflight_v21 import (
     OWNERS, REVIEWS, STAGES, STAGE_FIELDS, check, sha,
 )
@@ -65,6 +66,13 @@ class LongformPreflight(unittest.TestCase):
         r = run(fixture())
         self.assertEqual((r["status"], r["next"]), ("TESTADO", "human_review"))
         self.assertFalse(r["can_publish"] or r["can_start_engine"])
+
+    def test_historical_runtime_guard_rejects_varginha(self):
+        guarded = historical_surface_guard({"episode_id": "varginha-0001"})
+        self.assertEqual(guarded["status"], "BLOCKED")
+        self.assertEqual(guarded["reason"], "LONGFORM_QWEN_V2_REQUIRES_LONGFORM_PREFLIGHT")
+        historical = historical_surface_guard({"episode_id": "episode-005", "format": "short"})
+        self.assertEqual(historical["status"], "PASS")
 
     def test_missing_parameters_and_cross_lane_provenance_block(self):
         record = fixture()
