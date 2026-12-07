@@ -21,6 +21,7 @@ def fixture():
                   voice_evidence=dict(profile="Qwen V2", artifact_class="NARRATION_MASTER",
                     provider="qwen3_tts_local", model="Qwen/Qwen3-TTS-12Hz-1.7B-Base", voice_id="fixture-qwen",
                     artifact_id="fixture-master", parameters={"temperature":0.7},
+                    technical_probe={"sample_rate_hz":48000,"channels":1},
                     lane_id="VARGINHA_LONGFORM_QWEN_V2", script_sha256="a"*64,
                     audio_sha256="b"*64, codec="pcm_s16le", sample_rate_hz=48000,
                     channels=1, loudness_lufs=-16.0, peak_dbfs=-1.0,
@@ -70,6 +71,11 @@ class LongformPreflight(unittest.TestCase):
     def test_historical_runtime_guard_rejects_varginha(self):
         guarded = historical_surface_guard({"episode_id": "varginha-0001"})
         self.assertEqual(guarded["status"], "BLOCKED")
+        self.assertEqual(guarded["reason"], "LONGFORM_LANE_ID_MISSING_OR_INVALID")
+        guarded = historical_surface_guard({
+            "episode_id": "varginha-0001",
+            "lane_id": "VARGINHA_LONGFORM_QWEN_V2",
+        })
         self.assertEqual(guarded["reason"], "LONGFORM_QWEN_V2_REQUIRES_LONGFORM_PREFLIGHT")
         historical = historical_surface_guard({"episode_id": "episode-005", "format": "short"})
         self.assertEqual(historical["status"], "PASS")
@@ -77,6 +83,10 @@ class LongformPreflight(unittest.TestCase):
     def test_missing_parameters_and_cross_lane_provenance_block(self):
         record = fixture()
         del record["voice_evidence"]["parameters"]
+        self.assertEqual(run(record)["reason"], "voice_master_receipt_incomplete")
+
+        record = fixture()
+        del record["voice_evidence"]["technical_probe"]
         self.assertEqual(run(record)["reason"], "voice_master_receipt_incomplete")
 
         record = fixture()
