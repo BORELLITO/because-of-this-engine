@@ -19,9 +19,10 @@ def is_varginha_longform_candidate(value: Mapping[str, Any]) -> bool:
     episode_id = value.get("episode_id") or value.get("episode")
     flow = value.get("flow") or value.get("creative_flow")
     format_name = value.get("format") or value.get("mode")
+    if episode_id == LONGFORM_EPISODE_ID:
+        return True
     return (
-        episode_id == LONGFORM_EPISODE_ID
-        and flow == LONGFORM_FLOW
+        flow == LONGFORM_FLOW
         and format_name in {LONGFORM_FORMAT, "READ_ONLY_LONGFORM_PREFLIGHT"}
     )
 
