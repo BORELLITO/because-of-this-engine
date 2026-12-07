@@ -59,6 +59,14 @@
     {
       "path": "production/v3_visual_policy.py",
       "git_blob_sha1": "97d1d9209d7de13a306790ae53e129d959545438"
+    },
+    {
+      "path": "production/longform_lane_guard_v1.py",
+      "git_blob_sha1": "8a5b95de263157b3643f93bfddb27bfca2c9dd78"
+    },
+    {
+      "path": "production/varginha_longform_preflight_v21.py",
+      "git_blob_sha1": "3eddc8a7034e2855f8d54b15133e87e7b08565e3"
     }
   ],
   "immutable_contract": {
