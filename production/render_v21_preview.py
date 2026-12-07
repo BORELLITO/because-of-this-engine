@@ -21,6 +21,7 @@ from typing import Any
 from production.visual_continuity import validate_sequence
 from production.active_visual_source_v21 import validate_scene_manifest
 from production.scene_disclosures_v21 import load_for_preview, ffmpeg_nasa_overlay, ffmpeg_actor_overlay, NASA_ID, ACTOR_ID
+from production.longform_lane_guard_v1 import historical_surface_guard
 from production.v21_visual_contract import (
     ACTIVE_WORD_COLOR as CONTRACT_ACTIVE_WORD_COLOR,
     CAPTION_MARGIN_V as CONTRACT_CAPTION_MARGIN_V,
@@ -259,6 +260,12 @@ def render_preview(
     report_path: Path,
 ) -> dict[str, Any]:
     scene_manifest = json.loads(scene_manifest_path.read_text(encoding="utf-8"))
+    lane_guard = historical_surface_guard(scene_manifest)
+    if lane_guard["status"] == "BLOCKED":
+        raise PreviewRenderError(
+            "Historical preview surface cannot accept Varginha/Qwen longform: "
+            + lane_guard["reason"]
+        )
     active_source_gate = validate_scene_manifest(
         scene_manifest,
         scene_manifest_path,
