@@ -50,8 +50,11 @@ def validate_final_reviewer_decision(value, candidate_sha256):
         return "BLOCKED", "reviewer_decision_version_mismatch"
     if value.get("candidate_sha256") != candidate_sha256 or not is_hash(value.get("candidate_sha256")):
         return "BLOCKED", "reviewer_candidate_hash_mismatch"
-    if value.get("decision") not in FINAL_REVIEW_DECISIONS:
+    decision = value.get("decision")
+    if decision not in FINAL_REVIEW_DECISIONS:
         return "BLOCKED", "reviewer_decision_unknown"
+    if decision == "BLOCKED":
+        return "BLOCKED", "reviewer_decision_blocked"
     if not label(value.get("decision_reason")):
         return "HOLD", "reviewer_decision_reason_missing"
     if value.get("reviewed_stages") != list(STAGES):
@@ -245,15 +248,21 @@ def check(record, *, trusted_main, trusted_intro):
         producer_ids.add(producer)
         prefix = sha(receipt)
         done.append(stage)
+    receipt_chain_sha256 = prefix
+    package_sha256 = receipts[-1]["evidence"]["package_sha256"]
+    candidate_sha256 = sha({
+        "receipt_chain_sha256": receipt_chain_sha256,
+        "package_sha256": package_sha256,
+    })
     reviewer_status, reviewer_reason = validate_final_reviewer_decision(
-        record.get("final_reviewer_decision"), prefix
+        record.get("final_reviewer_decision"), candidate_sha256
     )
     if reviewer_reason:
         report = result(reviewer_status, reviewer_reason, "reviewer")
-        report["review_candidate_sha256"] = prefix
+        report["review_candidate_sha256"] = candidate_sha256
         return report
     report = result("APROVADO", "reviewer_approved_candidate", "render_preparation_gate")
-    report["review_candidate_sha256"] = prefix
+    report["review_candidate_sha256"] = candidate_sha256
     return report
 
 
