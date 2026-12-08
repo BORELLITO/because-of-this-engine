@@ -33,7 +33,7 @@
   "production_enablement": false,
   "render_enablement": false,
   "publication_policy": "manual_only",
-  "human_approval_required": true,
+  "human_approval_required": false,
   "master_requirements": [
     "provider",
     "model",
@@ -46,5 +46,15 @@
     "artifact_class=NARRATION_MASTER"
   ],
   "historical_compatibility_policy": "production/active_engine_policy.json",
-  "no_cross_lane_import": true
+  "no_cross_lane_import": true,
+  "approval_authority": {
+    "type": "reviewer_agent",
+    "reviewer_agent_id": "qa_release_reviewer",
+    "decision_version": "longform-review-v21",
+    "hash_binding": "review_candidate_sha256",
+    "human_approval_required": false,
+    "decision_scope": "editorial_gate_only",
+    "publication_authority": "manual_only"
+  },
+  "reviewer_approval_required": true
 }

@@ -12,7 +12,7 @@ O documentário será desenvolvido por blocos, com continuidade factual, visual 
 - O **editor de narrativa longform** controla o significado: o que a cena comunica, sua função, ordem, factualidade, grau de certeza e relação com a investigação.
 - **Direção de cena** controla ação, reação e continuidade entre planos; **arte** controla época, ambiente, figurino e paleta; **fotografia** controla lente, câmera, luz e composição. As três funções compartilham a capacidade Visual sem mudar o sentido aprovado.
 - O **Gordão** coordena o fluxo sequencial e registra decisões, dependências, bloqueios e evidências.
-- O usuário mantém a aprovação final.
+- O agente revisor canônico (`qa_release_reviewer`) mantém a aprovação final do candidato. O usuário mantém autoridade de escopo, interrupção e solicitação de mudanças, mas não é o gate de aprovação.
 
 A direção longa reutiliza os oito papéis canônicos. Subagentes, quando necessários, entregam evidências estruturadas ao responsável, sem editar a main, aprovar o próprio trabalho, abrir uma nova fila ou iniciar produção.
 
@@ -35,7 +35,7 @@ Não reescrever, regenerar, recortar, substituir, recolorir ou alterar a introdu
 
 A decisão explícita mais recente do usuário supersede, **somente para o novo candidato de reinício**, a meta histórica não verificada de 15–17 minutos. O novo alvo editorial é **8–10 minutos**, com duração de trabalho de aproximadamente **9 minutos (540 s)**.
 
-Esta emenda não cria uma Engine, fila ou workflow paralelo. A orquestração continua na Engine V2.1, com os mesmos oito papéis canônicos, execução serial, gates fail-closed e aprovação final humana.
+Esta emenda não cria uma Engine, fila ou workflow paralelo. A orquestração continua na Engine V2.1, com os mesmos oito papéis canônicos, execução serial e gates fail-closed; a decisão final pertence ao agente revisor canônico.
 
 ### Perfil de voz da reinicialização
 
@@ -111,8 +111,8 @@ As três funções devem representar exatamente a intenção editorial. Não dra
 7. Direitos: conferir licença por ativo após a seleção e antes de usar, incluindo proveniência, reutilização e crédito.
 8. Timeline: montar provisoriamente com voz e direção aprovadas, mídia validada, legendas em sincronia e nenhum fallback.
 9. QA independente: revisar fatos, narrativa, cena, arte/fotografia, direitos, continuidade, áudio, legendas, duplicação e técnica; o único revisor não pode ser o produtor.
-10. Gate e Entrega: validar o pacote e preparar uma decisão de versão. A aprovação criativa e final é exclusivamente do usuário.
-11. Só após aprovação explícita vinculada à versão/hash: congelar o pacote, registrar a decisão, preservar rollback e impedir troca automática.
+10. Gate e Entrega: validar o pacote e preparar uma decisão de versão. A aprovação criativa e final é exclusiva do agente revisor canônico, vinculada ao hash do candidato. O usuário não é o gate de aprovação. O gate também exige cobertura factual, visual, direitos, áudio, legendas, continuidade e técnica.
+11. Só após decisão `APROVADO` do agente revisor, vinculada à versão/hash: congelar o pacote, registrar a decisão, preservar rollback e impedir troca automática.
 
 A ordem acima é de checkpoints do **documentário**, não uma alteração na ordem de dispatch do Copiloto histórico. Em particular, Direitos valida os materiais escolhidos pelo Visual. A pré-validação reaproveita os oito identificadores canônicos sem chamar executores, providers, TTS, rede, fila, render ou publicação. Um recibo ou relatório de teste não libera o vídeo.
 
@@ -230,7 +230,7 @@ Antes da aprovação final, verificar:
 - a timeline mantém continuidade e não sugere conclusão antes da hora;
 - todos os bloqueios estão resolvidos ou explicitamente mantidos.
 
-A entrega do vídeo não é aprovação final. Renderização, teste técnico, revisão editorial e aprovação do usuário são estados distintos.
+A entrega do vídeo não é aprovação final. Renderização, teste técnico, revisão editorial e decisão do agente revisor são estados distintos.
 
 ## 13. Formato obrigatório de resposta do Gordão
 
@@ -258,10 +258,10 @@ python -m unittest discover -s tests -p 'test_varginha_longform_preflight_v21.py
 
 Forneça a revisão e o hash a partir das fontes confirmadas, independentemente do registro submetido. O registro JSON contém run, episódio, bloco, branch, versão, idioma/fluxo/formato, insumos congelados e bloqueios; os recibos em sequência ligam a cada etapa seu papel, produtor, evidência e o hash da etapa anterior. O protocolo narrativo deste documento continua obrigatório: a pré-validação checa estrutura e referências declaradas, não autentica direitos, revisores, arquivos, material de origem ou decisões humanas. Use os testes como exemplo de estrutura, nunca como evidência do episódio.
 
-O módulo só lê o registro. Com evidências estruturadas completas, retorna TESTADO e o hash do candidato para revisão humana. Se faltar suporte, bloqueia ou mantém HOLD; não emite APROVADO. Nenhuma autorização de render ou publicação é emitida. Alterar introdução/ativos aprovados ou estrutura de produção, gastar, publicar, excluir ou fechar o vídeo exige decisão específica.
+O módulo só lê o registro. Com evidências estruturadas completas, retorna TESTADO e o hash do candidato para decisão do agente revisor. Só retorna APROVADO quando recebe uma decisão `qa_release_reviewer` vinculada ao hash, cobrindo todos os estágios e revisões. Se faltar suporte, bloqueia ou mantém HOLD; não emite APROVADO. Nenhuma autorização de render ou publicação é emitida. Alterar introdução/ativos aprovados ou estrutura de produção, gastar, publicar, excluir ou fechar o vídeo exige decisão específica.
 
 ## 15. Regra final
 
-O longform Varginha será conduzido por blocos na Engine V2.1, com o fluxo criativo Qwen V2 como baseline de orquestração, com editor controlando o significado e diretor de arte controlando a representação. A emenda de reinício acima registra o novo candidato de 8–10 minutos e a referência Qwen V2 sem promovê-la a narração master. O Gordão coordena; o usuário aprova.
+O longform Varginha será conduzido por blocos na Engine V2.1, com o fluxo criativo Qwen V2 como baseline de orquestração, com editor controlando o significado e diretor de arte controlando a representação. A emenda de reinício acima registra o novo candidato de 8–10 minutos e a referência Qwen V2 sem promovê-la a narração master. O Gordão coordena; o agente revisor aprova. O usuário mantém autoridade de escopo e interrupção.
 
 Preservar materiais históricos. Não misturar a lane curta. Não inventar evidência. Não usar material inadequado para preencher lacuna. Trabalhar uma camada por vez, registrar a proveniência e bloquear o que não puder ser demonstrado.
