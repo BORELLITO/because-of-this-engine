@@ -59,7 +59,11 @@ A disponibilidade de um nome de voz em qualquer provedor não prova a identidade
 
 ### Ponto atual do piloto
 
-B1–B2 aprovados; B3 mantém o foco na reação das testemunhas, sem mostrar a figura. B4 **Direto aos relatos** é prévia a partir de 31,5 s e segue em **HOLD** para avaliação criativa. A meta de 15–17 min não é duração verificada. A indicação “narração sem novo texto” protege a versão existente; não significa retirar a voz dos cortes aprovados.
+**Candidato de 8–10 min, situação em 08/12/2026:** a abertura V8 até 00:29,25 e o B1 de 00:29,25 a 01:29,25 são referências editoriais aceitas, não aprovações de release. O corte B2 `CONTINUIDADE_V8` foi rejeitado e não pode seguir para montagem final. Alterações de acabamento, se necessárias, ocorrem em cópia versionada, preservando as referências e sem substituir automaticamente a introdução.
+
+O próximo trabalho é a emenda B1→B2. Quadro estático de reconstituição é estudo de arte, não evidência, tomada animada ou versão aprovada. O WAV candidato Qwen V2 tem 539,980 s, mas permanece em **HOLD** para escuta perceptiva pelo revisor. Nenhum avanço nesta seção muda o gate de produção, render ou publicação. Ver o checklist de continuidade ao fim deste contrato.
+
+**Histórico, não aplicar ao candidato de reinício:** versões anteriores registravam B1–B2 aceitos, B3 centrado na reação e prévia B4 **Direto aos relatos**. A antiga meta de 15–17 min não foi verificada. “Narração sem novo texto” não significa retirar a voz de cortes preservados.
 
 ## 3. Hierarquia de decisão
 
@@ -265,3 +269,33 @@ O módulo só lê o registro. Com evidências estruturadas completas, retorna TE
 O longform Varginha será conduzido por blocos na Engine V2.1, com o fluxo criativo Qwen V2 como baseline de orquestração, com editor controlando o significado e diretor de arte controlando a representação. A emenda de reinício acima registra o novo candidato de 8–10 minutos e a referência Qwen V2 sem promovê-la a narração master. O Gordão coordena; o agente revisor aprova. O usuário mantém autoridade de escopo e interrupção.
 
 Preservar materiais históricos. Não misturar a lane curta. Não inventar evidência. Não usar material inadequado para preencher lacuna. Trabalhar uma camada por vez, registrar a proveniência e bloquear o que não puder ser demonstrado.
+
+---
+
+## Adendo operacional: continuidade e qualidade de pré-produção
+
+Este procedimento complementa o Cinema Lock. Não é segundo motor, não altera o Runflow e não libera TTS, render nem publicação. A linha vigente é exclusivamente longform, em inglês americano, com alvo de 8–10 minutos.
+
+## 1. Como ler o relatório do motor
+
+`canonical_state_audit_v1` mede consistência do repositório. Um resultado `PASS` é compatível com `longform_production.status=BLOCKED_FOR_PRODUCTION`. `--fail-on-blocked` sinaliza inconsistência de política; não comprova narração master ou validação editorial. A faixa histórica Charon/vertical não é a faixa do piloto.
+
+## 2. Estado e próximo gate
+
+- V8/B1 são referências aceitas de continuidade; B2 rejeitado. Preservar originais byte a byte. Comparar revisões lado a lado e manter rollback.
+- WAV Qwen V2 candidato: 539,980 s. O probe de -55 dB por 0,35 s encontrou 51 intervalos. São marcas de escuta, não falhas confirmadas. A aprovação exige escuta perceptiva e decisão do revisor canônico sobre o mesmo áudio, com identidade vinculada por hash. Não transcrever, medir ou alterar a voz como substituto da escuta.
+- A prova após o gate é restrita aos últimos 5 s do B1 e primeiros 20 s do B2. Só depois de revisar em movimento e com som expandir o minuto. Não reutilizar o B2 rejeitado como corte ativo.
+
+## 3. Da intenção ao quadro
+
+| Camada | Critério antes de avançar |
+| --- | --- |
+| Narrativa | Definir o que o plano faz a audiência entender e distinguir relato, alegação e evidência. Sem criatura revelada ou reconstrução apresentada como fato. |
+| Arte | Verdes vivos controlados, reboco neutro, madeira terrosa, sombras legíveis, pele natural. Especificar época, materiais e desgaste de uso. Comparar luz, escala, eixo e referências antes de gerar outro plano. |
+| Movimento | Para a emenda, usar muro/batente em primeiro plano, pessoa no médio e vegetação no fundo. Cortar em um movimento motivado ou no olhar. Usar parallax só quando existe separação real de profundidade e há fundo limpo suficiente. Não confundir 60 FPS com ação ou fluidez. |
+| Recorte | Inspecionar cabelo, ombro, contatos, oclusões e borda revelada a 100%. Não aceitar halo, contorno tremendo, fundo esticado ou ação artificial. |
+| Som | Ambiente coerente atravessa a emenda. Conservar a voz e trilha no estado aceito; mudanças precisam de escuta comparativa. Sem quedas involuntárias, cortes secos ou música sobre a fala. |
+| Direitos | Classificar arquivo real, contexto geográfico, reconstituição ou visual interpretativo. Registrar autor/origem, licença, SHA-256, crédito, alterações e disclosure em inglês. Gerado é ilustração, sem VHS ou data de arquivo fictícia. |
+| Gate visual | Ver a sequência na velocidade normal, depois quadro a quadro nos cortes. Checar pretos, congelamentos e duplicações, legibilidade em tela pequena e sincronismo. Um teste técnico verde não vale como aprovação criativa. |
+
+Quando a edição estiver validada, testar título e capa fiéis à pergunta do vídeo e medir retenção na abertura após eventual publicação autorizada. Não prever visualizações a partir de efeitos ou testes técnicos.
