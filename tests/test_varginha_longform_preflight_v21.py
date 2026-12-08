@@ -63,10 +63,39 @@ def fixture():
 
 
 class LongformPreflight(unittest.TestCase):
-    def test_complete_is_not_approval(self):
+    def test_complete_without_final_reviewer_is_hold(self):
         r = run(fixture())
-        self.assertEqual((r["status"], r["next"]), ("TESTADO", "human_review"))
+        self.assertEqual((r["status"], r["next"]), ("HOLD", "reviewer"))
         self.assertFalse(r["can_publish"] or r["can_start_engine"])
+
+    def test_reviewer_approval_closes_candidate_but_not_publication(self):
+        record = fixture()
+        candidate_sha256 = sha(record["receipts"][-1])
+        record["final_reviewer_decision"] = dict(
+            reviewer_agent_id="qa_release_reviewer",
+            decision_version="longform-review-v21",
+            candidate_sha256=candidate_sha256,
+            decision="APROVADO",
+            decision_reason="All longform gates and evidence passed independent review.",
+            reviewed_stages=list(STAGES),
+            evidence=dict.fromkeys(REVIEWS, "PASS"),
+        )
+        r = run(record)
+        self.assertEqual((r["status"], r["next"]), ("APROVADO", "render_preparation_gate"))
+        self.assertFalse(r["can_start_engine"] or r["can_publish"])
+
+    def test_reviewer_approval_is_bound_to_candidate_hash(self):
+        record = fixture()
+        record["final_reviewer_decision"] = dict(
+            reviewer_agent_id="qa_release_reviewer",
+            decision_version="longform-review-v21",
+            candidate_sha256="0" * 64,
+            decision="APROVADO",
+            decision_reason="All longform gates and evidence passed independent review.",
+            reviewed_stages=list(STAGES),
+            evidence=dict.fromkeys(REVIEWS, "PASS"),
+        )
+        self.assertEqual(run(record)["reason"], "reviewer_candidate_hash_mismatch")
 
     def test_historical_runtime_guard_rejects_varginha(self):
         guarded = historical_surface_guard({"episode_id": "varginha-0001"})
