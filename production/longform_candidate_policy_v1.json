@@ -52,7 +52,9 @@
     "reviewer_agent_id": "qa_release_reviewer",
     "decision_version": "longform-review-v21",
     "hash_binding": "review_candidate_sha256",
-    "human_approval_required": false
+    "human_approval_required": false,
+    "decision_scope": "editorial_gate_only",
+    "publication_authority": "manual_only"
   },
   "reviewer_approval_required": true
 }
