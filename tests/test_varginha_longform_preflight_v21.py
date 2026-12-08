@@ -70,7 +70,7 @@ class LongformPreflight(unittest.TestCase):
 
     def test_reviewer_approval_closes_candidate_but_not_publication(self):
         record = fixture()
-        candidate_sha256 = sha(record["receipts"][-1])
+        candidate_sha256 = sha({"receipt_chain_sha256": sha(record["receipts"][-1]), "package_sha256": "5" * 64})
         record["final_reviewer_decision"] = dict(
             reviewer_agent_id="qa_release_reviewer",
             decision_version="longform-review-v21",
@@ -96,6 +96,35 @@ class LongformPreflight(unittest.TestCase):
             evidence=dict.fromkeys(REVIEWS, "PASS"),
         )
         self.assertEqual(run(record)["reason"], "reviewer_candidate_hash_mismatch")
+
+
+    def test_final_hold_is_not_promoted_to_approval(self):
+        record = fixture()
+        candidate_sha256 = sha({"receipt_chain_sha256": sha(record["receipts"][-1]), "package_sha256": "5" * 64})
+        record["final_reviewer_decision"] = dict(
+            reviewer_agent_id="qa_release_reviewer",
+            decision_version="longform-review-v21",
+            candidate_sha256=candidate_sha256,
+            decision="HOLD",
+            decision_reason="Perceptual review remains incomplete.",
+            reviewed_stages=list(STAGES),
+            evidence=dict.fromkeys(REVIEWS, "PASS"),
+        )
+        self.assertEqual(run(record)["status"], "HOLD")
+
+    def test_final_blocked_is_not_downgraded_to_hold(self):
+        record = fixture()
+        candidate_sha256 = sha({"receipt_chain_sha256": sha(record["receipts"][-1]), "package_sha256": "5" * 64})
+        record["final_reviewer_decision"] = dict(
+            reviewer_agent_id="qa_release_reviewer",
+            decision_version="longform-review-v21",
+            candidate_sha256=candidate_sha256,
+            decision="BLOCKED",
+            decision_reason="Reviewer capability gate failed.",
+            reviewed_stages=list(STAGES),
+            evidence=dict.fromkeys(REVIEWS, "PASS"),
+        )
+        self.assertEqual(run(record)["status"], "BLOCKED")
 
     def test_historical_runtime_guard_rejects_varginha(self):
         guarded = historical_surface_guard({"episode_id": "varginha-0001"})
