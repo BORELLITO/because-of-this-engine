@@ -35,6 +35,39 @@ VOICE_REQUIRED_FIELDS = (
     "script_sha256", "audio_sha256", "codec",
 )
 
+FINAL_REVIEWER_ID = "qa_release_reviewer"
+FINAL_REVIEW_DECISION_VERSION = "longform-review-v21"
+FINAL_REVIEW_DECISIONS = {"APROVADO", "HOLD", "BLOCKED"}
+
+
+def validate_final_reviewer_decision(value, candidate_sha256):
+    """Require the canonical reviewer to close the complete longform candidate."""
+    if not isinstance(value, dict):
+        return "HOLD", "reviewer_decision_required"
+    if value.get("reviewer_agent_id") != FINAL_REVIEWER_ID:
+        return "BLOCKED", "reviewer_decision_wrong_reviewer"
+    if value.get("decision_version") != FINAL_REVIEW_DECISION_VERSION:
+        return "BLOCKED", "reviewer_decision_version_mismatch"
+    if value.get("candidate_sha256") != candidate_sha256 or not is_hash(value.get("candidate_sha256")):
+        return "BLOCKED", "reviewer_candidate_hash_mismatch"
+    if value.get("decision") not in FINAL_REVIEW_DECISIONS:
+        return "BLOCKED", "reviewer_decision_unknown"
+    if not label(value.get("decision_reason")):
+        return "HOLD", "reviewer_decision_reason_missing"
+    if value.get("reviewed_stages") != list(STAGES):
+        return "HOLD", "reviewer_stage_coverage_incomplete"
+    evidence = value.get("evidence")
+    if not isinstance(evidence, dict):
+        return "HOLD", "reviewer_evidence_missing"
+    statuses = [evidence.get(key) for key in REVIEWS]
+    if "BLOCKED" in statuses:
+        return "BLOCKED", "reviewer_evidence_blocked"
+    if any(status != "PASS" for status in statuses):
+        return "HOLD", "reviewer_evidence_incomplete"
+    if value["decision"] != "APROVADO":
+        return "HOLD", "reviewer_decision_not_approved"
+    return None, None
+
 
 def validate_voice_evidence(value):
     """Fail closed unless a full Qwen V2 narration master receipt is present."""
@@ -212,7 +245,14 @@ def check(record, *, trusted_main, trusted_intro):
         producer_ids.add(producer)
         prefix = sha(receipt)
         done.append(stage)
-    report = result("TESTADO", "awaiting_owner_approval", "human_review")
+    reviewer_status, reviewer_reason = validate_final_reviewer_decision(
+        record.get("final_reviewer_decision"), prefix
+    )
+    if reviewer_reason:
+        report = result(reviewer_status, reviewer_reason, "reviewer")
+        report["review_candidate_sha256"] = prefix
+        return report
+    report = result("APROVADO", "reviewer_approved_candidate", "render_preparation_gate")
     report["review_candidate_sha256"] = prefix
     return report
 
@@ -235,7 +275,7 @@ def main():
         report = {"status": "BLOCKED", "reason": "invalid_record",
                   "can_start_engine": False, "can_publish": False}
     print(json.dumps(report, ensure_ascii=False))
-    return 0 if report["status"] == "TESTADO" else 2
+    return 0 if report["status"] in {"TESTADO", "APROVADO"} else 2
 
 
 if __name__ == "__main__":
