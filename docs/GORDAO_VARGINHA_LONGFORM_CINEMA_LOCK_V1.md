@@ -35,7 +35,7 @@ Não reescrever, regenerar, recortar, substituir, recolorir ou alterar a introdu
 
 A decisão explícita mais recente do usuário supersede, **somente para o novo candidato de reinício**, a meta histórica não verificada de 15–17 minutos. O novo alvo editorial é **8–10 minutos**, com duração de trabalho de aproximadamente **9 minutos (540 s)**.
 
-Esta emenda não cria uma Engine, fila ou workflow paralelo. A orquestração continua na Engine V2.1, com os mesmos oito papéis canônicos, execução serial, gates fail-closed e aprovação final humana.
+Esta emenda não cria uma Engine, fila ou workflow paralelo. A orquestração continua na Engine V2.1, com os mesmos oito papéis canônicos, execução serial e gates fail-closed; a decisão final pertence ao agente revisor canônico.
 
 ### Perfil de voz da reinicialização
 
@@ -230,7 +230,7 @@ Antes da aprovação final, verificar:
 - a timeline mantém continuidade e não sugere conclusão antes da hora;
 - todos os bloqueios estão resolvidos ou explicitamente mantidos.
 
-A entrega do vídeo não é aprovação final. Renderização, teste técnico, revisão editorial e aprovação do usuário são estados distintos.
+A entrega do vídeo não é aprovação final. Renderização, teste técnico, revisão editorial e decisão do agente revisor são estados distintos.
 
 ## 13. Formato obrigatório de resposta do Gordão
 
