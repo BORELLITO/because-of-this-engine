@@ -111,7 +111,7 @@ As três funções devem representar exatamente a intenção editorial. Não dra
 7. Direitos: conferir licença por ativo após a seleção e antes de usar, incluindo proveniência, reutilização e crédito.
 8. Timeline: montar provisoriamente com voz e direção aprovadas, mídia validada, legendas em sincronia e nenhum fallback.
 9. QA independente: revisar fatos, narrativa, cena, arte/fotografia, direitos, continuidade, áudio, legendas, duplicação e técnica; o único revisor não pode ser o produtor.
-10. Gate e Entrega: validar o pacote e preparar uma decisão de versão. A aprovação criativa e final é exclusiva do agente revisor canônico, vinculada ao hash do candidato. O usuário não é o gate de aprovação.
+10. Gate e Entrega: validar o pacote e preparar uma decisão de versão. A aprovação criativa e final é exclusiva do agente revisor canônico, vinculada ao hash do candidato. O usuário não é o gate de aprovação. O gate também exige cobertura factual, visual, direitos, áudio, legendas, continuidade e técnica.
 11. Só após decisão `APROVADO` do agente revisor, vinculada à versão/hash: congelar o pacote, registrar a decisão, preservar rollback e impedir troca automática.
 
 A ordem acima é de checkpoints do **documentário**, não uma alteração na ordem de dispatch do Copiloto histórico. Em particular, Direitos valida os materiais escolhidos pelo Visual. A pré-validação reaproveita os oito identificadores canônicos sem chamar executores, providers, TTS, rede, fila, render ou publicação. Um recibo ou relatório de teste não libera o vídeo.
