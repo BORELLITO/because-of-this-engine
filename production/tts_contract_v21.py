@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from production.gemini_tts import DEFAULT_MODEL as V21_MODEL, MIN_NARRATION_SECONDS, PROVIDER, VOICE_NAME as V21_VOICE_NAME, GeminiTTSError, profile_from_v21_contract
+from production.longform_lane_guard_v1 import historical_surface_guard
 
 SHA256 = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
 POLICY_PATH = Path(__file__).resolve().parent / "active_engine_policy.json"
@@ -19,6 +20,18 @@ def validate_tts_contract(record: Mapping[str, Any], policy_path: Path = POLICY_
         return {"gate": "TTS_CONTRACT", "status": "BLOCKED", "failures": [f"active policy unavailable:{exc}"], "execution": "NOT_RUN", "real_call": "NOT_RUN"}
 
     voice_policy = policy.get("voice_policy") if isinstance(policy.get("voice_policy"), Mapping) else {}
+    lane_guard = historical_surface_guard(record)
+    if lane_guard["status"] == "BLOCKED":
+        return {
+            "gate": "TTS_CONTRACT",
+            "status": "BLOCKED",
+            "failures": [lane_guard["reason"]],
+            "execution": "NOT_RUN",
+            "real_call": "NOT_RUN",
+            "provider": "qwen3_tts_local",
+            "voice": "Qwen V2",
+            "lane_guard": lane_guard,
+        }
     contract = record.get("tts_contract")
     if not isinstance(contract, Mapping):
         failures.append("tts_contract is required")

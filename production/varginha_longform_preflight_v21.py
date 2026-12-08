@@ -26,8 +26,12 @@ STAGE_FIELDS = {
 }
 FACT_CLASSES = ("FACT", "TESTIMONY", "ALLEGATION", "HYPOTHESIS", "CONTRADICTION", "GAP")
 VOICE_PROFILE = "Qwen V2"
+LONGFORM_LANE_ID = "VARGINHA_LONGFORM_QWEN_V2"
+QWEN_PROVIDER = "qwen3_tts_local"
+QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+FORBIDDEN_HISTORICAL_VOICE_IDS = frozenset({"charon", "onyx", "sharon"})
 VOICE_REQUIRED_FIELDS = (
-    "provider", "model", "voice_id", "artifact_id",
+    "provider", "model", "voice_id", "artifact_id", "parameters", "technical_probe",
     "script_sha256", "audio_sha256", "codec",
 )
 
@@ -40,8 +44,20 @@ def validate_voice_evidence(value):
         return "BLOCKED", "wrong_voice_profile"
     if value.get("artifact_class") != "NARRATION_MASTER":
         return "BLOCKED", "voice_sample_not_master"
-    if any(not label(value.get(key)) for key in VOICE_REQUIRED_FIELDS):
-        return "HOLD", "voice_master_receipt_incomplete"
+    if value.get("lane_id") != LONGFORM_LANE_ID:
+        return "BLOCKED", "voice_cross_lane_import"
+    if value.get("provider") != QWEN_PROVIDER or value.get("model") != QWEN_MODEL:
+        return "BLOCKED", "voice_identity_mismatch"
+    if str(value.get("voice_id", "")).strip().casefold() in FORBIDDEN_HISTORICAL_VOICE_IDS:
+        return "BLOCKED", "voice_cross_lane_import"
+    for key in VOICE_REQUIRED_FIELDS:
+        present = (
+            isinstance(value.get(key), dict) and bool(value.get(key))
+            if key in {"parameters", "technical_probe"}
+            else label(value.get(key))
+        )
+        if not present:
+            return "HOLD", "voice_master_receipt_incomplete"
     if not is_hash(value.get("script_sha256")) or not is_hash(value.get("audio_sha256")):
         return "HOLD", "voice_master_hash_missing"
     duration = value.get("duration_seconds")
@@ -89,6 +105,8 @@ def check(record, *, trusted_main, trusted_intro):
 
     if not isinstance(record, dict):
         return result("BLOCKED", "invalid_record", "initialization")
+    if (record.get("lane_id") != LONGFORM_LANE_ID):
+        return result("BLOCKED", "cross_lane_import", "initialization")
     if (record.get("episode_id"), record.get("engine"), record.get("flow"),
         record.get("language"), record.get("format")) != (
             "varginha-0001", "2.1", "Qwen V2", "en-US", "longform"):
@@ -114,7 +132,9 @@ def check(record, *, trusted_main, trusted_intro):
     if decision_reason:
         return result(decision_status, decision_reason, "voice_review")
     frozen = record.get("frozen")
-    if not isinstance(frozen, dict) or frozen.get("intro_sha256") != trusted_intro:
+    if not isinstance(frozen, dict) or frozen.get("lane_id") != LONGFORM_LANE_ID:
+        return result("BLOCKED", "cross_lane_import", "freeze")
+    if frozen.get("intro_sha256") != trusted_intro:
         return result("HOLD", "intro_lock_missing_or_changed", "freeze")
     if any(not label(frozen.get(k)) for k in ("narration", "script_version", "objective")):
         return result("HOLD", "missing_frozen_input", "freeze")
@@ -124,14 +144,16 @@ def check(record, *, trusted_main, trusted_intro):
     if not isinstance(receipts, list) or len(receipts) > len(STAGES):
         return result("BLOCKED", "invalid_receipts", "review")
     prefix = sha({k: record[k] for k in ("run_id", "episode_id", "engine", "flow", "language",
-                  "format", "main_commit", "block_id", "version", "branch", "frozen")})
+                  "format", "lane_id", "main_commit", "block_id", "version", "branch", "frozen")})
     producer_ids = set()
     selected = set()
     for i, stage in enumerate(STAGES):
         if i == len(receipts):
             return result("HOLD", "missing_stage_evidence", stage)
         receipt = receipts[i]
-        if not isinstance(receipt, dict) or (receipt.get("stage"), receipt.get("role"),
+        if not isinstance(receipt, dict) or receipt.get("lane_id") != LONGFORM_LANE_ID:
+            return result("BLOCKED", "cross_lane_import", stage)
+        if (receipt.get("stage"), receipt.get("role"),
                 receipt.get("input_sha256")) != (stage, OWNERS[stage], prefix):
             return result("BLOCKED", "out_of_order_or_stale_receipt", stage)
         producer = receipt.get("producer")
@@ -159,6 +181,7 @@ def check(record, *, trusted_main, trusted_intro):
         if stage == "rights":
             assets = evidence.get("assets")
             if not isinstance(assets, list) or any(not isinstance(x, dict)
+                    or x.get("lane_id") != LONGFORM_LANE_ID
                     or not all(label(x.get(k)) for k in ("id", "origin", "url", "author",
                         "date", "license", "license_evidence", "credit", "format",
                         "resolution", "narrative_fit", "disclosure"))

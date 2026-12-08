@@ -1,6 +1,7 @@
 """Synthetic fixtures only; no episode rights or approvals inferred."""
 import unittest
 
+from production.longform_lane_guard_v1 import historical_surface_guard
 from production.varginha_longform_preflight_v21 import (
     OWNERS, REVIEWS, STAGES, STAGE_FIELDS, check, sha,
 )
@@ -16,9 +17,12 @@ def run(record, main=MAIN):
 def fixture():
     record = dict(run_id="test", episode_id="varginha-0001", engine="2.1",
                   flow="Qwen V2", language="en-US", format="longform",
+                  lane_id="VARGINHA_LONGFORM_QWEN_V2",
                   voice_evidence=dict(profile="Qwen V2", artifact_class="NARRATION_MASTER",
-                    provider="qwen", model="fixture-tts", voice_id="fixture-qwen",
-                    artifact_id="fixture-master", script_sha256="a"*64,
+                    provider="qwen3_tts_local", model="Qwen/Qwen3-TTS-12Hz-1.7B-Base", voice_id="fixture-qwen",
+                    artifact_id="fixture-master", parameters={"temperature":0.7},
+                    technical_probe={"sample_rate_hz":48000,"channels":1},
+                    lane_id="VARGINHA_LONGFORM_QWEN_V2", script_sha256="a"*64,
                     audio_sha256="b"*64, codec="pcm_s16le", sample_rate_hz=48000,
                     channels=1, loudness_lufs=-16.0, peak_dbfs=-1.0,
                     duration_seconds=540.0, fallback_used=False,
@@ -33,10 +37,10 @@ def fixture():
                         fallback_used=False, human_review_required=False)),
                   main_commit=MAIN, block_id="B04", version="test",
                   branch="test/sample", blockers=[], frozen=dict(
-                    intro_sha256=INTRO, narration="Fixture only", script_version="test",
+                    lane_id="VARGINHA_LONGFORM_QWEN_V2", intro_sha256=INTRO, narration="Fixture only", script_version="test",
                     objective="test", approved_assets=[], credits=[], restrictions=[]))
     prefix = sha({k: record[k] for k in ("run_id", "episode_id", "engine", "flow",
-                                  "language", "format", "main_commit", "block_id",
+                                  "language", "format", "lane_id", "main_commit", "block_id",
                                   "version", "branch", "frozen")})
     data = {stage: {key: "fixture" for key in fields} for stage, fields in STAGE_FIELDS.items()}
     data.update(facts={"claims":[{"classification":"TESTIMONY","claim":"fixture","source":"fixture"}]},
@@ -44,13 +48,15 @@ def fixture():
         **dict.fromkeys(("origin","url","author","date","license","license_evidence","credit",
                         "format","resolution","narrative_fit","disclosure"),"fixture"),
         "id":"a","classification":"RECONSTITUIÇÃO DRAMATIZADA",
-        "sha256":"2"*64,"duration_seconds":3,"reuse":"CLEAR"}]},
+        "sha256":"2"*64,"duration_seconds":3,"reuse":"CLEAR",
+        "lane_id":"VARGINHA_LONGFORM_QWEN_V2"}]},
         timeline={"timeline_sha256":"3"*64,"narration_sha256":"4"*64,"fallback_used":False},
         qa={"checks":dict.fromkeys(REVIEWS,"test evidence")},delivery={"package_sha256":"5"*64})
     record["receipts"] = []
     for stage in STAGES:
         row = dict(stage=stage, role=OWNERS[stage], producer=OWNERS[stage],
-                   input_sha256=prefix, evidence=data[stage], status="TESTADO")
+                   lane_id="VARGINHA_LONGFORM_QWEN_V2", input_sha256=prefix,
+                   evidence=data[stage], status="TESTADO")
         record["receipts"].append(row)
         prefix = sha(row)
     return record
@@ -61,6 +67,51 @@ class LongformPreflight(unittest.TestCase):
         r = run(fixture())
         self.assertEqual((r["status"], r["next"]), ("TESTADO", "human_review"))
         self.assertFalse(r["can_publish"] or r["can_start_engine"])
+
+    def test_historical_runtime_guard_rejects_varginha(self):
+        guarded = historical_surface_guard({"episode_id": "varginha-0001"})
+        self.assertEqual(guarded["status"], "BLOCKED")
+        self.assertEqual(guarded["reason"], "LONGFORM_LANE_ID_MISSING_OR_INVALID")
+        guarded = historical_surface_guard({
+            "episode_id": "varginha-0001",
+            "lane_id": "VARGINHA_LONGFORM_QWEN_V2",
+        })
+        self.assertEqual(guarded["reason"], "LONGFORM_QWEN_V2_REQUIRES_LONGFORM_PREFLIGHT")
+        historical = historical_surface_guard({"episode_id": "episode-005", "format": "short"})
+        self.assertEqual(historical["status"], "PASS")
+
+    def test_missing_parameters_and_cross_lane_provenance_block(self):
+        record = fixture()
+        del record["voice_evidence"]["parameters"]
+        self.assertEqual(run(record)["reason"], "voice_master_receipt_incomplete")
+
+        record = fixture()
+        del record["voice_evidence"]["technical_probe"]
+        self.assertEqual(run(record)["reason"], "voice_master_receipt_incomplete")
+
+        record = fixture()
+        record["voice_evidence"]["lane_id"] = "V21_HISTORICAL_COMPATIBILITY"
+        self.assertEqual(run(record)["reason"], "voice_cross_lane_import")
+
+        record = fixture()
+        record["voice_evidence"]["provider"] = "gemini_tts"
+        self.assertEqual(run(record)["reason"], "voice_identity_mismatch")
+
+        record = fixture()
+        record["voice_evidence"]["model"] = "legacy-model"
+        self.assertEqual(run(record)["reason"], "voice_identity_mismatch")
+
+        record = fixture()
+        record["voice_evidence"]["voice_id"] = "Onyx"
+        self.assertEqual(run(record)["reason"], "voice_cross_lane_import")
+
+        record = fixture()
+        record["receipts"][0]["lane_id"] = "V21_HISTORICAL_COMPATIBILITY"
+        self.assertEqual(run(record)["reason"], "cross_lane_import")
+
+        record = fixture()
+        record["receipts"][STAGES.index("rights")]["evidence"]["assets"][0]["lane_id"] = "V21_HISTORICAL_COMPATIBILITY"
+        self.assertEqual(run(record)["reason"], "rights_incomplete_or_reuse_blocked")
 
     def test_without_block_approval_stays_on_hold(self):
         record = fixture()

@@ -1,8 +1,8 @@
 # Agent instructions — Because of This Stories
 
 ## Canonical authority and scope
-Read these files first: ESTADO_ATUAL.md, production/immutable_core_policy_v1.json, production/active_engine_policy.json, tests/
-Preservar a Engine V2.1 e seus oito papéis, direitos, identidade e HOLD de produção. O canal é exclusivamente longform; consulte o [contrato do piloto](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md). Karaoke, voz/presets verticais e handoff histórico não são autoridade longform. Não alterar núcleo imutável, providers, dispatch, TTS ou publicação.
+Read these files first: ESTADO_ATUAL.md, production/immutable_core_policy_v1.json, production/active_engine_policy.json, production/longform_candidate_policy_v1.json, docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md, tests/
+Preservar a Engine V2.1 e seus oito papéis, direitos, identidade e HOLD de produção. O canal é exclusivamente longform; a candidata editorial atual é Varginha/Qwen V2 e permanece em preflight bloqueado. `production/active_engine_policy.json` governa somente a superfície histórica de compatibilidade Gemini/Charon, isolada e não autorizada para novos longforms. Karaoke, voz/presets verticais e handoff histórico não são autoridade editorial longform. Não alterar núcleo imutável, providers, dispatch, TTS ou publicação.
 
 ## Safe integration policy
 - Operate exclusively in this repository. Confirm current branch and live HEAD before writing.
@@ -13,4 +13,5 @@ Preservar a Engine V2.1 e seus oito papéis, direitos, identidade e HOLD de prod
 - Read .agents/skills/safe-repo-change/SKILL.md before a technical change. The mirrored Claude skill is .claude/skills/safe-repo-change/SKILL.md.
 - See integrations/README.md for actual readiness and manual smoke commands. Configured/installed is NOT live/verified.
 - Preserve no-cost preference, source rights, provenance, privacy and explicit human approvals.
+- The longform candidate policy governs current editorial selection; the active policy governs only the explicitly marked historical compatibility surface. Cross-lane imports are forbidden.
 - Do not claim successful execution, a deployed service, or live analytics without external evidence.
