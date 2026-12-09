@@ -14,6 +14,16 @@
 
 Somente documentários longos em inglês americano; nenhum Short ou corte derivado. O [contrato do piloto Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) é a referência operacional longa: Engine V2.1, fluxo criativo Qwen V2, intro preservada, B4 em HOLD para avaliação. A seção técnica abaixo documenta a arquitetura e o fluxo histórico protegido, não uma autorização para usar Charon, karaoke ou o Runflow curto em Varginha.
 
+## Regra editorial de alcance universal
+
+O [Master V5.1](docs/PROMPT_MASTER_DOCUMENTARY_V51.md#contrato-universal-do-canal-v1)
+preserva as referências e define as checagens do **canal inteiro**, inclusive
+aberturas reaproveitadas, dissoluções e créditos. O módulo
+`production/documentary_plan_v51.py` valida o registro de cobertura antes da
+revisão formal do piloto. O padrão pode ser verificado sem escolher um caso;
+a produção de outro episódio continua dependente do seu próprio perfil e
+do fluxo canônico. Nada nesta regra habilita TTS, render, Drive ou publicação.
+
 ## Estado canônico
 
 O projeto possui um único motor canônico V2.1 e uma única fila operacional.
