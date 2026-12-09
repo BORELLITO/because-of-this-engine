@@ -22,6 +22,10 @@ The separation is deliberate. The historical policy remains protected by the imm
 - Singleton guard: `production/v21_singleton_guard.py`
 - Immutable policy: `production/immutable_core_policy_v1.json`
 
+## Master V5.1: documentary preflight
+
+See [the prompt and operating contract](docs/PROMPT_MASTER_DOCUMENTARY_V51.md). The canonical longform preflight can check a standalone plan, and bind its hash to a formal candidate record without starting production. Legacy records are unaffected.
+
 ## Permanent rules
 
 - No silent fallback, provider substitution, parallel engine, or cross-lane import.

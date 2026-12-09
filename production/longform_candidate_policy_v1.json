@@ -28,6 +28,9 @@
     "module": "production/varginha_longform_preflight_v21.py",
     "network_allowed": false,
     "parallel": false,
+    "documentary_module": "production/documentary_plan_v51.py",
+    "documentary_plan_schema": "documentary-plan-v5.1",
+    "documentary_prompt_contract": "docs/PROMPT_MASTER_DOCUMENTARY_V51.md",
     "estimated_cost_cents": 0
   },
   "production_enablement": false,

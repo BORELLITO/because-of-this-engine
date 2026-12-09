@@ -1,0 +1,111 @@
+{
+  "schema": "documentary-plan-v5.1",
+  "lane_id": "VARGINHA_LONGFORM_QWEN_V2",
+  "episode_id": "varginha-0001",
+  "language": "en-US",
+  "fps": 60,
+  "frame_count": 32400,
+  "frozen": {
+    "intro_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "script_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "narration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "continuity": {
+    "current_version": "synthetic",
+    "last_decision": "synthetic",
+    "preserve": "synthetic",
+    "pending": "synthetic",
+    "next_step": "synthetic"
+  },
+  "controls": {
+    "montage": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "photography": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "vfx_roto": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "motion_25d_3d": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "motion_graphics": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "color": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "sound_design": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "mix": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "render": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    },
+    "continuity": {
+      "state": "PLANNED",
+      "evidence": "Synthetic example only"
+    }
+  },
+  "assets": {
+    "a": {
+      "kind": "RECONSTRUCTION",
+      "state": "CLEARED",
+      "commercial_use": true,
+      "modified": false,
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "synthetic",
+      "author": "synthetic",
+      "date": "synthetic",
+      "license": "synthetic",
+      "license_evidence": "synthetic",
+      "credit": "synthetic",
+      "allowed_context": "synthetic"
+    }
+  },
+  "shots": [
+    {
+      "id": "S1",
+      "in_frame": 0,
+      "out_frame": 16200,
+      "purpose": "context",
+      "narrated_idea": "synthetic",
+      "cut_reason": "narration",
+      "caption_zone": "lower",
+      "classification": "TESTIMONY",
+      "claim_source": "synthetic",
+      "on_screen_disclosure": "Reconstruction",
+      "asset_ids": [
+        "a"
+      ]
+    },
+    {
+      "id": "S2",
+      "in_frame": 16200,
+      "out_frame": 32400,
+      "purpose": "context",
+      "narrated_idea": "synthetic",
+      "cut_reason": "sound",
+      "caption_zone": "lower",
+      "classification": "TESTIMONY",
+      "claim_source": "synthetic",
+      "on_screen_disclosure": "Reconstruction",
+      "asset_ids": [
+        "a"
+      ]
+    }
+  ]
+}
