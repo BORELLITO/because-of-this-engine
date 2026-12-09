@@ -1,12 +1,59 @@
 # PROMPT MASTER V5.1 | Because Of This
 
+## Contrato universal do canal V1
+
+**Escopo:** todos os documentários do Because Of This, do primeiro ao último frame.
+Nenhuma aprovação de janela substitui a revisão do corte corrido. As referências,
+fontes e disciplinas do prompt completo abaixo continuam vigentes; não são
+permissão automática de uso, instalação ou cópia de obras.
+
+| Checagem obrigatória em toda a timeline | Evidência a produzir no material exportado |
+|---|---|
+| **Identidade** (`brand_graphics`) | Grafismos em carvão `#1A1A1A`, branco `#F5F5F5`, cinzas neutros e vermelho pontual `#F04444`. Sem verde ou amarelo nos elementos de marca. Preserve cores naturais de imagens e mapas informativos; qualquer exceção gráfica específica requer decisão registrada, não um desvio do padrão. Confira abertura herdada, textos em tela, créditos e antes/durante/depois de dissoluções. |
+| **Intenção e repetição** (`visual_intent_and_reuse`) | Dê função narrativa a cada plano antes de pesquisar. Compare alternativas e descarte preenchimento genérico. Compare IDs e procedência dos ativos; pan, crop e tratamento não tornam uma imagem nova. Retorno só com função editorial registrada. |
+| **Legendas** (`caption_safe_zone`) | Revise as legendas e os textos juntos, sem sobreposição, também no celular; grafismo complementa a voz e não a duplica sem propósito. |
+| **Montagem e movimento** (`picture_transition`) | Inspecione entrada, meio e saída das emendas, sem cortes abruptos. Avalie continuidade, movimento e oclusão; parallax, 2.5D ou rotoscopia apenas quando servem ao plano. Confira fluidez no arquivo exportado, não só o número de FPS. |
+| **Voz e trilha** (`voice_and_music_continuity`) | Confira a fala de ponta a ponta, pronúncia e palavras dentro das emendas; escute a trilha separadamente e junto, sem cortes, buracos ou estalos. Não confunda transcrição correta e pacotes contínuos com escuta aprovada. Preserve os componentes aprovados por versão; correção localizada não autoriza trocar o modelo ou a trilha. |
+| **Fatos e direitos** (`facts_and_rights`) | Vincule afirmações e planos às fontes. Separe relato, alegação, hipótese, evidência e reconstituição. Identifique encenação no quadro. Exija prova da licença de cada item, adaptação quando necessária, crédito e contexto; materiais achados em acervo sem autorização não entram. |
+
+### Como o controle funciona
+
+- Antes de retomar, consulte a última versão, decisão explícita, itens congelados,
+  pendências e próximo passo. Registre as decisões por componente. Observe o
+  arquivo exportado; nunca marque revisão que não aconteceu.
+- Registre `channel_review` no plano. Campos: `policy` =
+  `because-of-this-editorial-v1`, `episode_id`, `fps`, `frame_count`,
+  `palette` (chaves `base`, `text`, `accent`), `review_export_sha256`
+  e `windows`. Em cada janela use `in_frame` inclusivo, `out_frame` exclusivo
+  e `checks` com os seis IDs da tabela, cada um com `status` e
+  `evidence_sha256` do seu relatório real. Janelas contíguas começam em zero
+  e terminam em `frame_count`; incluem transições e partes herdadas.
+- Para Varginha, o recibo de timeline vincula `documentary_plan_sha256`,
+  `documentary_review_export_sha256`, `narration_sha256` e `score_sha256`.
+  Todo ativo usado precisa aparecer no recibo canônico de direitos. Sem a
+  cobertura o candidato fica em HOLD; divergência de versão ou reprovação bloqueia.
+- Para futuros episódios, adapte pauta, fontes, tom, ritmo, duração e
+  parâmetros ao perfil confirmado daquele caso. Use
+  `PYTHONPATH=. python -m production.documentary_plan_v51 --channel-review REVISAO.json`
+  para validar a cobertura sem copiar o perfil Qwen/Varginha. Esse comando é
+  diagnóstico: não instala renderizador, não cadastra um episódio no fluxo e
+  não concede acesso a ferramentas ou publicação.
+- `COVERAGE_CHECKED` valida o formato, os vínculos declarados e a cobertura,
+  não autentica o que alguém viu ou ouviu nem concede direitos. O revisor
+  canônico deve abrir e avaliar o arquivo do hash certo. Falta de evidência
+  fica pendente, sem aprovar por aproximação. Se um teste falhar, corrija,
+  exporte de novo e revise a nova versão. Não use recibos sintéticos como prova.
+- Regras e exemplos genéricos podem ir para a main pública. Não inclua mídia de
+  produção, conversas, IDs privados de armazenamento, material de referência
+  de voz ou credenciais. Alteração de documentação/QA não autoriza publicar.
+
 ## Como executar este contrato no repositório
 
 1. Use apenas `BORELLITO/because-of-this-engine`, pela Engine V2.1. Confirme o HEAD de `main`, leia `AGENTS.md`, a política longform, o Cinema Lock e o último estado efetivamente recuperável. Não use a faixa histórica Charon ou dados do Verbo no Chão.
 2. Trate as funções abaixo como responsabilidades mapeadas aos oito papéis existentes: coordenação no orquestrador; pesquisa documental e audiovisual em `research_analyst`; fatos em `factual_reviewer`; suspense, roteiro e gramática em `story_editorial_agent`; licenciamento e proveniência em `rights_provenance_agent`; direção, fotografia, VFX e cor em `visual_continuity_agent`; montagem, legendas, continuidade sonora e checagem de timeline em `timeline_caption_agent`; auditoria em `qa_release_reviewer`; organização do pacote em `delivery_agent`. Não simule instâncias, tarefas, ferramentas ou avaliações que não ocorreram.
 3. A memória operacional de cada versão deve conter a decisão explícita mais recente, o que preservar, o que está pendente e o próximo passo. Grave isso no campo `continuity` do plano. Vincule hashes dos congelados e do manifesto ao recibo de timeline e ao pacote revisado. Preserve snapshots anteriores. Não grave credenciais, links privados, dados de produção ou mídia no GitHub público.
 4. Use `examples/documentary_plan_v51.synthetic.json` como modelo de estrutura **sintética**, nunca como evidência. A checagem do plano pode rodar mesmo sem master de voz, mas não libera render. Para uma nova revisão formal Master V5.1, declare `frozen.documentary_prompt="master-v5.1"` no registro para rastreabilidade e use o pré-voo V5.1 com `--documentary-plan PLANO.json`. Preencha `timeline.evidence.documentary_plan_sha256` com o hash canônico de `plan_digest()`. O recibo deve pertencer à cadeia da versão correta.
-5. Produza uma timeline única, de ponta a ponta entre 480 e 600 s, en-US e 60 fps para este piloto. Um teste curto só comprova aquela técnica naquele trecho. O plano precisa da ideia narrada, função, motivo do corte, zona da legenda, referência factual e ativos por tomada. Identifique reconstituições no quadro. Cada ativo deve ter licença comercial compatível, permissão de adaptação quando aplicável, fonte, crédito, data, contexto e hash. Se faltar comprovação, não use no corte final.
+5. Produza uma timeline única, de ponta a ponta. O perfil deste piloto é 480 a 600 s, en-US e 60 fps; não herde parâmetros de Varginha sem validar o perfil do próximo episódio. Um teste curto só comprova aquela técnica naquele trecho. O plano precisa da ideia narrada, função, motivo do corte, zona da legenda, referência factual e ativos por tomada. Identifique reconstituições no quadro. Cada ativo deve ter licença comercial compatível, permissão de adaptação quando aplicável, fonte, crédito, data, contexto e hash. Se faltar comprovação, não use no corte final.
 6. Antes de editar, separe o Qwen V2 aprovado criativamente, o recibo técnico da narração, a trilha aprovada, a introdução protegida e a montagem de cada janela. Não confunda aprovação criativa com liberação técnica. Abertura alternativa só em cópia, sem substituição implícita da histórica. Preserve tomadas aprovadas; retire testes e imagens reprovados. Não use sobras de segundo das prévias no corte corrido.
 7. Mantenha funções separadas: pesquisa e curadoria entregam evidência; montagem entrega tempo; VFX/cor/som entregam provas; revisor independente decide sobre o **hash exato** do candidato. Reprovação volta à etapa com timecode, motivo e critério de reteste. Cancelar/adiar não é apagar. Render, TTS operacional e publicação continuam sob os gates canônicos.
 8. Execute o que estiver autorizado sem pedir nova permissão para testes locais reversíveis. Integração em código passa por branch, testes, diff e PR; confirme no pedido atual o escopo para atualizar a main. Integrar código não autoriza habilitar produção, gastar, disparar workflows manuais, revelar dados privados ou publicar vídeo.

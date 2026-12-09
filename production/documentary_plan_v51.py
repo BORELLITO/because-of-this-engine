@@ -27,6 +27,69 @@ def plan_digest(plan):
     return hashlib.sha256(raw).hexdigest()
 
 
+# Channel-level rules; the episode profile supplies the case-specific details.
+CHANNEL_VERSION = "because-of-this-editorial-v1"
+CHANNEL_PALETTE = {"base": "#1A1A1A", "text": "#F5F5F5", "accent": "#F04444"}
+CHANNEL_CHECKS = ("brand_graphics", "visual_intent_and_reuse", "caption_safe_zone",
+                  "picture_transition", "voice_and_music_continuity", "facts_and_rights")
+
+
+def inspect_channel_review(review, *, episode_id=None, fps=None, frame_count=None):
+    """Validate coverage and evidence metadata only, not the content of any media."""
+    errors, pending = [], []
+
+    def result():
+        return {"status": "BLOCKED" if errors else "HOLD" if pending else "COVERAGE_CHECKED",
+                "errors": errors, "pending": pending, "can_start_engine": False,
+                "can_render": False, "can_publish": False}
+
+    if not isinstance(review, dict) or review.get("policy") != CHANNEL_VERSION:
+        errors.append("wrong_channel_policy")
+        return result()
+    case = review.get("episode_id")
+    if not isinstance(case, str) or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", case) is None:
+        errors.append("invalid_episode_id")
+    if episode_id is not None and case != episode_id:
+        errors.append("review_episode_mismatch")
+    rate, total = review.get("fps"), review.get("frame_count")
+    if (type(rate) is not int or not 1 <= rate <= 120 or type(total) is not int
+            or total < 1 or (fps is not None and rate != fps)
+            or (frame_count is not None and total != frame_count)):
+        errors.append("review_timebase_mismatch")
+        return result()
+    if review.get("palette") != CHANNEL_PALETTE:
+        errors.append("channel_graphics_palette_mismatch")
+    if not hash_ok(review.get("review_export_sha256")):
+        pending.append("review_export_hash_missing")
+    windows = review.get("windows")
+    if not isinstance(windows, list) or not windows:
+        pending.append("review_windows_missing")
+        return result()
+    cursor = 0
+    for i, window in enumerate(windows, 1):
+        if not isinstance(window, dict):
+            errors.append(f"invalid_review_window:{i}")
+            continue
+        start, stop = window.get("in_frame"), window.get("out_frame")
+        if (type(start) is not int or type(stop) is not int or start != cursor
+                or not start < stop <= total):
+            errors.append(f"review_gap_or_overlap:{i}")
+            continue
+        cursor = stop
+        checks = window.get("checks")
+        for name in CHANNEL_CHECKS:
+            check = checks.get(name) if isinstance(checks, dict) else None
+            if not isinstance(check, dict) or not hash_ok(check.get("evidence_sha256")):
+                pending.append(f"review_evidence_missing:{i}:{name}")
+            if isinstance(check, dict) and check.get("status") == "FAIL":
+                errors.append(f"review_check_failed:{i}:{name}")
+            elif not isinstance(check, dict) or check.get("status") != "PASS":
+                pending.append(f"review_check_not_passed:{i}:{name}")
+    if cursor != total:
+        errors.append("review_end_mismatch")
+    return result()
+
+
 def inspect_plan(plan, *, require_evidence=False):
     """Check structure and evidence declarations, never independently grant rights."""
     errors, pending = [], []
@@ -154,13 +217,28 @@ def check(record, *, trusted_main, trusted_intro, documentary_plan=None, require
             or abs(documentary_plan["frame_count"] / 60 - voice["duration_seconds"]) > 0.05):
         return stop("BLOCKED", "documentary_plan_anchor_mismatch")
     evidence = {row["stage"]: row["evidence"] for row in record["receipts"]}
-    if any(documentary_plan["assets"].get(asset["id"], {}).get("sha256") != asset["sha256"]
-           for asset in evidence["rights"]["assets"]):
+    rights_by_id = {asset["id"]: asset["sha256"] for asset in evidence["rights"]["assets"]}
+    used_ids = {aid for shot in documentary_plan["shots"] for aid in shot["asset_ids"]}
+    if (not used_ids <= rights_by_id.keys()
+            or any(documentary_plan["assets"].get(aid, {}).get("sha256") != digest
+                   for aid, digest in rights_by_id.items())):
         return stop("BLOCKED", "documentary_plan_asset_hash_mismatch")
     if (evidence["timeline"].get("documentary_plan_sha256") != plan_digest(documentary_plan)
             or evidence["timeline"]["narration_sha256"] != voice["audio_sha256"]):
         return stop("BLOCKED", "documentary_plan_not_bound_to_timeline")
-    return {**base, "documentary_plan": result, "can_render": False}
+    channel = documentary_plan.get("channel_review")
+    if channel is None:
+        return stop("HOLD", "channel_review_required")
+    channel_result = inspect_channel_review(channel, episode_id=documentary_plan["episode_id"],
+                                            fps=documentary_plan["fps"],
+                                            frame_count=documentary_plan["frame_count"])
+    if channel_result["status"] != "COVERAGE_CHECKED":
+        return stop(channel_result["status"], "channel_review_not_ready", channel_result)
+    if (evidence["timeline"].get("documentary_review_export_sha256") != channel["review_export_sha256"]
+            or evidence["timeline"].get("score_sha256") != anchors["score_sha256"]):
+        return stop("BLOCKED", "channel_review_or_score_not_bound_to_timeline")
+    return {**base, "documentary_plan": result, "channel_review": channel_result,
+            "can_start_engine": False, "can_render": False, "can_publish": False}
 
 
 def main():
@@ -177,11 +255,19 @@ def main():
     parser.add_argument("record", type=Path, nargs="?")
     parser.add_argument("--main-sha")
     parser.add_argument("--intro-sha256")
-    parser.add_argument("--documentary-plan", type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--documentary-plan", type=Path)
+    inputs.add_argument("--channel-review", type=Path)
     args = parser.parse_args()
     if args.record and (not args.main_sha or not args.intro_sha256):
         parser.error("--main-sha and --intro-sha256 are required with a production record")
+    if args.record and args.channel_review:
+        parser.error("--channel-review is diagnostic only and cannot be combined with a production record")
     try:
+        if args.channel_review:
+            report = inspect_channel_review(parse(args.channel_review))
+            print(json.dumps(report, ensure_ascii=False))
+            return 0 if report["status"] == "COVERAGE_CHECKED" else 2
         plan = parse(args.documentary_plan)
         report = (check(parse(args.record), trusted_main=args.main_sha, trusted_intro=args.intro_sha256,
                         documentary_plan=plan) if args.record else inspect_plan(plan))

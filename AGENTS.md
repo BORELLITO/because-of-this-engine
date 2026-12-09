@@ -17,4 +17,11 @@ Preservar a Engine V2.1 e seus oito papéis, direitos, identidade e HOLD de prod
 - Do not claim successful execution, a deployed service, or live analytics without external evidence.
 
 ## Master V5.1 documentary continuity
-For Varginha full-episode work, follow docs/PROMPT_MASTER_DOCUMENTARY_V51.md, record the version, last decision, preserved inputs, open checks and next step in the documentary plan, and validate through the existing longform preflight. A planning pass never means master, render, dispatch, or publication approval.
+Use [Master V5.1 and its channel-wide review](docs/PROMPT_MASTER_DOCUMENTARY_V51.md#contrato-universal-do-canal-v1)
+for every documentary, from the first frame through credits. Adapt the case,
+not the channel quality gates. Record version-specific decisions, preserved
+components, pending checks and next step. For Varginha, use the existing
+longform preflight via the V5.1 evidence wrapper, never the historical
+Gemini/Charon workflows. A planning or metadata pass never approves a master,
+render, dispatch or publication. The next case needs its own approved profile
+and source receipts; do not copy Varginha approval, hashes, or media.
