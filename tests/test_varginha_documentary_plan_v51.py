@@ -72,6 +72,17 @@ class DocumentaryPlan(unittest.TestCase):
         r = check(fixture(), trusted_main=MAIN, trusted_intro=INTRO, require_master_v5=True)
         self.assertEqual(r["reason"], "documentary_plan_required")
 
+    def test_guard_never_downgrades_wrong_lane(self):
+        record = fixture()
+        record["lane_id"] = "V21_HISTORICAL_COMPATIBILITY"
+        r = check(record, trusted_main=MAIN, trusted_intro=INTRO)
+        self.assertEqual((r["status"], r["reason"]), ("BLOCKED", "cross_lane_import"))
+
+    def test_placeholder_is_not_disclosure(self):
+        p = plan()
+        p["shots"][0]["on_screen_disclosure"] = " NONE "
+        self.assertEqual(inspect_plan(p)["status"], "BLOCKED")
+
     def test_legacy_still_works(self):
         r = check(fixture(), trusted_main=MAIN, trusted_intro=INTRO, require_master_v5=False)
         self.assertEqual(r["next"], "reviewer")

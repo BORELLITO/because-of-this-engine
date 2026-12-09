@@ -112,7 +112,9 @@ def inspect_plan(plan, *, require_evidence=False):
                 errors.append(f"unknown_asset:{i}:{aid}")
             elif asset.get("state") == "REJECTED":
                 errors.append(f"rejected_asset:{i}:{aid}")
-            elif asset.get("kind") == "RECONSTRUCTION" and not text_ok(s.get("on_screen_disclosure")):
+            elif asset.get("kind") == "RECONSTRUCTION" and (
+                    not text_ok(s.get("on_screen_disclosure"))
+                    or s["on_screen_disclosure"].strip().casefold() in {"none", "n/a", "sem aviso", "nenhum"}):
                 errors.append(f"unlabelled_reconstruction:{i}:{aid}")
     if cursor != total:
         errors.append("timeline_end_mismatch")
@@ -135,6 +137,8 @@ def check(record, *, trusted_main, trusted_intro, documentary_plan=None, require
         return result
 
     if not require_master_v5 and documentary_plan is None:
+        return base
+    if base["status"] == "BLOCKED":
         return base
     if documentary_plan is None:
         return stop("HOLD", "documentary_plan_required")
