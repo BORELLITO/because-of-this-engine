@@ -15,3 +15,6 @@ Preservar a Engine V2.1 e seus oito papéis, direitos, identidade e HOLD de prod
 - Preserve no-cost preference, source rights, provenance, privacy and explicit human approvals.
 - The longform candidate policy governs current editorial selection; the active policy governs only the explicitly marked historical compatibility surface. Cross-lane imports are forbidden.
 - Do not claim successful execution, a deployed service, or live analytics without external evidence.
+
+## Master V5.1 documentary continuity
+For Varginha full-episode work, follow docs/PROMPT_MASTER_DOCUMENTARY_V51.md, record the version, last decision, preserved inputs, open checks and next step in the documentary plan, and validate through the existing longform preflight. A planning pass never means master, render, dispatch, or publication approval.

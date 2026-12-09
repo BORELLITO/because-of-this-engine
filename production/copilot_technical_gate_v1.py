@@ -20,6 +20,10 @@ COPILOT_SCOPE_ALLOWLIST = frozenset(
         ".github/workflows/copilot-technical-gate.yml",
         ".env.example",
         "docs/COPILOTO_CANONICO_V1.md",
+        "docs/PROMPT_MASTER_DOCUMENTARY_V51.md",
+        "production/documentary_plan_v51.py",
+        "examples/documentary_plan_v51.synthetic.json",
+        "tests/test_varginha_documentary_plan_v51.py",
         "ESTADO_ATUAL.md",
         "AGENTS.md",
         "README.md",
@@ -241,7 +245,7 @@ def _run_regressions(root: Path) -> tuple[bool, str]:
     )
     longform = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p",
-         "test_varginha_longform_preflight_v21.py", "-v"],
+         "test_varginha*.py", "-v"],
         cwd=root,
         capture_output=True,
         text=True,
