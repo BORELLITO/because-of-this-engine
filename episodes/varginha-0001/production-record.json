@@ -1,0 +1,57 @@
+{
+  "implementation_id": "VARGINHA-V21-ORCHESTRATOR-20261205",
+  "audit_id": "VARGINHA-V21-ORCHESTRATOR-AUDIT-20261205",
+  "episode_id": "varginha-0001",
+  "series_id": "because-of-this-stories",
+  "canonical_engine_version": "2.1",
+  "lane_id": "varginha-longform-qwen-v2",
+  "voice_profile": "Qwen V2",
+  "provider": "qwen3_tts_local",
+  "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "format": "longform",
+  "scope": "longform_documentary_16x9",
+  "language": "en-US",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "aspect_ratio": "16:9",
+    "status": "HOLD_PENDING_LONGFORM_OWNER_APPROVAL"
+  },
+  "duration_min_seconds": 480,
+  "duration_target_seconds": 540,
+  "duration_max_seconds": 600,
+  "fallback_allowed": false,
+  "fallback_used": false,
+  "production_enablement": false,
+  "publication_enablement": false,
+  "production_started": false,
+  "selected_for_production": false,
+  "status": "BLOCKED",
+  "approval_state": "HOLD",
+  "execution": {
+    "engine": "Engine V2.1",
+    "queue": "because-of-this-canonical-engine",
+    "mode": "GLOBAL_SINGLE_CANONICAL_ENGINE",
+    "parallel": false,
+    "max_mutating_subagents": 1
+  },
+  "script": {
+    "path": "narration/Varginha_0001_Narracao_EN_V4_2_9min.txt",
+    "sha256": null,
+    "status": "HOLD"
+  },
+  "voice_evidence": null,
+  "visual_manifest": "visual/scene-asset-manifest.json",
+  "story_architecture": "story-architecture.json",
+  "agent_receipts": [],
+  "selected_assets": [],
+  "blockers": [
+    "canonical V4.2 script hash is not present in the canonical main package",
+    "Qwen V2 NARRATION_MASTER receipt and runtime artifacts are not present in GitHub",
+    "visual rights and shot contracts are not complete",
+    "owner approval is not recorded"
+  ],
+  "publication_status": "BLOCKED"
+}

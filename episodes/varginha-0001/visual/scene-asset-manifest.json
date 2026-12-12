@@ -1,0 +1,15 @@
+{
+  "episode_id": "varginha-0001",
+  "lane_id": "varginha-longform-qwen-v2",
+  "engine_version": "2.1",
+  "format": "longform",
+  "aspect_ratio": "16:9",
+  "status": "HOLD",
+  "selection_authorized": false,
+  "production_started": false,
+  "assets": [],
+  "blockers": [
+    "no shot-level rights-cleared selection is approved",
+    "no generic clip may fill a missing scene"
+  ]
+}

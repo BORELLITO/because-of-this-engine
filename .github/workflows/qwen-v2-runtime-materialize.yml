@@ -1,0 +1,212 @@
+name: BECAUSE OF THIS — Materialize locked Qwen V2 runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      reference_run_id:
+        description: "Run ID that owns the private approved-reference artifact"
+        required: false
+        type: string
+      reference_artifact_name:
+        description: "Exact same-repository artifact name containing reference/"
+        required: false
+        type: string
+  push:
+    branches:
+      - fix/qwen-v2-runtime-preflight-20261205
+    paths:
+      - .github/workflows/qwen-v2-runtime-materialize.yml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: because-of-this-qwen-v2-runtime-materialize
+  cancel-in-progress: false
+
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout canonical engine
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Materialize official locked Qwen files
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="artifacts/qwen-v2"
+          model_root="$root/model"
+          tokenizer_root="$root/tokenizer"
+          mkdir -p "$model_root/speech_tokenizer" "$tokenizer_root" "$root/reference"
+
+          model_base="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3"
+          tokenizer_base="https://huggingface.co/Qwen/Qwen3-TTS-Tokenizer-12Hz/resolve/main"
+
+          curl -L --fail --retry 3 --retry-delay 2 \
+            --output "$model_root/model.safetensors" \
+            "$model_base/model.safetensors"
+          curl -L --fail --retry 3 --retry-delay 2 \
+            --output "$tokenizer_root/model.safetensors" \
+            "$tokenizer_base/model.safetensors"
+
+          for path in \
+            config.json generation_config.json merges.txt preprocessor_config.json \
+            tokenizer_config.json vocab.json \
+            speech_tokenizer/config.json speech_tokenizer/configuration.json \
+            speech_tokenizer/preprocessor_config.json; do
+            curl -L --fail --retry 3 --retry-delay 2 \
+              --output "$model_root/$path" "$model_base/$path"
+          done
+
+          cp "$tokenizer_root/model.safetensors" "$model_root/speech_tokenizer/model.safetensors"
+
+          for path in config.json configuration.json preprocessor_config.json; do
+            curl -L --fail --retry 3 --retry-delay 2 \
+              --output "$tokenizer_root/$path" "$tokenizer_base/$path"
+          done
+
+      - name: Materialize private approved reference from encrypted repository chunks
+        shell: bash
+        env:
+          INPUT_REFERENCE_RUN_ID: ${{ inputs.reference_run_id }}
+          INPUT_REFERENCE_ARTIFACT_NAME: ${{ inputs.reference_artifact_name }}
+          REF_CHUNK_00: ${{ secrets.QWEN_V2_REF_CHUNK_00 }}
+          REF_CHUNK_01: ${{ secrets.QWEN_V2_REF_CHUNK_01 }}
+          REF_CHUNK_02: ${{ secrets.QWEN_V2_REF_CHUNK_02 }}
+          REF_CHUNK_03: ${{ secrets.QWEN_V2_REF_CHUNK_03 }}
+          REF_CHUNK_04: ${{ secrets.QWEN_V2_REF_CHUNK_04 }}
+          REF_CHUNK_05: ${{ secrets.QWEN_V2_REF_CHUNK_05 }}
+          REF_CHUNK_06: ${{ secrets.QWEN_V2_REF_CHUNK_06 }}
+          REF_CHUNK_07: ${{ secrets.QWEN_V2_REF_CHUNK_07 }}
+          REF_CHUNK_08: ${{ secrets.QWEN_V2_REF_CHUNK_08 }}
+          REF_CHUNK_09: ${{ secrets.QWEN_V2_REF_CHUNK_09 }}
+          REF_CHUNK_10: ${{ secrets.QWEN_V2_REF_CHUNK_10 }}
+          REF_CHUNK_11: ${{ secrets.QWEN_V2_REF_CHUNK_11 }}
+          REF_CHUNK_12: ${{ secrets.QWEN_V2_REF_CHUNK_12 }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_REFERENCE_RUN_ID" || -n "$INPUT_REFERENCE_ARTIFACT_NAME" ]]; then
+            exit 0
+          fi
+          if [[ -z "$REF_CHUNK_00" ]]; then
+            exit 0
+          fi
+          for chunk in "$REF_CHUNK_00" "$REF_CHUNK_01" "$REF_CHUNK_02" "$REF_CHUNK_03" "$REF_CHUNK_04" "$REF_CHUNK_05" "$REF_CHUNK_06" "$REF_CHUNK_07" "$REF_CHUNK_08" "$REF_CHUNK_09" "$REF_CHUNK_10" "$REF_CHUNK_11" "$REF_CHUNK_12"; do
+            [[ -n "$chunk" ]]
+          done
+          encoded="$RUNNER_TEMP/qwen-v2-reference.tar.xz.b64"
+          bundle="$RUNNER_TEMP/qwen-v2-reference.tar.xz"
+          printf '%s' "$REF_CHUNK_00$REF_CHUNK_01$REF_CHUNK_02$REF_CHUNK_03$REF_CHUNK_04$REF_CHUNK_05$REF_CHUNK_06$REF_CHUNK_07$REF_CHUNK_08$REF_CHUNK_09$REF_CHUNK_10$REF_CHUNK_11$REF_CHUNK_12" > "$encoded"
+          base64 --decode "$encoded" > "$bundle"
+          test "$(sha256sum "$bundle" | awk '{print $1}')" = "fc9e3b3aaec5bd32090116ab78a2dc35f0581a7a39a3c83b0f4b3f82ec0e5c6d"
+          mkdir -p artifacts/qwen-v2/reference
+          mapfile -t members < <(tar -tJf "$bundle")
+          test "${#members[@]}" -eq 2
+          test "${members[0]}" = "reference/referencia-aprovada.wav"
+          test "${members[1]}" = "reference/referencia-transcricao.txt"
+          tar -xJf "$bundle" -C artifacts/qwen-v2 --no-same-owner --no-same-permissions
+
+      - name: Import approved reference from same-repository artifact
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reference_run_id != '' && inputs.reference_artifact_name != '' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.reference_artifact_name }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reference_run_id }}
+          path: artifacts/qwen-v2
+
+      - name: Bootstrap private approved reference from one-time protected URL
+        shell: bash
+        env:
+          INPUT_REFERENCE_RUN_ID: ${{ inputs.reference_run_id }}
+          INPUT_REFERENCE_ARTIFACT_NAME: ${{ inputs.reference_artifact_name }}
+          QWEN_V2_REF_SOURCE_URL: ${{ secrets.QWEN_V2_REF_SOURCE_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_REFERENCE_RUN_ID" || -n "$INPUT_REFERENCE_ARTIFACT_NAME" ]]; then
+            exit 0
+          fi
+          if [[ -z "$QWEN_V2_REF_SOURCE_URL" ]]; then
+            exit 0
+          fi
+          zip="$RUNNER_TEMP/qwen-v2-approved-reference.zip"
+          curl --silent --show-error --fail --location --retry 2 --output "$zip" "$QWEN_V2_REF_SOURCE_URL"
+          test "$(sha256sum "$zip" | awk '{print $1}')" = "7b2fb5c14552f57b156fad8c4c5fca7083169f7319ee29e7e5597ce893ab7068"
+          mkdir -p artifacts/qwen-v2/reference
+          unzip -p "$zip" privado/referencia-aprovada.wav > artifacts/qwen-v2/reference/referencia-aprovada.wav
+          unzip -p "$zip" privado/referencia-transcricao.txt > artifacts/qwen-v2/reference/referencia-transcricao.txt
+          test "$(sha256sum artifacts/qwen-v2/reference/referencia-aprovada.wav | awk '{print $1}')" = "222b46c124e27b50dddbb1d8792fb4a179a038435d35c9905fe7ad7f87d1a596"
+          test "$(sha256sum artifacts/qwen-v2/reference/referencia-transcricao.txt | awk '{print $1}')" = "f378c1d239d5c38bbe9cf955faf1257d8eba97af8e3c322cd1b68ac6fe9985e7"
+          rm -f "$zip"
+
+      - name: Stage fail-closed runner and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="artifacts/qwen-v2"
+          cp docs/QWEN_V2_RUNNER.example.py "$root/runner.py"
+          runner_sha="$(sha256sum "$root/runner.py" | awk '{print $1}')"
+          cat > "$root/runtime.json" <<JSON
+          {
+            "manifest_version": 1,
+            "episode_id": "varginha-0001",
+            "scope": "longform_documentary_16x9",
+            "profile": "bot-longform-en-us-qwen-v2",
+            "provider": "qwen3_tts_local",
+            "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+            "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+            "fallback": false,
+            "production_enablement": false,
+            "publication_enablement": false,
+            "duration_min_seconds": 480,
+            "duration_max_seconds": 600,
+            "runner": {"type": "python_script", "path": "runner.py", "sha256": "$runner_sha"},
+            "model": {"path": "model/model.safetensors", "hash_mode": "file", "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"},
+            "tokenizer": {"path": "tokenizer/model.safetensors", "hash_mode": "file", "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"},
+            "reference_audio": {"path": "reference/referencia-aprovada.wav", "sha256": "222b46c124e27b50dddbb1d8792fb4a179a038435d35c9905fe7ad7f87d1a596"},
+            "reference_transcript": {"path": "reference/referencia-transcricao.txt", "sha256": "f378c1d239d5c38bbe9cf955faf1257d8eba97af8e3c322cd1b68ac6fe9985e7"}
+          }
+          JSON
+          if [[ -f "$root/reference/referencia-aprovada.wav" && -f "$root/reference/referencia-transcricao.txt" ]]; then
+            status="READY_FOR_MANUAL_QWEN_PREFLIGHT"
+          else
+            status="HOLD_MISSING_APPROVED_REFERENCE"
+          fi
+          python - <<PY
+          import json
+          from pathlib import Path
+          Path("$root/MATERIALIZATION_STATUS.json").write_text(json.dumps({
+              "status": "$status",
+              "tts_called": False,
+              "fallback_used": False,
+              "production_enablement": False,
+              "publication_enablement": False,
+              "missing": [
+                  item for item in [
+                      "reference/referencia-aprovada.wav",
+                      "reference/referencia-transcricao.txt",
+                  ] if not (Path("$root") / item).is_file()
+              ],
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Verify locked hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(sha256sum artifacts/qwen-v2/model/model.safetensors | awk '{print $1}')" = "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+          test "$(sha256sum artifacts/qwen-v2/tokenizer/model.safetensors | awk '{print $1}')" = "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          test -s artifacts/qwen-v2/runner.py
+          cat artifacts/qwen-v2/MATERIALIZATION_STATUS.json
+
+      - name: Upload Qwen V2 materialization artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qwen-v2-runtime-materialized-${{ github.run_id }}
+          path: artifacts/qwen-v2
+          if-no-files-found: error
+          retention-days: 7
