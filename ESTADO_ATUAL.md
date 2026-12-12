@@ -423,3 +423,79 @@ anteriores e não altera o lock longform `069dcea3ff1d6bb576889c039e138a4a3895b9
 
 - Esta atualização documental está sendo validada no PR #322, originado do HEAD live `9ff7434ffad7658a8b0656e9c5fbca28c494f894`.
 - O PR altera somente a memória canônica; não altera o lock, a Engine V2.1, a fila serial ou ativos audiovisuais.
+
+
+## Reconciliação do contrato Qwen V2 longform e duração vigente — 2026-12-05
+
+A meta editorial vigente do piloto Varginha 0001 é **8–10 minutos**, com duração de trabalho aproximada de 540 segundos. Um pacote privado de trava de voz recuperado para auditoria ainda declara a meta histórica de 13–15 minutos; essa declaração foi superseded e não pode orientar TTS, timeline ou render.
+
+O pacote privado confirma apenas o perfil de referência vocal:
+
+- perfil: `bot-longform-en-us-qwen-v2`;
+- provider: `qwen3_tts_local`;
+- modelo declarado: `Qwen/Qwen3-TTS-12Hz-1.7B-Base`;
+- condicionamento: referência de áudio e transcrição;
+- fallback: proibido.
+
+O pacote não contém pesos verificáveis, tokenizer, faixa integral, `NARRATION_MASTER` ou autorização de produção. A verificação do ambiente também não localizou os pesos ou um runner Qwen executável.
+
+### Estado
+
+- **IMPLEMENTADO:** conflito de duração documentado; 8–10 minutos é a meta canônica.
+- **TESTADO:** inventário do pacote privado, preflight declarado e ambiente de execução verificados.
+- **VALIDADO:** o pacote de trava é preflight/reverência, não gerador nem narração master.
+- **APROVADO:** referência vocal Qwen V2, sem fallback silencioso.
+- **HOLD:** pesos, tokenizer, roteiro integral, pronúncia, receipt de geração e `NARRATION_MASTER`.
+- **BLOCKED:** TTS longform, captions, timeline, render, release e publicação.
+
+Nenhum áudio, clipe ou montagem foi alterado por esta reconciliação.
+
+
+## Fechamento factual do HOLD jurídico — STM/IPM 18/97 — 2026-12-05
+
+A fonte primária do Superior Tribunal Militar foi revisada para corrigir a formulação jurídica do roteiro:
+
+- O catálogo do STM identifica o IPM 18/1997 e descreve a captura/transporte como alegação atribuída ao livro `Incidente em Varginha`, não como fato comprovado.
+- O parecer do Ministério Público Militar registrado nos autos afirma que eram inverídicos os fatos atribuídos à EsSA, à Polícia Militar e ao Corpo de Bombeiros.
+- O mesmo trecho registra que os caminhões do Exército saíram para manutenção normal, sem confirmar uma operação de captura.
+- A redação segura para o documentário é: **o IPM concluiu que as instituições não estiveram envolvidas em uma ocorrência daquela natureza; a narrativa da captura permaneceu como alegação investigada, não como prova oficial.**
+
+Fonte primária: [Autos Findos 908/1997 — IPM 18/97, STM](https://arquimedes.stm.jus.br/uploads/r/superior-tribunal-militar-in/c/b/5/cb5788ae000fe5405b8bf96a7e1ebe5eaa87adefb4d9633801dbec25f1de28a7/Autos_Findos_908_-_vol._2_OT.pdf).
+
+- **IMPLEMENTADO:** formulação jurídica segura registrada.
+- **TESTADO:** catálogo e autos oficiais consultados.
+- **VALIDADO:** a captura militar não pode ser narrada como fato confirmado pelo IPM.
+- **APROVADO:** uso da distinção alegação versus conclusão oficial.
+- **HOLD:** texto integral V4.1 não está presente no repositório para aplicação linha a linha.
+- **BLOCKED:** TTS longform até roteiro integral congelado, pesos Qwen V2 e receipt master.
+
+
+## Reconciliação do roteiro integral V4.2 e lock factual — 2026-12-05
+
+O roteiro integral aprovado para revisão editorial foi recuperado na Library e lido integralmente:
+
+- arquivo: `Varginha_0001_Narracao_EN_V4_2_9min.txt`;
+- SHA-256: `73fec88d57eee07d3535efc42b72519dba75affa05e349facb4daa56b614ec28`;
+- contagem: 1.321 palavras;
+- duração estimada a 140 palavras/minuto: 581,14 s de fala, aproximadamente 9:41;
+- reserva editorial registrada: 15 s de silêncio/visual sem fala, aproximadamente 9:56;
+- decisão operacional: dentro da meta vigente de 8–10 minutos; a meta histórica de 13–15 minutos permanece superseded.
+
+O lock factual V4.2 também foi recuperado e lido integralmente:
+
+- arquivo: `Varginha_0001_Factual_Lock_V4_2.md`;
+- SHA-256: `dd05a9437efc7bce99cadf78f7e34e19c8ab51456789361fd42e259051b245de`;
+- F05–F09: `VALIDADO`, com fonte, classe de evidência e limite de afirmação documentados;
+- a formulação jurídica V4.2 usa somente pedido e decisão de arquivamento, sem apresentar a captura como fato provado;
+- o roteiro separa testemunho, reportagem, alegação, hipótese investigativa, procedimento judicial e contexto cultural.
+
+### Estado da reconciliação
+
+- **IMPLEMENTADO:** roteiro integral V4.2 e lock factual V4.2 localizados, lidos, hashados e vinculados ao estado canônico.
+- **TESTADO:** contagem, SHA-256, estimativa de duração e leitura integral do roteiro/lock.
+- **VALIDADO:** o roteiro atende à meta de 8–10 minutos e à redação factual documentada; nenhum claim foi promovido além da evidência.
+- **APROVADO:** V4.2 como master editorial para a próxima validação de voz; isso não aprova TTS longform, clipes, timeline, render ou publicação.
+- **HOLD:** pesos/tokenizer/runner Qwen V2, receipt de geração, pronunciations/voice timing, NARRATION_MASTER, captions, direitos visuais e aprovação humana final.
+- **BLOCKED:** TTS longform, montagem, captions, render, dispatch, release e publicação até o receipt verificável do Qwen V2 e os gates subsequentes.
+
+Nenhum áudio, clipe, logo, montagem ou ativo aprovado foi alterado. O teste curto Qwen V2 continua aprovado somente como referência vocal; Charon, Onyx e qualquer fallback permanecem fora deste candidato.
