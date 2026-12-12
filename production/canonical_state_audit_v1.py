@@ -61,6 +61,8 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
     candidate_voice = candidate_voice if isinstance(candidate_voice, dict) else {}
     candidate_duration = candidate.get("duration_range_seconds")
     candidate_duration = candidate_duration if isinstance(candidate_duration, dict) else {}
+    candidate_approval = candidate.get("approval_authority")
+    candidate_approval = candidate_approval if isinstance(candidate_approval, dict) else {}
     lanes_are_explicit = (
         surface.get("status") == "HISTORICAL_COMPATIBILITY_ONLY"
         and surface.get("editorial_authority") is False
@@ -69,7 +71,23 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
         and candidate.get("status") == "BLOCKED_FOR_PRODUCTION"
         and candidate.get("flow") == "Qwen V2"
         and candidate.get("format") == "longform"
+        and surface.get("cross_lane_import") == "FORBIDDEN"
+        and candidate.get("no_cross_lane_import") is True
+        and candidate.get("production_enablement") is False
+        and candidate.get("render_enablement") is False
+        and candidate_voice.get("master_receipt_required") is True
+        and candidate_voice.get("fallback") == "forbidden"
+        and candidate.get("reviewer_approval_required") is True
+        and candidate_approval.get("reviewer_agent_id") == "qa_release_reviewer"
+        and candidate_approval.get("hash_binding") == "review_candidate_sha256"
     )
+    if not lanes_are_explicit:
+        findings.append(_finding(
+            "LANE_SEPARATION_INVALID",
+            "BLOCKING",
+            "A separação das lanes ou uma trava da candidata longform está inconsistente.",
+            ["production/active_engine_policy.json", "production/longform_candidate_policy_v1.json"],
+        ))
 
     current_state_header = "\n".join(state.splitlines()[:30]).lower()
     longform_state = "somente documentários longos" in current_state_header
@@ -148,6 +166,12 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
     return {
         "schema_version": "because-of-this-canonical-state-audit-1.0",
         "status": "BLOCKED" if any(item["severity"] == "BLOCKING" for item in findings) else "PASS",
+        "status_scope": "repository_consistency_only",
+        "longform_production": {
+            "status": candidate.get("status"),
+            "enabled": candidate.get("production_enablement"),
+            "render_enabled": candidate.get("render_enablement"),
+        },
         "read_only": True,
         "network_started": False,
         "engine_started": False,
@@ -184,7 +208,10 @@ def audit_repository(repo_root: Path) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path("."))
-    parser.add_argument("--fail-on-blocked", action="store_true")
+    parser.add_argument(
+        "--fail-on-blocked", action="store_true",
+        help="Exit 2 on inconsistent repository policy; not a production readiness check.",
+    )
     args = parser.parse_args(argv)
     try:
         report = audit_repository(args.repo_root.resolve())

@@ -7,12 +7,12 @@
 **Último SHA lido antes desta reconciliação:** `436908835cdb79e802cb0650fbfe10260fe87e08` (registro operacional, não autorreferente).  
 **Commit verificado:** `refs/heads/main` — confirmar o SHA via API imediatamente antes de cada alteração; este campo evita um SHA estático autorreferente.  
 **Commit técnico de referência anterior:** `875b6b2a5fa614054d9280d5fc98f97f2ab42a20` (marcador documental anterior; superseded pelo HEAD live)  
-**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `069dcea3ff1d6bb576889c039e138a4a3895b984`  
+**Lock longform:** `docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md`, blob `eef7f1e157ce2b15a0ed1b7488445105238601f3`
 **Transparência:** mudanças relevantes exigem relatório completo no PR.
 
 ## Direção editorial vigente (03/12/2026)
 
-Somente documentários longos em inglês americano; nenhum Short ou corte derivado. O [contrato do piloto Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) é a referência operacional longa: Engine V2.1, fluxo criativo Qwen V2, intro preservada, B4 em HOLD para avaliação. A seção técnica abaixo documenta a arquitetura e o fluxo histórico protegido, não uma autorização para usar Charon, karaoke ou o Runflow curto em Varginha.
+Somente documentários longos em inglês americano; nenhum Short ou corte derivado. O [contrato do piloto Varginha 0001](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md) é a referência operacional longa: Engine V2.1, fluxo criativo Qwen V2, V8/B1 preservados como referência e B2 a reconstruir. Produção em HOLD; [checklist de continuidade e QA](docs/GORDAO_VARGINHA_LONGFORM_CINEMA_LOCK_V1.md). A seção técnica abaixo documenta a arquitetura e o fluxo histórico protegido, não uma autorização para usar Charon, karaoke ou o Runflow curto em Varginha.
 
 ## Regra editorial de alcance universal
 
