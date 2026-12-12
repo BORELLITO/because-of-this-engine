@@ -423,3 +423,14 @@ anteriores e não altera o lock longform `069dcea3ff1d6bb576889c039e138a4a3895b9
 
 - Esta atualização documental está sendo validada no PR #322, originado do HEAD live `9ff7434ffad7658a8b0656e9c5fbca28c494f894`.
 - O PR altera somente a memória canônica; não altera o lock, a Engine V2.1, a fila serial ou ativos audiovisuais.
+
+## Varginha 0001 — revisão factual do candidato V4.1
+
+- **IMPLEMENTADO:** matriz de decisão factual para o trecho jurídico. O relatório editorial V4.1 estima 9min56s; o texto integral ainda depende de revisão e aprovação. A menção histórica a Onyx no relatório não se aplica ao candidato Qwen V2.
+- **TESTADO:** confronto entre a promoção do Ministério Público Militar, a decisão judicial e a certidão nos Autos Findos 908/1997, volume 2.
+- **VALIDADO:** o MPM pediu arquivamento em 18/06/1997; a juíza-auditora determinou o arquivamento em 04/07/1997 (fl. 351), com trânsito em julgado em 15/07/1997 (fl. 352). O inquérito examinava condutas atribuídas aos autores do livro; a decisão não comprova uma captura. Evitar usar 19/06 como data da decisão: corresponde à conclusão dos autos ao juízo.
+- Redação candidata em inglês: “Military prosecutors requested that the inquiry be closed in June 1997. On July 4, a military judge granted that request, finding no evidence of a crime in the authors’ conduct.”
+- **APROVADO:** somente o teste vocal curto Qwen V2 já registrado; a redação acima é candidata.
+- **HOLD:** manchete contemporânea de fevereiro, detalhes de bombeiros/veículos/ração, íntegra e hash do roteiro aprovado, master de 8–10 minutos e receipt `NARRATION_MASTER`.
+- **BLOCKED:** TTS longform, timeline, legendas, render, dispatch e publicação.
+- Fonte primária: [STM, Autos Findos 908/1997, vol. 2](https://arquimedes.stm.jus.br/uploads/r/superior-tribunal-militar-in/c/b/5/cb5788ae000fe5405b8bf96a7e1ebe5eaa87adefb4d9633801dbec25f1de28a7/Autos_Findos_908_-_vol._2_OT.pdf#page=147).
